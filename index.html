@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#009e52">
 <title>Gatinho 3D (protótipo de massinha)</title>
 <style>
 /* protótipo do motor novo: forma em "massinha digital" (SDF), malha por marching tetrahedra */
@@ -36,9 +35,6 @@ body.ocupado .modelando{opacity:1;transition-delay:.25s}
 /* v213: tela de carregamento, o rostinho do logo dormindo (docs/temas/interface.md); fundo verde #009e52 desde a v214 (pedido do Gabriel), o rosto recortado na cor do fundo */
 #acorda{--fundo:#009e52;--texto:rgba(251,245,236,.85);position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:1000;display:grid;place-content:center;justify-items:center;gap:6px;background:var(--fundo);color:var(--claro);pointer-events:none;text-align:center;padding:24px}
 #acorda[hidden]{display:none}
-/* v216: enquanto carrega, o palco (o elemento fixed que o Safari do iPhone usa para pintar a faixa da dynamic island) fica verde; quando a tela some, volta ao escuro e o topo acompanha */
-/* v217: o fundo da página também (a barra de baixo do Safari usa o fundo da página quando nada fixo encosta embaixo) */
-html:has(#acorda:not([hidden])),body:has(#acorda:not([hidden])),body:has(#acorda:not([hidden])) .stage{background:#009e52}
 /* v215: absolute, não fixed: o Safari do iPhone pinta a faixa da dynamic island com o elemento fixed do topo e guardava o verde depois que a tela sumia (agora pega o palco escuro, como antes) */
 #acorda.sai{opacity:0;transition:opacity .45s ease}
 #acorda .marca{font:400 clamp(84px,24vw,210px)/1 Bristol,"Segoe Print",cursive;letter-spacing:.02em;margin:0;opacity:0;transition:opacity .3s;-webkit-user-select:none;user-select:none}
@@ -467,19 +463,12 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
   };
   const fonte = () => { poe(); el.classList.add('fonte'); addEventListener('resize', poe); };
   (document.fonts ? Promise.race([document.fonts.load('100px Bristol'), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve()).then(fonte, fonte);
-  // v217: o Safari do iPhone só olha de novo a cor das barras (em cima e embaixo) quando um elemento fixo entra ou sai da borda:
-  // uma faixa marrom sólida em cada borda por um instante faz ele trocar o verde pelo marrom
-  const cutuca = () => {
-    const fx = ['top', 'bottom'].map(b => { const d = document.createElement('div'); d.style.cssText = `position:fixed;left:0;right:0;${b}:0;height:16px;background:#1b120d;pointer-events:none;z-index:999`; document.body.append(d); return d; });
-    setTimeout(() => fx.forEach(d => d.remove()), 300);
-  };
   window.__acorda = () => {
     if (fim) return; fim = true;
     const vai = () => requestAnimationFrame(() => requestAnimationFrame(() => {   // espera o gato estar desenhado
       clearInterval(troca); clearTimeout(lento); el.classList.remove('erro'); el.querySelector('.porque').textContent = '';
       diz('acordou!'); el.classList.add('acordando');
-      // v216: ao sumir, o topo do navegador (theme-color; no Safari novo, a cor do palco) passa do verde ao escuro
-      setTimeout(() => { el.classList.add('sai'); setTimeout(() => { el.hidden = true; document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#1b120d'); cutuca(); }, 450); }, calmo ? 400 : 1050);
+      setTimeout(() => { el.classList.add('sai'); setTimeout(() => { el.hidden = true; }, 450); }, calmo ? 400 : 1050);
     }));
     const falta = MIN - (performance.now() - t0); falta > 0 ? setTimeout(vai, falta) : vai();
   };
