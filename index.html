@@ -157,6 +157,9 @@ body.ocupado .modelando{opacity:1;transition-delay:.25s}
 #msg,#info{font-size:13px;color:var(--apagado);min-height:1.2em;margin:0}
 /* celular: o gato na tela toda; abas, partes e uma fileira de opções numa faixa de vidro embaixo */
 @media(max-width:820px){
+  /* v219: a interface encolhe com a altura da tela (--ui vem do 30-cena); a faixa sem o vão vazio embaixo das opções (era 222 px) */
+  :root{--faixa:calc(188px + env(safe-area-inset-bottom))}
+  #barra,#abas,#painel,#menu,#oficina,#pedirBtn,#provando,.modelando{zoom:var(--ui,1)}
   #barra{top:10px;left:14px;right:12px;gap:8px}
   .logo{font-size:32px}
   #barra{flex-wrap:wrap;row-gap:0}.titulo{margin-right:auto}.nome{order:9;flex-basis:100%;margin:0 0 0 -10px;max-width:max-content}#nomeGato{font-size:25px;max-width:70vw}   /* v126: no celular o nome fica numa linha embaixo do logo */
@@ -2515,6 +2518,10 @@ function paintRegions(R, sh, hat, pos) {
 }
 
 /* ---------- cena (unidade = mm) ---------- */
+// v219 (pedido do Gabriel): no celular a interface encolhe com a altura da tela (--ui, de 0,8 a 1; 1 com 650 px ou mais). O navegador do
+// Instagram amplia a página ~17% e a tela fica com ~555 px de altura: a ~0,85 a interface volta ao tamanho que tem no Safari (zoom no CSS).
+const escalaUi = () => document.documentElement.style.setProperty('--ui', matchMedia('(max-width: 820px)').matches ? Math.min(1, Math.max(.8, innerHeight / 650)).toFixed(3) : '1');
+escalaUi(); addEventListener('resize', escalaUi);
 // v167 (pedido do Gabriel: o iPhone esquentava jogando e montando): contador escondido, só com ?medir no endereço. A cada segundo mostra
 // quantas vezes o laço rodou, quantos desenhos da cena 3D, do rosto pintado e do jogo saíram, o tempo de JavaScript de cada um e como está o som.
 const MED = new URLSearchParams(location.search).has('medir') ? { laco: 0, fundo: 0, cena: 0, cenaMs: 0, rosto: 0, rostoMs: 0, jogo: 0, jogoMs: 0, som: () => '', log: [], nota(t) { const d = new Date(); this.log.push(String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0') + '.' + Math.floor(d.getMilliseconds() / 100) + ' ' + t); if (this.log.length > 16) this.log.shift(); } } : null;
