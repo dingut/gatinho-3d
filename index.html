@@ -32,6 +32,49 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--claro);outline-
 @media(prefers-reduced-motion:reduce){.rrr.on{animation:rrrCalmo 1.25s}@keyframes rrrCalmo{20%,70%{opacity:1}}}
 @media(prefers-reduced-motion:reduce){.modelando svg{animation:pisca 1.4s ease-in-out infinite}@keyframes pisca{50%{opacity:.35}}}
 body.ocupado .modelando{opacity:1;transition-delay:.25s}
+/* v213: tela de carregamento, o rostinho do logo dormindo (docs/temas/interface.md); fundo verde #009e52 desde a v214 (pedido do Gabriel), o rosto recortado na cor do fundo */
+#acorda{--fundo:#009e52;--texto:rgba(251,245,236,.85);position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:6px;background:var(--fundo);color:var(--claro);pointer-events:none;text-align:center;padding:24px}
+#acorda[hidden]{display:none}
+#acorda.sai{opacity:0;transition:opacity .45s ease}
+#acorda .marca{font:400 clamp(84px,24vw,210px)/1 Bristol,"Segoe Print",cursive;letter-spacing:.02em;margin:0;opacity:0;transition:opacity .3s;-webkit-user-select:none;user-select:none}
+#acorda.fonte .marca{opacity:1}
+#acorda .o{position:relative;display:inline-block;transform-origin:50% 85%;animation:respira 3.6s ease-in-out infinite,pesca 11s ease-in-out 2.5s infinite}
+#acorda .base{display:inline-block;width:0;height:0;vertical-align:baseline}
+#acorda .rosto{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;fill:var(--fundo);stroke:var(--fundo);opacity:0}
+#acorda.fonte .rosto{opacity:1}
+#acorda .rosto .fechado{fill:none;stroke-width:7;stroke-linecap:round}
+#acorda .rosto .aberto,#acorda .rosto .nariz{stroke:none}
+#acorda .olho{transform-box:fill-box;transform-origin:center;transform:scaleY(.06);opacity:0}
+/* os zzz saem de cima do "o" e sobem para a direita */
+#acorda .z,#acorda .q{position:absolute;left:74%;top:14%;font-size:.3em;line-height:1;color:var(--texto);opacity:0;pointer-events:none}
+#acorda .z{animation:zz 3.6s ease-out infinite}
+#acorda .z:nth-of-type(2){animation-delay:1.2s}
+#acorda .z:nth-of-type(3){animation-delay:2.4s}
+#acorda .frase{margin:10px 0 0;min-height:1.4em;font-size:15px;color:var(--texto);transition:opacity .25s}
+#acorda .frase.some{opacity:0}
+#acorda .porque{margin:4px 0 0;max-width:30em;font-size:13px;color:var(--texto)}
+#acorda .porque:empty{display:none}
+@keyframes respira{50%{transform:scale(1.035)}}
+@keyframes pesca{0%,82%,100%{rotate:0deg;translate:0 0}87%{rotate:-7deg;translate:0 4%}90%{rotate:-7deg;translate:0 4%}93%{rotate:1deg;translate:0 -1%}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(-10deg)}15%{opacity:1}100%{opacity:0;transform:translate(.9em,-1.6em) scale(1.25) rotate(8deg)}}
+/* acordando: pisca meio aberto, fecha, abre de vez (olhando para a palavra) e dá um pulinho */
+#acorda.acordando .o{animation:pulinho .9s ease-out both}
+#acorda.acordando .fechado,#acorda.acordando .z{display:none}
+#acorda.acordando .olho{opacity:1;animation:abre .8s ease-out both}
+@keyframes abre{0%{transform:scaleY(.06)}22%{transform:scaleY(.5)}36%{transform:scaleY(.06)}58%,100%{transform:scaleY(1)}}
+@keyframes pulinho{0%,55%{transform:none}70%{transform:translateY(-7%) scale(1.04)}85%{transform:translateY(1%) scale(.99)}100%{transform:none}}
+/* erro: acorda sem entender nada (um olho aberto, o outro apertado) e com um "?" no lugar dos zzz */
+#acorda.erro .o{animation:none}
+#acorda.erro .fechado,#acorda.erro .z{display:none}
+#acorda.erro .olho{opacity:1;transform:scaleY(1)}
+#acorda.erro .olho+.olho{transform:scaleY(.4) rotate(-8deg)}
+#acorda.erro .q{opacity:1;font-size:.36em;left:82%;top:-14%;transform:rotate(12deg)}
+@media(prefers-reduced-motion:reduce){
+  #acorda .o,#acorda.acordando .o{animation:none}
+  #acorda .z{display:none}
+  #acorda.acordando .olho{animation:none;transform:scaleY(1)}
+  #acorda .frase{transition:none}
+}
 /* barra de cima: logo e três botões redondos de vidro */
 #barra{position:fixed;top:14px;left:18px;right:18px;display:flex;align-items:center;gap:10px;pointer-events:none;z-index:3}
 #barra>*{pointer-events:auto}
@@ -390,6 +433,53 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
+<div id="acorda" aria-label="Acordando o gato">
+  <p class="marca" aria-hidden="true">tosc<span class="o">o<i class="base"></i><svg class="rosto" viewBox="-88.5 -88.5 177 177"><g class="fechado"><path d="M-60 -12q13 12 26 0"/><path d="M2 -14q13 12 26 0"/></g><g class="aberto"><g class="olho"><ellipse cx="-47" cy="-9" rx="13" ry="19" transform="rotate(-4 -47 -9)"/></g><g class="olho"><ellipse cx="15" cy="-11" rx="13" ry="19" transform="rotate(6 15 -11)"/></g></g><path class="nariz" d="M-27 18.5Q-17 15.5-7 18.5Q-15 30.5-17 30Q-19 30.5-27 18.5Z"/></svg><i class="z">z</i><i class="z">z</i><i class="z">z</i><i class="q">?</i></span></p>
+  <p class="frase" aria-hidden="true">o gato está dormindo…</p>
+  <p class="porque" role="alert"></p>
+  <noscript><style>#acorda .marca{opacity:1}</style><p class="porque">este navegador não acorda o gato: abra no Chrome ou no Safari.</p></noscript>
+</div>
+<script>
+// v213: tela de carregamento (css/15-acorda.css). Script comum, não módulo: roda na hora, antes do three.js baixar.
+// O 50-montar chama window.__acorda() quando o primeiro gato fica pronto; erro antes disso deixa o gato com cara de quem não entendeu.
+(() => {
+  const el = document.getElementById('acorda'), o = el.querySelector('.o'), rosto = el.querySelector('.rosto'), fr = el.querySelector('.frase');
+  const t0 = performance.now(), MIN = 1200, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // frases sobre o gatinho (não sobre a oficina), no tom tosco
+  let frases = ['espreguiçando as patinhas…', 'lambendo a pata da frente…', 'sonhando com sardinha…', 'só mais cinco minutinhos…', 'fingindo que não ouviu…', 'bocejando bem grande…', 'procurando o próprio rabo…', 'arrumando o bigode…', 'virando para o outro lado…', 'abrindo um olho só…'];
+  for (let i = frases.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [frases[i], frases[j]] = [frases[j], frases[i]]; }
+  let n = 0, fim = false;
+  const diz = t => { if (calmo) { fr.textContent = t; return; } fr.classList.add('some'); setTimeout(() => { fr.textContent = t; fr.classList.remove('some'); }, 250); };
+  const troca = setInterval(() => diz(frases[n++ % frases.length]), 2400);
+  const lento = setTimeout(() => { frases = ['esse gato tem sono pesado…', 'a internet também está com sono…', 'quase acordando…']; n = 0; }, 20000);
+  // o rosto vai em cima do "o" da Bristol, medido pela tinta da letra (como o símbolo: medidas em fração da largura do "o", 177)
+  const poe = () => {
+    const fs = getComputedStyle(o).fontSize, c = document.createElement('canvas').getContext('2d');
+    c.font = fs + ' Bristol'; const m = c.measureText('o');
+    const L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, A = m.actualBoundingBoxAscent, D = m.actualBoundingBoxDescent, w = L + R;
+    const base = o.querySelector('.base').offsetTop, cx = (R - L) / 2, cy = base - (A - D) / 2;
+    Object.assign(rosto.style, { width: w + 'px', height: w + 'px', left: cx - w / 2 + 'px', top: cy - w / 2 + 'px' });
+  };
+  const fonte = () => { poe(); el.classList.add('fonte'); addEventListener('resize', poe); };
+  (document.fonts ? Promise.race([document.fonts.load('100px Bristol'), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve()).then(fonte, fonte);
+  window.__acorda = () => {
+    if (fim) return; fim = true;
+    const vai = () => requestAnimationFrame(() => requestAnimationFrame(() => {   // espera o gato estar desenhado
+      clearInterval(troca); clearTimeout(lento); el.classList.remove('erro'); el.querySelector('.porque').textContent = '';
+      diz('acordou!'); el.classList.add('acordando');
+      setTimeout(() => { el.classList.add('sai'); setTimeout(() => { el.hidden = true; }, 450); }, calmo ? 400 : 1050);
+    }));
+    const falta = MIN - (performance.now() - t0); falta > 0 ? setTimeout(vai, falta) : vai();
+  };
+  const erro = porque => {
+    if (fim) return;
+    clearInterval(troca); clearTimeout(lento); el.classList.add('erro'); fr.textContent = 'o gato não quis acordar.';
+    el.querySelector('.porque').textContent = porque || 'recarregue a página ou abra no Chrome ou no Safari.';
+  };
+  window.__acordaErro = erro;
+  addEventListener('error', () => erro());   // erro sem tratamento antes do gato ficar pronto (WebGL, script quebrado)
+})();
+</script>
 <main class="app">
   <section class="stage" aria-label="Gatinho em 3D">
     <canvas id="c"></canvas>
@@ -447,7 +537,7 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
   </section>
 </main>
 
-<script type="module">
+<script type="module" onerror="__acordaErro('não deu para baixar o programa 3D: confira a internet e recarregue.')">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -455,49 +545,85 @@ import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 const V3 = THREE.Vector3;
 
 /* ---------- tintas (paleta fixa: cada cor tem um número no código) ---------- */
+// Cada cor: [nome, hex, { casa, nariz, escura, troca }]. O número da cor no código é a posição aqui: cor nova só no FIM (e o lugar dela em PAL_MENU).
+// casa: lugar no círculo do pintor de 12 (0 vermelho, 4 amarelo, 8 azul), 'neutra' (preto, creme, marrons, cinza) ou 'fora' (só olho e bigode: troca = a cor livre no lugar dela).
+// nariz: o sorteio pode pôr no nariz (só as cores das fotos); escura: rosto dessa cor pede bigode branco.
 const PAL = [
-  ['preto', '#1f1d1c'], ['branco', '#f6f3ea'], ['creme', '#ece3cf'], ['laranja escuro', '#d8432c'], ['laranja', '#e8893c'],
-  ['mostarda', '#e3b53c'], ['verde', '#6aa936'], ['oliva', '#98a54c'], ['azul', '#2c4b98'], ['marrom', '#3d2b22'],
-  ['rosa', '#e98aa0'], ['amarelo', '#f1c232'], ['laranja vivo', '#ec6a3a'], ['cinza', '#9aa3ad'],
-  ['vermelho', '#b8262b'], ['marrom claro', '#8b5a3b'], ['azul claro', '#7ea8da'], ['roxo', '#5b3a8c'], ['lilás', '#b39ddb'],   // v194: o vermelho de antes virou laranja escuro
+  ['preto', '#1f1d1c', { casa: 'neutra', nariz: true, escura: true }], ['branco', '#f6f3ea', { casa: 'fora', troca: 2 }], ['creme', '#ece3cf', { casa: 'neutra' }],
+  ['laranja escuro', '#d8432c', { casa: 1, nariz: true }], ['laranja', '#e8893c', { casa: 2, nariz: true }], ['mostarda', '#e3b53c', { casa: 3, nariz: true }],
+  ['verde', '#6aa936', { casa: 6 }], ['oliva', '#98a54c', { casa: 5 }], ['azul', '#2c4b98', { casa: 8, escura: true }], ['marrom', '#3d2b22', { casa: 'neutra', escura: true }],
+  ['rosa', '#e98aa0', { casa: 11, nariz: true }], ['amarelo', '#f1c232', { casa: 'fora', troca: 5 }], ['laranja vivo', '#ec6a3a', { casa: 1, nariz: true }], ['cinza', '#9aa3ad', { casa: 'neutra' }],
+  ['vermelho', '#b8262b', { casa: 0 }], ['marrom claro', '#8b5a3b', { casa: 'neutra' }], ['azul claro', '#7ea8da', { casa: 8 }], ['roxo', '#5b3a8c', { casa: 9 }], ['lilás', '#b39ddb', { casa: 10 }],   // v194: o vermelho de antes virou laranja escuro
 ];
 // v194 (pedido do Daniel): branco (1) e amarelo (11) saem das cores livres (eram iguais ao creme e à mostarda); ficam só no fundo do olho e no bigode.
 // Continuam na PAL para os números das outras cores não mudarem; código antigo com eles abre com creme e mostarda (PAL_TROCA).
 // PAL_MENU: a ordem da roda de cores, em escala: neutras do escuro ao claro, depois do vermelho ao azul, roxo, lilás e rosa.
-const PAL_TROCA = { 1: 2, 11: 5 }, PAL_MENU = [0, 9, 15, 13, 2, 14, 3, 12, 4, 5, 7, 6, 16, 8, 17, 18, 10];
+const PAL_TROCA = Object.fromEntries(PAL.flatMap(([, , c], i) => c.troca != null ? [[i, c.troca]] : [])), PAL_MENU = [0, 9, 15, 13, 2, 14, 3, 12, 4, 5, 7, 6, 16, 8, 17, 18, 10];
+{ const falta = PAL.flatMap(([n, , c], i) => c.casa !== 'fora' && !PAL_MENU.includes(i) ? [n] : []), sobra = PAL_MENU.filter(i => !PAL[i] || PAL[i][2].casa === 'fora');
+  if (falta.length || sobra.length) console.error('cores: ' + (falta.length ? 'fora da roda (PAL_MENU): ' + falta : '') + (sobra.length ? ' na roda sem poder: ' + sobra : '')); }
 const semBrancoAmarelo = o => { const t = c => PAL_TROCA[c] ?? c, N = PAL.length; for (const k of ['corpo', 'accC', 'nariz', 'rostoC', 'accBC']) o[k] = t(o[k]); if (o.raboC) o.raboC = t(o.raboC - 1) + 1; if (o.pata) o.pata = t((o.pata - 1) % N) + 1 + (o.pata > N ? N : 0); return o; };
-// v144 (pedido do Daniel): coroa, chapéu de festa, flor e bandana em cima; capa, faixa de karatê, ukulele e gravata social embaixo. Sempre no fim da lista (o número vai no código)
-const ACC = ['nada', 'chapeu', 'gravata', 'cachecol', 'bolsa', 'bone', 'gorro', 'mochila', 'laco', 'coleira', 'coroa', 'festa', 'flor', 'bandana', 'capa', 'faixa', 'ukulele', 'gsocial', 'chifre', 'bruxa', 'viking', 'lenco', 'pochete', 'borboleta', 'anjo', 'vergonha', 'sapo', 'boia'],
-  ACC_NOME = ['nenhum', 'chapéu', 'gravata-borboleta', 'cachecol', 'bolsa de lado', 'boné', 'gorro', 'mochila', 'laço na cabeça', 'coleira', 'coroa', 'chapéu de festa', 'flor', 'bandana', 'capa', 'faixa de karatê', 'ukulele', 'gravata social', 'chifre de unicórnio', 'chapéu de bruxa', 'capacete viking', 'lenço de cowboy', 'pochete', 'asas de borboleta', 'asas de anjo', 'cone da vergonha', 'touca de sapo', 'boia de patinho'];   // v183: sapo e boia (pagos)   // v145: chifre; v164: bruxa … cone da vergonha
-const NO_EARS = ['chapeu', 'bone', 'gorro', 'bruxa', 'viking', 'sapo'];
-// v183: acessórios pagos (lojinha): nome em ACC → item. Sem o item no aparelho: dá para ver e compartilhar, mas o código do pedido e o STL não saem.
-const PAGOS = { sapo: 'acc-sapo', boia: 'acc-boia' };
-let temItem = () => false, precoItem = () => 100, mostraProvando = () => {};   // v185: mostraProvando = a etiqueta "provando" (ligada junto com a carteira)   // a carteira (mais embaixo) liga isto quando fica pronta
-const livreAcc = n => !PAGOS[n] || temItem(PAGOS[n]);
-const travado = o => [ACC[o.acc], ACC[o.accB]].filter(n => !livreAcc(n));
 // v65: orelhas e olhos de tamanhos diferentes (como nas estatuetas tortas): 0 iguais, 1 o da esquerda maior, 2 o da direita maior (esquerda/direita de quem olha o gato de frente).
 // O maior cresce 15% e o menor encolhe 13% (um fica ~1,3× o outro); o tamanho médio do gato fica quase o mesmo.
 const LADO_NOME = ['iguais', 'esquerda maior', 'direita maior'];
 // v66: pintura do corpo (gato malhado), na cor das manchas (o mesmo campo rostoC da pintura do rosto: as manchas de um gato são de uma cor só).
 // Padrões de gato bicolor de verdade: smoking (peito e barriga claros), capa (as costas e os lados, como manto; com o rabo), manchas soltas (arlequim, gato "vaquinha").
-const COATS = [null, { nome: 'smoking (peito e barriga)', k: 'peito' }, { nome: 'capa nas costas', k: 'capa' }, { nome: 'manchas soltas (arlequim)', k: 'manchas' },
-  { nome: 'listrado (tigrado)', k: 'listras' },   // v95: listras do gato tigrado, em volta do corpo, afinando até sumir no peito (peito e barriga lisos)
+// Pintura do corpo nova = 1 linha aqui, no FIM (o número no código é a posição): { nome, k, pinta(p), icone() }. Nada mais (o sorteio só usa as de PELAGENS).
+// pinta(p): se o ponto do corpo leva a cor das manchas. p = { a, y, t, n, rho, sc, neck }: a = ângulo em volta do eixo do corpo (0 frente, ±π costas),
+// y = altura, t = y / neck (0 a 1), n = borda de pincel (-1 a 1), rho = distância até o eixo, sc = escala (medidas tiradas do Rufus), neck = altura do pescoço.
+// A cabeça é da pintura do rosto e o rabo fica na cor do corpo (coatAt, 23-juntar.js). nuca: sobe pela nuca até os olhos; face: [focinho, V] do focinho branco.
+// icone(): o desenho do ícone (usa circ e TR de 51-icones.js, por isso é função), recortado no corpo do gato.
+const SPOTS = [[2.45, .62, 5.5], [-1.95, .36, 5], [.75, .2, 3.6], [-2.85, .12, 3.2]];   // manchas soltas: [ângulo, altura / pescoço, raio em mm no Rufus]
+const COATS = [null,
+  { nome: 'smoking (peito e barriga)', k: 'peito',   // v68: babador oval comprido no peito, do pescoço até o meio da barriga (escolhido pelo Daniel entre ele e o redondo da v67)
+    pinta: ({ a, y, n, rho, sc, neck }) => Math.hypot(a * rho / (4.3 * sc), (y - neck * .68) / (neck * .3)) < 1 + .07 * n,
+    icone: () => `<path d="${circ(12, 17.6, 3.6, 5.4)}"/>` },
+  { nome: 'capa nas costas', k: 'capa', nuca: true,   // costas e lados, do pescoço até o quadril
+    pinta: ({ a, y, t, n, neck }) => Math.abs(a) > 1.05 + .55 * (1 - t) + .12 * n && y > neck * .2 + 1.2 * n,
+    icone: () => `<path fill-rule="evenodd" d="M0 11.4h24V24H0z${circ(12, 18.4, 3.6, 7)}"/>` },
+  { nome: 'manchas soltas (arlequim)', k: 'manchas',
+    pinta: ({ a, y, n, rho, sc, neck }) => {
+      for (const [a0, y0, r0] of SPOTS) {
+        let da = Math.abs(a - a0); if (da > Math.PI) da = 2 * Math.PI - da;
+        if (Math.hypot(da * rho, y - y0 * neck) < r0 * sc + .7 * n) return true;
+      }
+      return false;
+    },
+    icone: () => `<path d="${circ(8.4, 15, 2.6)}${circ(15.6, 19.6, 2.9)}${circ(14.6, 5.4, 1.9)}${circ(17.6, 13.4, 1.4)}"/>` },
+  { nome: 'listrado (tigrado)', k: 'listras',   // v95: listras do gato tigrado, em volta do corpo, afinando até sumir no peito (peito e barriga lisos)
+    // Como no gato de verdade (pedido do Daniel: "mais aleatório e realista"): cada listra tem grossura, altura e onda próprias,
+    // quebra em pedaços de ponta fina, os dois lados são diferentes, e uma linha escura desce pela espinha.
+    // A onda é suave (o pincel de sempre tinha frequência alta: numa listra comprida virava serrote).
+    pinta: ({ a, y, sc, neck }) => {
+      const A = Math.abs(a), back = Math.min(1, Math.max(0, (A - .45) / 1.1));
+      const ph = y / (4.3 * sc) - .2 * A + .18 * Math.sin(a * 2.3 + 1), i = Math.floor(ph), h = q => hash(i, q, 3, 95);
+      const mid = .5 + .2 * (h(1) - .5) + .1 * Math.sin(a * (2 + 2.5 * h(2)) + 6.3 * h(3));   // centro da listra dentro da faixa
+      const seg = Math.min(1, Math.max(0, (Math.sin(a * (2.5 + 3 * h(4)) + 6.3 * h(5)) + .6) / .7));   // pedaços com ponta fina
+      const w = (.14 + .16 * h(6)) * back * seg + .025 * Math.sin(a * 9 + y * 1.7);
+      if (y > 1.2 && Math.abs(ph - i - mid) < w) return true;
+      return y > neck * .25 && Math.PI - A < (.1 + .04 * Math.sin(y * 1.3)) * (1 + .5 * (y > neck * .6));   // espinha
+    },
+    icone: () => `<path d="M3 12.4c6 1.6 12 1.6 18 0M3 16.2c6 1.6 12 1.6 18 0M3 20c6 1.6 12 1.6 18 0M9 3.2c2 .6 4 .6 6 0" ${TR} stroke-width="1.7"/>` },
   // v95 (fotos do Daniel): a cor das manchas é o branco do gato. face: [largura do focinho, largura do V entre os olhos] em relação ao ângulo do olho
-  { nome: 'smoking com focinho branco', k: 'smoking', face: [.95, .5] },   // peito largo embaixo do queixo, descendo em faixa pela barriga; focinho e V entre os olhos
-  { nome: 'bicolor (frente branca)', k: 'bicolor', face: [1.4, .65] }];    // frente toda (peito, barriga, pernas), costas e lados de trás na cor do corpo; bochechas e V largos
+  { nome: 'smoking com focinho branco', k: 'smoking', face: [.95, .5],   // peito largo embaixo do queixo, descendo em faixa pela barriga; focinho e V entre os olhos
+    pinta: ({ a, y, n, neck }) => { const u = Math.min(1, Math.max(0, (y - neck * .5) / (neck * .45))); return Math.abs(a) < .3 + .42 * u * u * (3 - 2 * u) + .05 * n; },   // largo no peito, faixa estreita na barriga até embaixo
+    icone: () => `<path d="${circ(12, 18.2, 2.9, 6)}${circ(12, 9.6, 2.6, 1.8)}"/><path d="M11 7.4 12 4l1 3.4z"/>` },
+  { nome: 'bicolor (frente branca)', k: 'bicolor', face: [1.4, .65],   // frente toda (peito, barriga, pernas), costas e lados de trás na cor do corpo; bochechas e V largos
+    pinta: ({ a, t, n }) => Math.abs(a) < 1.15 + .25 * (1 - t) + .08 * n,   // a frente toda, a borda subindo na diagonal para a frente
+    icone: () => `<path d="${circ(12, 19.2, 6.4, 6)}${circ(12, 9.6, 4, 2.4)}"/>` }];
 const sizeK = (v, side) => v ? ((side < 0) === (v === 1) ? 1.15 : .87) : 1;   // side: sinal do x (- = esquerda de quem olha)   // cobrem o alto da cabeça: sem orelhas
 const RABO_NOME = ['subindo nas costas', 'enrolado no chão', 'quebrado na ponta'];
 // pinturas do rosto (v60): forma tirada de um gato (de = índice em CATS) e levada para qualquer outro pelos olhos e pelo pescoço de cada um
 // (largura pela distância dos olhos, altura pela distância olho–pescoço). edge: [|x|, altura] da borda de baixo no gato de origem,
 // back: altura da borda atrás da cabeça, br: quanto a borda ondula (pincel), dip: nos outros gatos (não no de origem) a borda desce na frente,
-// do pescoço para o queixo, até dip mm (medida do gato de origem), em curva (v62: reta parecia corte de pote). A cor é outro campo (rostoC). Mais tarde: outras do rosto e do corpo (barriga, costas).
+// do pescoço para o queixo, até dip mm (medida do gato de origem), em curva (v62: reta parecia corte de pote). A cor é outro campo (rostoC).
+// Pintura do rosto nova = 1 linha no FIM: { nome, de + edge + back } (borda tirada de um gato) ou siames (oval do focinho; so = só as orelhas); icone() = a parte pintada (51-icones.js).
 const MASKS = [
   null,
-  { nome: 'capuz (Bram)', de: 2, edge: [[0, 53.8], [1.3, 53.5], [2.6, 51.2], [4.2, 49.9], [5.4, 48.3], [7.4, 47.3]], back: 48 },   // alto da cabeça, orelhas e lados do rosto; a cor do corpo sobe entre os olhos
-  { nome: 'máscara nos olhos (Wink)', de: 5, edge: [[0, 47.2], [1.3, 46.8], [2.2, 44.6], [3.6, 42.8], [6, 41.8], [9, 40.4]], back: 44 },   // alto da cabeça, em volta dos olhos e orelhas
-  { nome: 'cabeça inteira (Mott)', de: 8, edge: [[0, 31], [12, 31]], back: 31, br: .06, dip: 3 },   // corte reto na cintura do Mott, borda quase sem pincel; nos outros gatos desce na frente (dip)
-  { nome: 'siamês (focinho e orelhas)', siames: true },   // v95: oval escuro do queixo até acima dos olhos, visto de frente, e as orelhas inteiras
-  { nome: 'orelhas (sphynx)', siames: true, so: true },   // v156: só as orelhas inteiras (sphynx creme de orelha rosa)
+  { nome: 'capuz (Bram)', de: 2, edge: [[0, 53.8], [1.3, 53.5], [2.6, 51.2], [4.2, 49.9], [5.4, 48.3], [7.4, 47.3]], back: 48, icone: () => '<path d="M0 0h24v21h-5.6l-1.2-10.6L12 8l-5.2 2.4L5.6 21H0z"/>' },   // alto da cabeça, orelhas e lados do rosto; a cor do corpo sobe entre os olhos
+  { nome: 'máscara nos olhos (Wink)', de: 5, edge: [[0, 47.2], [1.3, 46.8], [2.2, 44.6], [3.6, 42.8], [6, 41.8], [9, 40.4]], back: 44, icone: () => '<path d="M0 0h24v15.4c-4 .6-7.4.2-9.6-1.6L12 12.6l-2.4 1.2C7.4 15.6 4 16 0 15.4z"/>' },   // alto da cabeça, em volta dos olhos e orelhas
+  { nome: 'cabeça inteira (Mott)', de: 8, edge: [[0, 31], [12, 31]], back: 31, br: .06, dip: 3, icone: () => '<rect width="24" height="24"/>' },   // corte reto na cintura do Mott, borda quase sem pincel; nos outros gatos desce na frente (dip)
+  { nome: 'siamês (focinho e orelhas)', siames: true, icone: () => `<rect width="24" height="7.6"/><path d="${circ(12, 15.6, 5, 4.4)}"/>` },   // v95: oval escuro do queixo até acima dos olhos, visto de frente, e as orelhas inteiras
+  { nome: 'orelhas (sphynx)', siames: true, so: true, icone: () => '<rect width="24" height="7.6"/>' },   // v156: só as orelhas inteiras (sphynx creme de orelha rosa)
 ];
 // olhar: para onde vai a pupila dentro do branco visto de frente: [x, y] = fração do espaço livre entre o meio do branco e a borda (1 = encostada), do olho da esquerda (s = -1) e da direita (s = 1).
 // v72: medido no branco como ele aparece de frente. Antes era no plano de cada olho, e no rosto curvo o domo vira para fora e para cima:
@@ -527,12 +653,6 @@ const NARIZES = [['tri', 'triângulo'], ['dot', 'bolinha']];
 // v71: dois acessórios ao mesmo tempo, um em cima (cabeça) e um embaixo (corpo), cada um com a sua cor
 // campos que mudam a forma (malha): a chave do cache e o pedido aos trabalhadores
 const SHAPE_K = ['gato', 'acc', 'accB', 'rabo', 'orelhas', 'olhos', 'jeito', 'narizF'], shapeKey = o => SHAPE_K.map(q => o[q]).join('-'), shapeArgs = o => Object.fromEntries(SHAPE_K.map(q => [q, o[q]]));
-const ACC_CIMA = ['nada', 'chapeu', 'bone', 'gorro', 'laco', 'coroa', 'festa', 'flor', 'bandana', 'chifre', 'bruxa', 'viking', 'sapo'], ACC_BAIXO = ['nada', 'gravata', 'cachecol', 'bolsa', 'mochila', 'coleira', 'capa', 'faixa', 'ukulele', 'gsocial', 'lenco', 'pochete', 'borboleta', 'anjo', 'vergonha', 'boia'];
-const ACC_FORA = ['vergonha'], ACC_BAIXO_MENU = ACC_BAIXO.filter(a => !ACC_FORA.includes(a));   // v193: cone da vergonha retirado (fica nas listas dos códigos, para os índices não mudarem; link antigo com ele abre sem nada no corpo)
-// v144: o código T guarda os acessórios pela posição nas listas da v129 (5 em cima, 6 embaixo); com as listas maiores o código passou a ser V
-const ACC_CIMA_T = ACC_CIMA.slice(0, 5), ACC_BAIXO_T = ACC_BAIXO.slice(0, 6);
-const ACC_CIMA_Y = ACC_CIMA.slice(0, 12), ACC_BAIXO_Y = ACC_BAIXO.slice(0, 15);   // v183: o Y guarda as listas da v164; com a touca de sapo e a boia o código passou a ser Z
-const ACC_CIMA_V = ACC_CIMA.slice(0, 9), ACC_BAIXO_V = ACC_BAIXO.slice(0, 10), ACC_CIMA_X = ACC_CIMA.slice(0, 10), ACC_BAIXO_X = ACC_BAIXO.slice(0, 10);   // v164: W e X guardam as listas da v145; com os 7 novos o código passou a ser Y   // v145: o V guarda as listas da v144; com o chifre o código passou a ser W
 
 /* ---------- os gatos: receita em mm, medida nas fotos da loja ---------- */
 // cr = fundura do vinco onde a peça encontra o corpo (some nos 4 mm de cima da peça).
@@ -766,7 +886,840 @@ const CATS = [
 // v71: campos novos vêm da receita (boca e nariz do rosto do gato; jeito atento, sem acessório embaixo, a não ser que o gato diga outra coisa)
 for (const c of CATS) c.def = { jeito: 0, boca: BOCAS.findIndex(b => b[0] === c.face.mouth), narizF: NARIZES.findIndex(n => n[0] === c.face.nose), accB: 0, accBC: 8, ...c.def };
 
+/* ---------- acessórios (v211, fase 4): um registro por peça ---------- */
+// A ORDEM manda no código do gato (o número de cada peça é a posição aqui): só cresce no fim, nunca reordenar nem apagar (o que sai fica com fora: true).
+const ACC = ['nada', 'chapeu', 'gravata', 'cachecol', 'bolsa', 'bone', 'gorro', 'mochila', 'laco', 'coleira', 'coroa', 'festa', 'flor', 'bandana', 'capa', 'faixa', 'ukulele', 'gsocial', 'chifre', 'bruxa', 'viking', 'lenco', 'pochete', 'borboleta', 'anjo', 'vergonha', 'sapo', 'boia'];
+const ACESSORIOS = {};
+const acessorio = r => { ACESSORIOS[r.id] = r; };
+
+// gorro, bone, viking, sapo: a mesma forma (ctx.acc diz qual)
+const formaGorro = ctx => {
+  const { R, n, ox, oz, L, hx, toL, toW, deg, base, R2, topY, eyeGap, BILL_L, BILL_Y, acc } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const sp = acc === 'sapo', g = acc === 'gorro' || sp, vk = acc === 'viking', th0 = g ? 1.1 : .95; let cut0 = R.hat.y0 + (g ? .9 : .3);   // v164: o capacete viking tem a copa do boné
+    let r0 = 0; for (let x = 20; x > 0; x -= .02) if (base(hx + x, cut0, 0) < 0) { r0 = x; break; }   // raio da cabeça onde a aba nasce
+    // v82: copa do boné = meio ovo (raio Rc, altura Hc) que cobre a cabeça inteira acima da borda com folga th; v83: medido na cabeça
+    // (com raio só da borda, no Nibs e no Bram a cabeça quadrada furava a copa atrás e em cima e virava um degrau)
+    let Rc = 0, Hc = 0, Hg = 0, VH = [], OLH = [];
+    // v183: olhos da touca de sapo: duas bolinhas em cima da copa, um pouco para a frente e para os lados, metidas 3/4 na copa
+    const mkOlhos = () => { const re = 2.7 * Math.min(1.15, R.head / 6);
+      OLH = [-1, 1].map(sg => { const ex = ox + sg * Rc * .46, ez = oz + Rc * .88 * .36, rq = Math.hypot(ex - ox, (ez - oz) / .88);
+        return [ex, cut0 + .11 * (ez - oz) + Hg * Math.sqrt(Math.max(0, 1 - (rq / Rc) ** 2)) + re * .25, ez, re]; }); };
+    // v164: chifres do viking: saem do lado da copa (100° da frente) a 50° da vertical e curvam até a ponta apontar um pouco para dentro;
+    // afinando, o lado de baixo fica no máximo a ~40° da vertical (imprime sem suporte). Trechos de cone [a, b, r1, r2] no referencial da cabeça.
+    const mkHorns = () => {
+      const kh = Math.min(1.15, R.head / 6), L = 7.2 * kh, n = 8, rr = Rc * Math.sqrt(1 - .4 * .4); VH = [];
+      for (const sg of [-1, 1]) {
+        const ah = sg * 100 * deg, ou = [Math.sin(ah), 0, Math.cos(ah)];
+        let p = [ox + ou[0] * (rr - 1), cut0 + .11 * (ou[2] * rr * .88) + .4 * Hc, oz + ou[2] * (rr - 1) * .88];   // a raiz entra 1 mm na copa
+        for (let i = 0; i < n; i++) {
+          const ps = (50 - 68 * (i + .5) / n) * deg, st = L / n, q = [p[0] + ou[0] * st * Math.sin(ps), p[1] + st * Math.cos(ps), p[2] + ou[2] * st * Math.sin(ps)];
+          VH.push([p, q, kh * (1.6 - 1.25 * i / n), kh * (1.6 - 1.25 * (i + 1) / n)]); p = q;
+        }
+      }
+    };
+    const fitDome = () => {
+      // v96: o gorro mede pela parte mais larga da cabeça, da borda até 3 mm abaixo dela (no Mott a borda fica na cintura fina e a copa virava um ovo alto, de cone;
+      // no Mallow e no Lofty a borda, acima dos olhos altos, já fica no topo da cabeça: medida só ali, a copa tinha raio zero e o gorro ficava chato)
+      let rw = r0; if (g) for (let hh = -3; hh < topY - cut0; hh += .5) for (let x = 20; x > rw; x -= .05) if (base(hx + x, cut0 + hh, 0) < 0) { rw = x; break; }
+      // a copa não passa muito da cabeça na borda (mais larga que ela, a rampa de 45° de baixo cortava o lado e o gorro abria como vaso): mais estreita e mais alta
+      const R0 = g ? Math.max(r0 + 1, rw * .8) : rw, H0 = g ? Math.max(topY + 1 - cut0, R0 * 1.05) : Math.max(topY + 1 - cut0, r0); let k = 1;
+      for (let i = 0; i < 40; i++) { const a = i / 40 * 2 * Math.PI, sa = Math.sin(a), ca = Math.cos(a);
+        for (let hh = 0; hh < H0 + 2; hh += .25) {
+          let rho = R0 * 1.8; while (rho > 0) { const lz = oz + ca * rho, ly = cut0 + .11 * (lz - oz) + hh, p = toW(ox + sa * rho, ly, lz); if (base(p.x, p.y, p.z) < 0) break; rho -= .1; }
+          if (rho > 0) k = Math.max(k, Math.hypot(Math.hypot(sa * rho, ca * rho / .88) / R0, hh / H0));
+        } }
+      Rc = k * R0 + .95; Hc = k * H0 + .95; Hg = Hc * 1.12;   // gorro um pouco mais alto que o boné
+      if (vk) mkHorns();
+      if (sp) mkOlhos();
+    };
+    fitDome();   // v96: o gorro também tem copa redonda (era casca em volta da cabeça, chata em cima)
+    // gorro sem costura, barra e pompom: casca + copa redonda, as duas com a rampa de baixo
+    const gPre = (x, y, z, t) => {
+      const [lx, ly, lz] = toL(x, y, z), cut = cut0 + .11 * (lz - oz), th = th0, rq = Math.hypot(lx - ox, (lz - oz) / .88);
+      return smin(smax(t - th, (cut - ly - th + t) * R2, .35), smax((Math.hypot(rq / Rc, (ly - cut) / Hg) - 1) * Math.min(Rc, Hg), (cut - ly - th + t) * R2, .35), .5);
+    };
+    sdAcc = (x, y, z, t) => {
+      const [lx, ly, lz] = toL(x, y, z);
+      if (ly < cut0 - 4) return 9;
+      const cut = cut0 + .11 * (lz - oz), th = g ? 1.1 : .95;   // cai para trás
+      let d = smax(t - th, (cut - ly - th + t) * R2, .35);   // copa: casca em volta da cabeça, borda de baixo em rampa
+      if (sp) {
+        // v183: touca de sapo: a copa redonda do gorro, lisa, sem barra nem pompom; os olhos são bolinhas com o fundo em cone de 45° (como o pompom), que entra na copa
+        d = gPre(x, y, z, t);
+        for (const e of OLH) { const rp = Math.hypot(lx - e[0], lz - e[2]); d = smin(d, smax(Math.hypot(rp, ly - e[1]) - e[3], (rp - (ly - e[1] + e[3] * 1.42)) * R2, .3), .4); }
+      } else if (g) {
+        // v96 (pedido do Daniel): copa redonda (meio ovo como a do boné, um pouco mais alto) com 6 gomos e costura em sulco raso, barra dobrada e pompom no alto
+        const aa = Math.atan2(lx - ox, lz - oz);
+        d = gPre(x, y, z, t);
+        const fade = Math.min(1, Math.max(0, (ly - cut - 2.3) / .8));   // costura só acima da barra
+        if (fade > 0) {
+          const m = aa - Math.round(aa / (Math.PI / 3)) * (Math.PI / 3), sd = Math.abs(Math.sin(m)) * Math.hypot(lx - ox, lz - oz);
+          if (sd < .7 && Math.abs(d) < .7) {
+            // a distância da copa não é em mm onde a rampa de baixo corta a copa (no Mallow e no Lofty a copa passa da cabeça): o sulco de 0,24 virava vinco de 1,6 mm.
+            // Perto da costura mede a inclinação de verdade (gm) e o sulco fica em mm
+            const e = .05, gm = Math.max(.1, Math.hypot(gPre(x + e, y, z, base(x + e, y, z)) - d, gPre(x, y + e, z, base(x, y + e, z)) - d, gPre(x, y, z + e, base(x, y, z + e)) - d) / e);
+            d = smax(d, (.24 * fade - Math.hypot(sd, d / gm)) * gm, .06);
+          }
+        }
+        d = Math.min(d, smax(smax(t - th - .65, ly - cut - 1.7, .3), (cut - ly - th - .65 + t) * R2, .3));   // barra dobrada
+        const py = cut0 + Hg + 1.2, rp = Math.hypot(lx - ox, lz - oz);
+        d = smin(d, smax(Math.hypot(rp, ly - py) - 1.9, (rp - (ly - py + 2.7)) * R2, .3), .5);   // pompom: em cima redondo, embaixo em cone de 45°
+      } else if (vk) {
+        // v164: capacete viking: copa redonda como a do boné, aro grosso embaixo, crista de frente para trás e os dois chifres
+        const rp = Math.hypot(lx - ox, (lz - oz) / .88), dd = (Math.hypot(rp / Rc, (ly - cut) / Hc) - 1) * Math.min(Rc, Hc);
+        d = smin(d, smax(dd, (cut - ly - th + t) * R2, .35), .5);   // copa; embaixo, a rampa da casca
+        d = Math.min(d, smax(smax(dd - .45, ly - cut - 1.5, .25), (cut - ly - th - .45 + t) * R2, .3));   // aro: sai 0,45 da copa, embaixo a mesma rampa
+        if (ly > cut + 1) d = Math.min(d, smax(dd - .4, Math.abs(lx - ox) - .6, .2));   // crista
+        for (const c of VH) d = smin(d, sdCone(lx, ly, lz, c[0], c[1], c[2], c[3]), .3);
+      } else {
+        // v82: com cara de boné: copa redonda (meio ovo por cima da cabeça) com 6 gomos, botão no alto e aba comprida na frente
+        const kb = Math.min(1.2, R.head / 6), aa = Math.atan2(lx - ox, lz - oz), rp = Math.hypot(lx - ox, (lz - oz) / .88), hq = rp - r0;   // hq: quanto sai da cabeça, na horizontal
+        d = smin(d, smax((Math.hypot(rp / Rc, (ly - cut) / Hc) - 1) * Math.min(Rc, Hc), (cut - ly - th + t) * R2, .35), .5);   // copa redonda; embaixo, a mesma rampa da casca
+        const Lb = BILL_L * kb * Math.sqrt(Math.max(0, 1 - (aa / 1.2) ** 2)), yb = cut - BILL_Y * kb * Lb / (BILL_L * kb);   // v83: nas pontas da aba a raiz sobe junto (descia no lado da cabeça e virava uma aba pendurada)
+        const brim = smax(smax(yb + .84 * hq - ly, ly - (yb + .84 * Lb + .8 + .4 * (Lb - hq)), .25), hq - Lb, .4);   // aba: embaixo rampa de 50° (imprime sem suporte) da testa até a ponta; em cima desce um pouco até a ponta (0,65 mm de grossura)
+        d = smin(d, brim, .15);
+        const fade = Math.min(1, Math.max(0, (ly - (yb + .84 * BILL_L * kb + .4)) / .8));   // gomos só na copa, acima da aba
+        if (fade > 0) { const m = aa - Math.round(aa / (Math.PI / 3)) * (Math.PI / 3), sd = Math.abs(Math.sin(m)) * Math.hypot(lx - ox, lz - oz); d = smax(d, .24 * fade - Math.hypot(sd, d), .06); }   // costura entre os gomos: sulco raso
+        d = Math.min(d, Math.hypot(lx - ox, ly - cut - Hc, lz - oz) - .75);   // botão em cima
+      }
+      return d;
+    };
+    // v81: a borda sobe só o que falta para ficar a 0,4 mm do alto dos olhos (com pálpebra); no Rufus, no Nibs e no Bram o gorro e o boné encostavam no olho
+    for (let i = 0; i < 3; i++) { const m = eyeGap(sdAcc); if (m >= .38) break; cut0 += .4 - m; fitDome(); }
+    accY0 = cut0 - 7; accTop = cut0 + .11 * 3 + (g ? Hg + 3.4 : Hc + 1.2);
+    if (vk) { accTop = Math.max(accTop, ...VH.map(c => c[1][1] + c[3] + 1)); ext = VH.map(c => toW(...c[1])); }
+    // v96: a cor vai até a divisão, onde a rampa de baixo encontra a cabeça (na v83 parava na metade da rampa e sobrava ~1 mm da peça na cor da cabeça).
+    // É uma linha de altura, não "o que é peça": no fim da rampa a peça é fina como a textura e por peça a cor saía em manchas soltas.
+    // Na frente, onde fica a aba do boné, vale a peça inteira.
+    const meet = g ? th0 + .65 - .2 : th0 - .2;
+    paintIn = (x, y, z, inAcc) => { const [lx, ly, lz] = toL(x, y, z); return ly > cut0 + .11 * (lz - oz) - meet || (!g && !vk && inAcc && lz > oz && Math.abs(Math.atan2(lx - ox, lz - oz)) < 1.25); };
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+};
+
+// borboleta, anjo: a mesma forma (ctx.acc diz qual). asas nas costas: uma placa em pé de cada lado, saindo das costas e abrindo 50° para o lado (de frente aparecem as pontas).
+const formaAsas = ctx => {
+  const { L, leanAt, body, deg, sm, nx, neck, acc } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    // Placa em pé imprime sem suporte se a borda de baixo não for mais deitada que 45°: embaixo de cada ponto da asa entra uma saia que desce a 40° da vertical para dentro
+    // até o corpo (a borda de baixo vira uma reta a 40°). Sulcos rasos nas duas faces marcam o desenho para pintar.
+    const anjo = acc === 'anjo', s = Math.min(1.15, Math.max(.7, neck / 34)), phi = 50 * deg, xr = 1.6 * s, yc = neck * .7, X0 = leanAt(yc);
+    const [AO, AA, AD, AL, AR, AU, AV] = [[.3, -4], 52, 9, [15, 14, 12.5, 11, 9.5], 8, 11.5, 10];   // anjo: centro do leque, ângulo da pena de fora, passo, comprimentos, raio das penas pequenas, largura e altura da caixa
+    const ell = (u, v, cu, cv, a, b, r) => { const c = Math.cos(r), sn = Math.sin(r), p = u - cu, q = v - cv; return (Math.hypot((p * c + q * sn) / a, (-p * sn + q * c) / b) - 1) * Math.min(a, b); };
+    // v164 (Daniel: "como se fossem penas"): asa de anjo de penas. Contorno: 5 penas compridas em leque, a de baixo bem mais comprida (as pontas fazem a diagonal de uma asa aberta; iguais pareciam concha) (pontas redondas separadas por um
+    // dentinho) e, no alto, o ombro de penas pequenas com a borda em escamas. Nas faces: duas fileiras de penas pequenas em escama, cada uma um degrau
+    // acima, e as penas compridas encavaladas (cada uma sobe devagar e cai em degrau curto na divisão com a de cima; o degrau fica virado para cima).
+    // v195 (Daniel: "começar no ponto inferior, direto grudado no gato" e "asa de arara, com as penas subindo para cima"): o leque nasce embaixo, colado nas costas,
+    // e as penas sobem de 52° (a de fora, mais comprida, como a ponta da asa de arara levantada) a 88°. Nenhuma borda de baixo passa de 40° da vertical, então quase não precisa de saia.
+    const O = [AO[0] * s, AO[1] * s], PA = [...Array(5)].map((_, i) => (AA + AD * i) * deg), PL = AL.map(L => L * s);
+    const pena = (u, v, a, L) => { const ex = Math.cos(a), ey = Math.sin(a), p = u - O[0], q = v - O[1], t = Math.max(0, Math.min(L, p * ex + q * ey)); return Math.hypot(p - ex * t, q - ey * t) - s * (1.9 - .95 * t / L); };
+    const arco = x => { const f = (x % 1 + 1) % 1; return 1 - (2 * f - 1) ** 2; };   // 0 nas emendas, 1 no meio: borda em escamas
+    const polar = (u, v) => { const p = u - O[0], q = v - O[1]; return [Math.hypot(p, q), Math.atan2(q, p)]; };
+    const ombro = (u, v) => { const [r, a] = polar(u, v), p = u - O[0], q = v - O[1], A0 = PA[0] - 4 * deg, A4 = PA[4] + 2 * deg;   // penas pequenas: setor entre a pena de fora e a de dentro, borda em escamas
+      return Math.max(r - s * (AR + .45 * arco((a - A0) / (9 * deg) + .5)), p * Math.sin(A0) - q * Math.cos(A0), q * Math.cos(A4) - p * Math.sin(A4)); };
+    const raiz = (u, v) => anjo ? ell(u, v, O[0] - 2 * s, O[1] + 1.2 * s, 3 * s, 2.6 * s, 0) : ell(u, v, -1 * s, 1.2 * s, 3 * s, 3.6 * s, 0);   // dentro do corpo
+    const forma = anjo ? (u, v) => { let f = ombro(u, v); for (let i = 0; i < 5; i++) f = smin(f, pena(u, v, PA[i], PL[i]), .35 * s); return smin(f, raiz(u, v), .8 * s); }
+      : (u, v) => smin(smin(ell(u, v, 4.8 * s, 3.4 * s, 5.2 * s, 3.5 * s, .6), ell(u, v, 3.6 * s, -2.2 * s, 3.3 * s, 2.3 * s, -.35), s), raiz(u, v), .8 * s);
+    const saw = x => { const f = (x % 1 + 1) % 1; return f < .82 ? .3 + .7 * f / .82 : 1 - .7 * sm((f - .82) / .18); };   // sobe devagar, cai curto
+    const penas = (u, v) => {   // anjo: quanto cada face sai (relevo das penas)
+      const [r, a] = polar(u, v), e1 = s * (AR * .7 + .45 * arco(a / (9 * deg))) - r, e2 = s * (AR * .42 + .35 * arco(a / (12 * deg) + .5)) - r;
+      return Math.max(.2 * s * saw((a - (AA - AD / 2) * deg) / (AD * deg)) * sm((r - AR * .85 * s) / s), .3 * s * sm(e1 / .5) + .16 * s * sm(e2 / .5));
+    };
+    const sulco = (u, v, f) => f < -.3 ? Math.min(Math.abs(f + s), Math.abs(Math.hypot(u - 5.7 * s, v - 4.3 * s) - 1.3 * s), Math.abs(Math.hypot(u - 4 * s, v + 2.5 * s) - .75 * s)) : 9;   // borboleta: contorno por dentro e duas bolinhas
+    const UMAX = (anjo ? AU : 10.5) * s, w0 = [];
+    const lado = sg => {
+      const dx = sg * Math.sin(phi), dz = -Math.cos(phi), nx = Math.cos(phi), nz = sg * Math.sin(phi), Qx = X0 + sg * xr;
+      let uB = 30; for (let j = 0; j < 120; j++) { const dd = body(Qx + dx * uB, yc, dz * uB); if (dd < .005) break; uB -= Math.max(dd * .8, .01); }   // costas, na altura do meio da asa
+      for (const [uu, vv] of [[UMAX, 0], [UMAX * .8, 9 * s], [UMAX, AV * s]]) w0.push(new V3(Qx + dx * (uB + uu), yc + vv, dz * (uB + uu)));   // pontas (caixa da malha)
+      return (x, y, z) => {
+        const px = x - Qx, u = px * dx + z * dz - uB, w = px * nx + z * nz, v = y - yc;
+        if (Math.abs(w) > 2.5 || u > UMAX + 2 || u < -7 || v > (anjo ? AV : 10) * s + 1 || v < -20) return 9;
+        let f = forma(u, v), g = f;
+        if (g > 0) for (let k = .4; k <= (u + 7) / .84 && g > -.3; k += .4) g = Math.min(g, forma(u + .84 * k, v + k));   // saia embaixo, a 40° da vertical (a 45° a textura passava em pontinhos vermelhos)
+        if (anjo) return smax(g, Math.abs(w) - s * (1.1 - .3 * sm(u / (10 * s))) / 2 - (f < .5 ? penas(u, v) : 0), .3);
+        const th = s * (1.2 - .3 * sm(u / (9 * s))), gr = sulco(u, v, f);
+        return smax(g, Math.abs(w) - th / 2 + (gr < .4 ? .22 * sm(1 - gr / .38) : 0), .3);
+      };
+    };
+    const asaE = lado(-1), asaD = lado(1);
+    sdAcc = (x, y, z) => z > 2 ? 9 : Math.min(asaE(x, y, z), asaD(x, y, z));
+    accY0 = Math.max(0, yc - 20); accK = .3; ext = w0;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+};
+
+acessorio({ id: 'nada',
+  nome: 'nenhum',
+  onde: 'cima e baixo',
+  icone: () => NADA });
+
+// o chapéu (v19) é montado na shape (sdHat, 21-forma.js) e a caixa dele em catBox
+acessorio({ id: 'chapeu',
+  nome: 'chapéu',
+  onde: 'cima',
+  semOrelhas: true,
+  nave: 'chapeu',
+  icone: () => CAB_LISA + '<rect x="7" y="1.8" width="10" height="9.4" rx="1.6"/><rect x="2.6" y="10.2" width="18.8" height="2.8" rx="1.4"/>',
+  forma: ({ sdHat, R }) => ({ sdAcc: (x, y, z) => sdHat(x, y, z), accY0: R.hat.y0 - 6, accK: .3, paintIn: null, accTop: 0, ext: null }) });
+
+// a gravata-borboleta (v33) é relevo do corpo na própria shape (tieH, 21-forma.js): sem forma aqui
+acessorio({ id: 'gravata',
+  nome: 'gravata-borboleta',
+  onde: 'baixo',
+  icone: () => BUSTO + `<path d="M12 11.6 6.4 8.4v6.4zM12 11.6l5.6-3.2v6.4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="${circ(12, 11.6, 1.7)}"/>` });
+
+acessorio({ id: 'cachecol',
+  nome: 'cachecol',
+  onde: 'baixo',
+  icone: () => BUSTO + '<rect x="5.6" y="9.6" width="12.8" height="3.4" rx="1.7"/><rect x="13.2" y="11" width="3.4" height="8.6" rx="1.2"/>',
+  forma: ctx => {
+  const { tail, band, strip, rampB, neck, chestU, caiu, nk, inclina } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const Y = neck + .3, kU = 2.2, kY = Y - 1.2;
+    sdAcc = (x, y, z, t) => {
+      [x, y] = inclina(x, y);   // v155
+      if (Math.abs(y - Y) > 11) return 9;
+      const a = Math.atan2(x, z), u = chestU(x, z);
+      let d = band(t, y - Y + .45 * Math.cos(a) - .25 * Math.sin(3 * a), 1 + .12 * Math.sin(2 * a + 1), 1.5, nk);   // rolo do cachecol (v55: mais fino), mais baixo na frente, meio torto
+      if (z > 0) {
+        const r = Math.hypot(u - kU, y - kY);
+        d = Math.min(d, t - smin(1.45, 1.75 - r, .5));   // nó: lados em 45°
+        for (const [u0, du, len] of [[kU - .5, .18, 7.5], [kU + .9, .42, 5.8]]) {   // as duas pontas penduradas no peito
+          const tail = smax(smax(strip(t, u - u0 - du * (kY - y), .7, 1.05), rampB(t, kY - len, y, .7, nk), .25), y - kY, .3);
+          d = Math.min(d, tail);
+        }
+      }
+      return d;
+    };
+    accY0 = neck - 11 - caiu;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v55: bolsa carteiro de verdade: caixa de cantos redondos, frente abaulada, aba com borda curva, presilha; alça chata presa no alto da bolsa
+acessorio({ id: 'bolsa',
+  nome: 'bolsa de lado',
+  onde: 'baixo',
+  icone: () => BUSTO + `<path d="M8.4 9.4 16 16.6" ${TR} stroke-width="1.8"/><rect x="13" y="15" width="7.4" height="6" rx="1.6"/>`,
+  forma: ctx => {
+  const { sz, leanAt, body, deg, base, R2, strip, rampB, neck, neckX, rbox, flapOn } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const deg = Math.PI / 180, by = neck * .44, ba = 58 * deg, bt = new V3(Math.cos(ba), 0, -Math.sin(ba)), bn = new V3(Math.sin(ba), 0, Math.cos(ba));
+    let br = 0; for (let r = 25; r > 0; r -= .02) if (base(leanAt(by) + bn.x * r, by, bn.z * r) < 0) { br = r; break; }
+    const C = new V3(leanAt(by) + bn.x * (br - .5), by, bn.z * (br - .5)), BW = 2.9, BH = 3, BD = 2.4;   // fundo da bolsa um pouco dentro do corpo (encosta no lado curvo)
+    const top = C.clone().addScaledVector(bt, -1.9); top.y += BH - .4;   // onde a alça prende: canto de cima, do lado da frente do gato
+    const back = C.clone().addScaledVector(bt, 1.9); back.y += BH - .4;   // nas costas a alça prende no canto de cima de trás
+    // v56: alça = linha desenhada NA superfície do corpo (sem o rabo): do alto da bolsa, atravessa o peito, passa pelo ombro e desce pelas costas
+    // até o canto de trás da bolsa. Antes era uma faixa reta atravessando o corpo: no lado do pescoço ela ficava quase deitada na superfície e
+    // virava uma prateleira cortada reta, e nas costas terminava no meio. Onde cruza o rabo, a alça passa por baixo dele (fica dentro do rabo).
+    let ax = neckX - 20; while (ax < neckX && body(ax, neck + 1.2, 0) >= 0) ax += .02;
+    const A = [ax, neck + 1.2];   // por cima do ombro: a reta passa rente ao lado do corpo, aí a frente e as costas se encontram
+    const onBody = (P1, sz) => {   // pontos da superfície ao longo da reta A–P1 (vista de frente), do lado da frente (sz 1) ou de trás (-1)
+      const out = [];
+      for (let i = 0; i <= 240; i++) {
+        const k = i / 240, x = A[0] + (P1[0] - A[0]) * k, y = A[1] + (P1[1] - A[1]) * k;
+        if (body(x, y, 0) >= 0) continue;
+        let z = sz * 30;
+        for (let j = 0; j < 80; j++) { const d = body(x, y, z); if (d < .005) break; z -= sz * Math.max(d * .8, .01); }
+        const q = new V3(x, y, z);
+        if (!out.length || q.distanceTo(out[out.length - 1]) > .4) out.push(q);
+      }
+      return out;
+    };
+    // nas costas: dá a volta pelo corpo (ângulo em volta do eixo e altura andando juntos) do ombro até o canto de trás da bolsa, que fica no lado.
+    // Reta vista de frente, como na frente, terminava nas costas atrás da bolsa e faltava o pedaço até ela.
+    const th0 = -Math.PI / 2, th1 = Math.atan2(back.x - leanAt(back.y), back.z) - 2 * Math.PI, BKP = [];
+    for (let i = 0; i <= 160; i++) {
+      const k = i / 160, th = th0 + (th1 - th0) * k, y = A[1] + (back.y - A[1]) * k, cx = leanAt(y), dx = Math.sin(th), dz = Math.cos(th);
+      let r = 30; for (let j = 0; j < 80; j++) { const d = body(cx + dx * r, y, dz * r); if (d < .005) break; r -= Math.max(d * .8, .01); }
+      const q = new V3(cx + dx * r, y, dz * r);
+      if (!BKP.length || q.distanceTo(BKP[BKP.length - 1]) > .4) BKP.push(q);
+    }
+    const SP = [...onBody([top.x, top.y], 1).reverse(), ...BKP];
+    const lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9); for (const q of SP) { lo.min(q); hi.max(q); }
+    const strapD = (x, y, z) => {   // distância até a linha da alça
+      let m = 1e9;
+      for (let i = 1; i < SP.length; i++) {
+        const a = SP[i - 1], b = SP[i], ex = b.x - a.x, ey = b.y - a.y, ez = b.z - a.z, px = x - a.x, py = y - a.y, pz = z - a.z;
+        const h = Math.max(0, Math.min(1, (px * ex + py * ey + pz * ez) / (ex * ex + ey * ey + ez * ez))), dx = px - ex * h, dy = py - ey * h, dz = pz - ez * h;
+        m = Math.min(m, dx * dx + dy * dy + dz * dz);
+      }
+      return Math.sqrt(m);
+    };
+    // fivela no peito: a 36% do caminho da frente, com o referencial da alça ali (ao longo, através, normal)
+    const nF = onBody([top.x, top.y], 1).length, bi = Math.round((nF - 1) * .64), BK = SP[bi], bd = SP[bi + 1].clone().sub(SP[bi - 1]).normalize();
+    const e = .01, bN = new V3(body(BK.x + e, BK.y, BK.z) - body(BK.x - e, BK.y, BK.z), body(BK.x, BK.y + e, BK.z) - body(BK.x, BK.y - e, BK.z), body(BK.x, BK.y, BK.z + e) - body(BK.x, BK.y, BK.z - e)).normalize();
+    const bB = new V3().crossVectors(bN, bd).normalize();
+    const edge = u => .2 - .9 * (1 - (u / BW) ** 2);   // borda da aba: mais baixa no meio
+    sdAcc = (x, y, z, t) => {
+      if (y > hi.y + 3 || y < by - BH - 4) return 9;
+      let d = 9;
+      if (t < 1.5 && x > lo.x - 3 && x < hi.x + 3 && z > lo.z - 3 && z < hi.z + 3) d = strip(t, strapD(x, y, z), .45, .6);   // alça chata
+      const kx = x - BK.x, ky = y - BK.y, kz = z - BK.z;
+      if (kx * kx + ky * ky + kz * kz < 9) {   // fivela: argola quadrada em volta da alça
+        const fb = Math.max(Math.abs(kx * bd.x + ky * bd.y + kz * bd.z) * 1.6, Math.abs(kx * bB.x + ky * bB.y + kz * bB.z));
+        d = Math.min(d, smax(t - .8, (fb - .85 - .8 + t) * R2, .15));
+      }
+      const qx = x - C.x, qy = y - C.y, qz = z - C.z, u = qx * bt.x + qz * bt.z, w = qx * bn.x + qz * bn.z;
+      const wd = w + .45 * (u / BW) ** 2 + .25 * (qy / BH) ** 2;   // frente abaulada
+      let bag = rbox(u, qy + .95, wd - BD / 2, BW, BH + .95, BD / 2, .85);   // caixa: desce 1,9 mm a mais junto do corpo, cortada em rampa (fundo em cunha)
+      bag = smax(bag, rampB(t, by - BH - 1.9, y, 0), .4);
+      const flap = flapOn(bag, qy, edge(u), .32);   // aba por cima da parte de cima
+      const tab = smax(smax(bag - .62, (Math.abs(u) - .42 - .3 + bag) * R2, .1), ((edge(0) - 1.5) - qy - .3 + bag) * R2, .1);   // presilha que desce da aba
+      return Math.min(d, bag, flap, smax(tab, qy - edge(0) - .5, .1));
+    };
+    accY0 = by - BH - 5; accK = .2;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+acessorio({ id: 'bone',
+  nome: 'boné',
+  onde: 'cima',
+  semOrelhas: true,
+  alto: true,
+  nave: 'chapeu',
+  icone: () => CAB_LISA + '<path d="M4.8 12.4a7.2 7.2 0 0 1 14.4 0z"/><path d="M17 10.6h4.6a1.4 1.4 0 0 1 0 2.8H17z"/>',
+  forma: formaGorro });
+
+acessorio({ id: 'gorro',
+  nome: 'gorro',
+  onde: 'cima',
+  semOrelhas: true,
+  alto: true,
+  nave: 'gorro',
+  icone: () => CAB_LISA + `<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><rect x="4.2" y="10.6" width="15.6" height="3.4" rx="1.7"/><path d="${circ(12, 3, 2.1)}"/>`,
+  forma: formaGorro });
+
+// v55: sem alças; aba de cima com duas tiras e fivelas, bolso da frente com aba própria, bolsinhos dos lados
+acessorio({ id: 'mochila',
+  nome: 'mochila',
+  onde: 'baixo',
+  icone: () => BUSTO + `<rect x="2.4" y="11.4" width="4.2" height="9" rx="1.8"/><rect x="17.4" y="11.4" width="4.2" height="9" rx="1.8"/><path d="M8.6 10.4v9.4M15.4 10.4v9.4" ${TR} stroke-width="1.8"/>`,
+  forma: ctx => {
+  const { cy, leanAt, R2, strip, rampB, neck, flapOn } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const cy = neck * .6, W = 4.6, Hh = 5.6, D = 2.3, fe = x => cy + 1.2 - .7 * (1 - (x / W) ** 2);
+    sdAcc = (x, y, z, t) => {
+      if (y > cy + Hh + 2 || y < cy - Hh - 4 || z > 0) return 9;
+      x -= leanAt(y);
+      const pk = smax(smax(smax(Math.abs(x) - W, Math.abs(y - cy + D / 2) - Hh - D / 2, 1.4), t - D, .7), rampB(t, cy - Hh, y, D), .5);   // caixa desce D a mais junto do corpo: o fundo vira a rampa (fundo reto ficava pendurado)
+      let d = smax(pk, z + 2.5, .5);
+      d = Math.min(d, flapOn(pk, y, fe(x), .35));   // aba de cima
+      const pe = cy - 1.1;   // bolso da frente: caixa saindo 1 mm, com aba
+      const po = smax(smax(smax(Math.abs(x) - 3.1, Math.abs(y - cy + 2.6) - 2.8, .9), pk - 1, .35), rampB(pk, cy - 4.4, y, 1), .3);   // a rampa de baixo cai na frente reta da mochila (na rampa do fundo, virava teto)
+      d = Math.min(d, po, flapOn(po, y, pe - .5 - .3 * (1 - (x / 3.1) ** 2), .28));
+      for (const sx of [-1, 1]) {
+        const st = smax(strip(pk, x - sx * 2.1, .25, .38), rampB(pk, fe(sx * 2.1) - 1.7, y, .25), .1);   // tiras da aba, descem até as fivelas
+        const fv = smax(pk - .55, (Math.max(Math.abs(x - sx * 2.1) * 1.3, Math.abs(y - fe(sx * 2.1) + 1.3) * 1.8) - .7 - .55 + pk) * R2, .1);   // fivela
+        const sp = smax(smax(smax(Math.abs(x - sx * (W + .3)) - 1.1, Math.abs(y - cy + 3.6) - 2.9, .7), t - D + .3, .4), rampB(t, cy - 4.5, y, D - .3), .3);   // bolsinho do lado
+        d = Math.min(d, st, fv, smax(sp, z + 1.5, .4));
+      }
+      return d;
+    };
+    accY0 = cy - Hh - 4; accK = .2;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// laço deitado no alto da cabeça, do lado da orelha direita
+acessorio({ id: 'laco',
+  nome: 'laço na cabeça',
+  onde: 'cima',
+  nave: 'laco',
+  icone: () => CAB_OREL + `<path d="M15.6 6.4 10.8 3v6.8zM15.6 6.4l4.8-3.4v6.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="${circ(15.6, 6.4, 1.5)}"/>`,
+  forma: ctx => {
+  const { R, P, n, T, bowH, ladoCabeca } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const k = Math.min(1, R.head / 6), { P, N, X, Y } = ladoCabeca(k, -22 * Math.PI / 180), T = { w: 2.9 * k, h: 2 * k };
+    sdAcc = (x, y, z, t) => {
+      const qx = x - P.x, qy = y - P.y, qz = z - P.z, n = qx * N.x + qy * N.y + qz * N.z;
+      if (Math.abs(n) > 3 || Math.abs(qx) + Math.abs(qy) + Math.abs(qz) > 9) return 9;
+      const bh = bowH(qx * X.x + qy * X.y + qz * X.z, qx * Y.x + qy * Y.y + qz * Y.z, T, 1.3 * k);
+      return bh > .08 ? t - bh : 9;
+    };
+    accY0 = P.y - 6; accK = .05;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v55: mais fina e curva, mais baixa na frente (como coleira de verdade, caída no peito)
+acessorio({ id: 'coleira',
+  nome: 'coleira',
+  onde: 'baixo',
+  icone: () => BUSTO + `<rect x="6.6" y="10" width="10.8" height="2.4" rx="1.2"/><path d="${circ(12, 14.4, 1.8)}"/>`,
+  forma: ctx => {
+  const { R2, band, neck, chestU, caiu, nk, inclina } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const Yb = neck + .5, dip = 1.2, tY = Yb - dip - 1.45;
+    sdAcc = (x, y, z, t) => {
+      [x, y] = inclina(x, y);   // v155
+      if (Math.abs(y - neck) > 5) return 9;
+      const a = Math.atan2(x, z);
+      let d = band(t, y - Yb + dip * (1 + Math.cos(a)) / 2, .55, .45, nk);
+      if (z > 0) d = Math.min(d, smax(t - .55, (Math.hypot(chestU(x, z), y - tY) - .95 - .55 + t) * R2, .15));   // plaquinha redonda na frente
+      return d;
+    };
+    accY0 = neck - 5 - caiu;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: anel de 5 pontas retas em pé no alto da cabeça, entre as orelhas; desce até a cabeça em toda a volta
+acessorio({ id: 'coroa',
+  nome: 'coroa',
+  onde: 'cima',
+  alto: true,
+  nave: 'coroa',
+  icone: () => CAB_OREL + '<path d="M7 11V4.6l2.5 2.6L12 3.4l2.5 3.8L17 4.6V11z"/>',
+  forma: ctx => {
+  const { R, ox, oz, toL, toW, base, NA, topY } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const k = Math.min(1.15, R.head / 6), Rr = 2.5 * k, th = .8, Hb = 1.3 * k, Pk = 1.9 * k, NA = 72, yb = new Float64Array(NA + 1);
+    for (let i = 0; i <= NA; i++) { const a = i / NA * 2 * Math.PI; let y = topY + 2; while (y > topY - 9) { const p = toW(ox + Math.sin(a) * Rr, y, oz + Math.cos(a) * Rr); if (base(p.x, p.y, p.z) < 0) break; y -= .04; } yb[i] = y; }
+    const Ym = Math.max(...yb), ybA = a => { const f = ((a / (2 * Math.PI)) % 1 + 1) % 1 * NA, i = f | 0; return yb[i] + (yb[i + 1] - yb[i]) * (f - i); };
+    sdAcc = (x, y, z) => {
+      const [lx, ly, lz] = toL(x, y, z), rx = lx - ox, rz = lz - oz, rho = Math.hypot(rx, rz);
+      if (ly < Ym - 10 || ly > Ym + Hb + Pk + 2 || rho > Rr + 3) return 9;
+      const a = Math.atan2(rx, rz), f = ((a * 5 / (2 * Math.PI)) % 1 + 1) % 1, tri = 1 - 2 * Math.min(f, 1 - f);   // 1 na ponta (uma na frente), 0 no vão
+      const top = Ym + Hb + Pk * tri ** 1.3;
+      return smax(smax(Math.abs(rho - Rr) - th / 2, ly - top, .3), ybA(a) - .6 - ly, .2);
+    };
+    accY0 = Ym - 10; accTop = Ym + Hb + Pk + .5; accK = .25;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: chapéu de festa: cone em pé no alto da cabeça, meio torto para a direita, pompom na ponta (cone de 45° embaixo)
+acessorio({ id: 'festa',
+  nome: 'chapéu de festa',
+  onde: 'cima',
+  alto: true,
+  nave: 'cone',
+  icone: () => CAB_OREL + `<path d="M8.6 10.6 13.8 1.8l3.4 8.2z"/><path d="${circ(14, 2, 1.7)}"/>`,
+  forma: ctx => {
+  const { R, ox, oz, toL, toW, T, base, R2, topY } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const k = Math.min(1.15, R.head / 6), rb = 2.4 * k, Hc = 6.4 * k, tl = 13 * Math.PI / 180;
+    // a base fica onde a cabeça já é mais larga que ela em toda a volta: a base do cone fica dentro da cabeça (sem beiral)
+    let yb = topY; for (; yb > topY - 12; yb -= .05) { let ok = true; for (let i = 0; i < 24 && ok; i++) { const a = i / 24 * 2 * Math.PI, p = toW(ox + Math.sin(a) * (rb + .25), yb, oz + Math.cos(a) * (rb + .25)); if (base(p.x, p.y, p.z) > 0) ok = false; } if (ok) break; }
+    const B = [ox, yb, oz], T = [ox + Math.sin(tl) * Hc, yb + Math.cos(tl) * Hc, oz], pr = 1.05 * k;
+    sdAcc = (x, y, z) => {
+      const [lx, ly, lz] = toL(x, y, z);
+      if (ly < yb - 3 || ly > T[1] + 3 || Math.abs(lx - ox) > 7 || Math.abs(lz - oz) > 7) return 9;
+      const rp = Math.hypot(lx - T[0], lz - T[2]), py = T[1] + pr * .3;
+      return smin(sdCone(lx, ly, lz, B, T, rb, .5 * k), smax(Math.hypot(rp, ly - py) - pr, (rp - (ly - py + pr * 1.42)) * R2, .25), .35);
+    };
+    accY0 = yb - 3; accTop = T[1] + pr * 1.6 + .5; accK = .3;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: flor de 5 pétalas em relevo no lugar do laço, miolo redondo mais alto (para pintar de outra cor)
+acessorio({ id: 'flor',
+  nome: 'flor',
+  onde: 'cima',
+  nave: 'laco',
+  icone: () => CAB_OREL + `<path d="${[0, 72, 144, 216, 288].map(g => { const r = g * Math.PI / 180, x = 16 + 2.6 * Math.sin(r), y = 6.6 - 2.6 * Math.cos(r); return circ(+x.toFixed(2), +y.toFixed(2), 1.9); }).join('')}"/>`,
+  forma: ctx => {
+  const { R, P, sm, relief, ladoCabeca } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const k = Math.min(1, R.head / 6), { P, N, X, Y } = ladoCabeca(k, 0), Rf = 2.4 * k;
+    const petals = (u, v) => { const r = Math.hypot(u, v), a = Math.atan2(v, u) - Math.PI / 2; return r - Rf * (.56 + .44 * Math.abs(Math.cos(2.5 * a)) ** .7); };   // uma pétala para cima
+    sdAcc = (x, y, z, t) => {
+      const qx = x - P.x, qy = y - P.y, qz = z - P.z;
+      if (Math.abs(qx) + Math.abs(qy) + Math.abs(qz) > 8 || Math.abs(qx * N.x + qy * N.y + qz * N.z) > 1.8) return 9;   // longe do plano da flor (no Bram sobrava um pedacinho solto na orelha)
+      const u = qx * X.x + qy * X.y + qz * X.z, v = qx * Y.x + qy * Y.y + qz * Y.z, r = Math.hypot(u, v);
+      const h = Math.max(relief(petals, u, v, .9 * k), 1.35 * k * sm((.85 * k - r) / (.55 * k)));   // miolo: domo baixo
+      return h > .06 ? t - h : 9;
+    };
+    accY0 = P.y - 6; accK = .05;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: faixa em volta da cabeça acima dos olhos (cai um pouco para trás), nó do lado direito atrás com duas pontas penduradas
+acessorio({ id: 'bandana',
+  nome: 'bandana',
+  onde: 'cima',
+  nave: 'gorro',
+  icone: () => CAB_OREL + '<path d="M4.4 10.2h15.2v3.2H4.4z"/><path d="M19.6 11.8l2.4 3.6-1.4 1-2.2-3.4z"/><path d="M19 12.4l.6 5-1.8.2-.4-4.6z"/>',
+  forma: ctx => {
+  const { R, ox, oz, toL, tail, strip, rampB, eyeGap } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    let Yb = R.hat.y0 - .4; const h = .9, th = .6, kA = 2.05;
+    sdAcc = (x, y, z, t) => {
+      const [lx, ly, lz] = toL(x, y, z), cut = Yb + .11 * (lz - oz), dy = ly - cut;
+      if (dy > 3 || dy < -8) return 9;
+      let d = smax(smax(t - th, dy - h, .3), (t - th - (dy + h) * .65) / 1.19, .3);   // faixa: borda de baixo em rampa mais deitada que a do cachecol (do lado da cabeça, 45° virava teto)
+      const rx = lx - ox, rz = lz - oz, a = Math.atan2(rx, rz), rho = Math.hypot(rx, rz);
+      let da = a - kA; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI;
+      if (Math.abs(da) < 1.2) {
+        const u = rho * da, kY = -.2;
+        d = Math.min(d, t - smin(1.15, 1.45 - Math.hypot(u, (dy - kY) * (dy < kY ? .6 : 1)), .5));   // nó: lados em 45°, embaixo mais deitado
+        for (const [u0, du, len] of [[-.4, -.3, 3.4], [.6, .25, 2.8]]) {   // pontas penduradas, abrindo
+          const tail = smax(smax(strip(t, u - u0 - du * (kY - dy), .55, .8), rampB(t, kY - len, dy, .55), .25), dy - kY, .3);
+          d = Math.min(d, tail);
+        }
+      }
+      return d;
+    };
+    for (let i = 0; i < 3; i++) { const m = eyeGap(sdAcc); if (m >= .38) break; Yb += .4 - m; }   // longe do alto dos olhos, como o gorro
+    accY0 = Yb - 9; accK = .25;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: capa nas costas, do pescoço até o chão, colada no corpo (o rabo passa por cima), com ondas e uma presilha redonda na frente do pescoço
+acessorio({ id: 'capa',
+  nome: 'capa',
+  onde: 'baixo',
+  alto: true,
+  icone: () => `<path d="M5.6 9.4 3 22h18L18.4 9.4z"/>` + `<g ${AP}><path d="${circ(12, 6.6, 4.6)}"/><path d="${circ(12, 17.8, 7, 6.2)}"/></g>` + `<path d="${circ(12, 11.4, 1.4)}"/>`,
+  forma: ctx => {
+  const { leanAt, body, R2, band, neck, chestU, nk, inclina } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const Yt = neck + .3;
+    sdAcc = (x, y, z, t) => {
+      const [xi, yi] = inclina(x, y);   // v155: gola, presilha e o alto da capa inclinados com o pescoço
+      if (yi > neck + 3) return 9;
+      const x0 = x - leanAt(y), a = Math.atan2(x0, z), tb = body(x, y, z); if (tb > 4) return 9;   // sem o rabo (passa por cima)
+      let d = 9;
+      if (yi > neck - 3) {   // gola fina e presilha
+        d = band(t, yi - Yt + 1 * (1 + Math.cos(Math.atan2(xi, z))) / 2, .5, .45, nk);
+        if (z > 0) d = Math.min(d, smax(t - .7, (Math.hypot(chestU(xi, z), yi - (Yt - 2.1)) - .8 - .7 + t) * R2, .15));
+      }
+      const f = Math.min(1, Math.max(0, (Yt - y) / Yt)), back = Math.PI - Math.abs(a), rr = Math.hypot(x0, z);
+      // ondas (pedido do Daniel): dobras de ~6 mm que descem pelas costas curvando um pouco (a fase anda com a altura), quase lisas no pescoço e fundas embaixo;
+      // os lados ondulam; a barra vai até o chão (barra subindo entre as dobras ficava em balanço onde a base arredonda para dentro)
+      const ph = back * rr * 1.05 + 1.6 * Math.sin(y * .16 + back * 1.3), wave = .5 + .5 * Math.sin(ph);   // dobra a cada ~6 mm, medida ao longo das costas
+      const th = .6 + .5 * f + 1.5 * f ** .9 * wave, half = 1.05 + .4 * f + .08 * f * Math.sin(y * .45 + 1);   // até ~85° das costas: abrindo mais, no Mallow a borda caía nas patas de trás e sobravam bolinhas soltas no chão
+      let cape = smax(smax(tb - th, (back - half) * rr, .3), yi - Yt, .3);
+      return Math.min(d, cape);
+    };
+    accY0 = -1; accK = .25;
+  }
+  // v144: a capa grossa embaixo passava da caixa na coxa do Lofty (malha aberta): a caixa cresce 3 mm para os lados e para trás
+  return { sdAcc, accY0, accK, paintIn, accTop, ext, caixa: b => { b.min.x -= 3; b.max.x += 3; b.min.z -= 3; } };
+} });
+
+// v144: faixa de karatê na cintura, nó na frente um pouco de lado, duas pontas penduradas. O rabo passa por cima dela.
+acessorio({ id: 'faixa',
+  nome: 'faixa de karatê',
+  onde: 'baixo',
+  icone: () => BUSTO + '<rect x="5" y="15" width="14" height="2.6" rx="1.3"/><path d="M13 16.2l-1.6 6 1.6.4 1.2-6zM14 16.2l2.4 5.4 1.5-.7-2.4-5.2z"/>',
+  forma: ctx => {
+  const { leanAt, body, tail, band, strip, rampB, neck, chestU } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const Y = neck * .42, kU = 1.5, kY = Y - .1;
+    sdAcc = (x, y, z, t) => {
+      if (Math.abs(y - Y) > 8) return 9;
+      const tb = body(x, y, z); if (tb > 3) return 9;
+      const x0 = x - leanAt(y);
+      let d = band(tb, y - Y, .6, .95);
+      if (z > 0) {
+        const u = chestU(x0, z), r = Math.hypot(u - kU, y - kY);
+        d = Math.min(d, tb - smin(1.25, 1.6 - r, .5));   // nó
+        for (const [uu, du, len] of [[kU - .6, -.35, 4.6], [kU + .7, .35, 3.9]]) {
+          const tail = smax(smax(strip(tb, u - uu - du * (kY - y), .6, .7), rampB(tb, kY - len, y, .6), .25), y - kY, .3);
+          d = Math.min(d, tail);
+        }
+      }
+      return d;
+    };
+    accY0 = Y - 8; accK = .25;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: ukulele em relevo na barriga, inclinado: corpo em 8 com boca, braço subindo para o lado e a mão (cabeça) no fim
+acessorio({ id: 'ukulele',
+  nome: 'ukulele',
+  onde: 'baixo',
+  icone: () => BUSTO + `<path d="${circ(9, 18.4, 3.4)}"/><path d="${circ(11.4, 15.6, 2.6)}"/><path d="M12 15.4 18.6 8l1.3 1.2-6.6 7.4z"/><path d="M18 6.6l2.4-1.6 1.6 1.8-1.6 2.4z"/>`,
+  forma: ctx => {
+  const { cy, leanAt, sm, relief, neck, chestU } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const s = Math.min(1.15, Math.max(.7, neck / 34)), cy = neck * .34, c = Math.cos(42 * Math.PI / 180), sn = Math.sin(42 * Math.PI / 180), u0 = -2.6 * s;
+    const frame = (u, v) => { const p = u - u0, q = v - cy; return [p * c + q * sn, -p * sn + q * c]; };   // ao longo do braço, através
+    const corpo = (u, v) => { const [al, ac] = frame(u, v); return smin(Math.hypot(al, ac) - 3.7 * s, Math.hypot(al - 4.3 * s, ac) - 2.9 * s, 1.6 * s); };
+    const braco = (u, v) => { const [al, ac] = frame(u, v); return smax(Math.abs(ac) - .8 * s, Math.abs(al - 9.4 * s) - 3.4 * s, .2); };
+    const mao = (u, v) => { const [al, ac] = frame(u, v); return smax(Math.abs(ac) - 1.15 * s, Math.abs(al - 13.9 * s) - 1.3 * s, .6); };
+    const yTop = cy + 15.5 * s * sn + 1.5, yBot = cy - 3.8 * s - 1;
+    sdAcc = (x, y, z, t) => {
+      if (z < 0 || y > yTop + 2 || y < yBot - 3) return 9;
+      const u = chestU(x - leanAt(y), z), [al, ac] = frame(u, y);
+      let h = Math.max(relief(corpo, u, y, 1.8 * s), relief(braco, u, y, 1.1 * s), relief(mao, u, y, 1.2 * s));
+      if (h > .5) {
+        h -= .55 * s * sm((1.05 * s - Math.hypot(al - 4 * s, ac)) / (.5 * s));   // boca: covinha redonda (pintar de escuro)
+        h += .35 * s * sm((.3 * s - Math.max(Math.abs(al + 1.4 * s) - .35 * s, Math.abs(ac) - 1.6 * s)) / .3);   // cavalete
+      }
+      return h > .03 ? t - h : 9;
+    };
+    accY0 = yBot - 3; accK = .1;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v144: gravata social: gola fina em volta do pescoço, nó em trapézio e a gravata descendo pelo peito até a ponta em V
+acessorio({ id: 'gsocial',
+  nome: 'gravata social',
+  onde: 'baixo',
+  icone: () => BUSTO + '<path d="M10.6 10.4h2.8l-.5 2h-1.8z"/><path d="M11.1 12.6h1.8l1.3 6.4L12 21.4 9.8 19z"/>',
+  forma: ctx => {
+  const { L, leanAt, band, relief, neck, chestU, caiu, nk, inclina } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const s = Math.min(1.2, Math.max(.7, neck / 34)), yk = neck + .1 * s, hk = 2.3 * s, L = neck * .4, yT = yk - hk - L, Yb = neck + .5;
+    const knot = (u, v) => smax(Math.abs(u) - (.62 * s + .34 * s * (v - yk + hk) / hk), Math.abs(v - yk + hk / 2) - hk / 2, .25);
+    const blade = (u, v) => { const w = .6 * s + 1.15 * s * Math.min(1, Math.max(0, (yk - hk - v) / (L * .7))); return smax(smax(Math.abs(u) - w, (yT + .9 * Math.abs(u) - v) / 1.345, .25), v - yk + hk - .4, .2); };
+    sdAcc = (x, y, z, t) => {
+      const [xi, yi] = inclina(x, y);   // v155: gola e nó inclinados com o pescoço; a gravata desce seguindo o corpo torto
+      if ((y > neck + 3 && yi > neck + 3) || y < yT - 3) return 9;
+      x -= leanAt(y);
+      let d = yi > neck - 3 ? band(t, yi - Yb + .8 * (1 + Math.cos(Math.atan2(xi, z))) / 2, .45, .45, nk) : 9;   // gola: mais baixa na frente
+      if (z > 0) { const h = Math.max(relief(blade, chestU(x, z), y, .8), relief(knot, chestU(xi, z), yi, 1.2)); if (h > .03) d = Math.min(d, t - h); }
+      return d;
+    };
+    accY0 = Math.min(yT, neck - caiu) - 3; accK = .1;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v145: chifre de unicórnio na testa, acima dos olhos: cone em espiral (3 sulcos rasos torcidos), em pé e 20° para a frente
+acessorio({ id: 'chifre',
+  nome: 'chifre de unicórnio',
+  onde: 'cima',
+  alto: true,
+  nave: 'chifre',
+  icone: () => CAB_OREL + '<path d="M10.2 10.6 12.6 1.2l1.4 9.6z"/>',
+  forma: ctx => {
+  const { R, ox, L, toL, T, front, topY, eyePts } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    // (com o cone fino, o lado de baixo fica a ~30° da vertical: imprime sem suporte); a base entra 1,5 mm na cabeça
+    const k = Math.min(1.15, R.head / 6), rb = 1.75 * k, L = 6 * k, tl = 20 * Math.PI / 180;   // v146 (pedido do Daniel): mais grosso para imprimir (base 1,3 → 1,75, ponta 0,28 → 0,55)
+    const eyeTop = Math.max(...eyePts.map(p => toL(p.x, p.y, p.z)[1]));
+    const y0 = Math.min(eyeTop + rb + .7, topY - .6), z0 = front(ox, y0) - 1.5;
+    const B = [ox, y0, z0], dir = [0, Math.cos(tl), Math.sin(tl)], T = [ox, y0 + dir[1] * (L + 1.5), z0 + dir[2] * (L + 1.5)];
+    const e2 = [0, -dir[2], dir[1]];   // e1 = x; e2 = perpendicular ao eixo, no plano y-z
+    sdAcc = (x, y, z) => {
+      const [lx, ly, lz] = toL(x, y, z), px = lx - B[0], py = ly - B[1], pz = lz - B[2];
+      if (py < -3 || py > L + 4 || Math.abs(px) > rb + 2) return 9;
+      let d = sdCone(lx, ly, lz, B, T, rb, .55 * k);
+      if (d < .5) {
+        const sAx = py * dir[1] + pz * dir[2], th = Math.atan2(px, py * e2[1] + pz * e2[2]), fade = Math.max(0, Math.min(1, (L + 1.5 - sAx) / 2)) * Math.min(1, Math.max(0, (sAx - 1.6) / 1));
+        d += .26 * k * fade * (.5 + .5 * Math.cos(3 * th - sAx * 2.4 / k));   // espiral: sulcos rasos que giram subindo
+      }
+      return d;
+    };
+    accY0 = y0 - 3; accTop = T[1] + 1; accK = .5;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v164 (pedido do Daniel): chapéu de bruxa e capacete viking em cima (o viking fica junto do gorro e do boné); lenço de cowboy, pochete,
+// asas de borboleta e asas de anjo embaixo
+// chapéu de bruxa: aba larga como a do chapéu (embaixo a mesma rampa de ~50°), copa em cone alto que entorta para trás na ponta, fita com fivela
+acessorio({ id: 'bruxa',
+  nome: 'chapéu de bruxa',
+  onde: 'cima',
+  semOrelhas: true,
+  alto: true,
+  nave: 'bruxa',
+  icone: () => CAB_LISA + '<rect x="1.6" y="10.2" width="20.8" height="2.6" rx="1.3"/><path d="M7.4 10.6 11 4c.9-1.8 3-2.8 5.6-2.4-1.6.8-2.6 2-2.8 3.8L16.6 10.6z"/>',
+  forma: ctx => {
+  const { R, L, hx, deg, base, band, relief } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const H = R.hat, hz = .88, rb = H.rb * 1.15, slope = .85; let r0 = 0;
+    for (let x = 20; x > 0; x -= .02) if (base(hx + x, H.y0, 0) < 0) { r0 = x; break; }
+    const th = .85 * (rb - r0) + .5, rc = H.rb * .6, cb = H.y0 + th - .5, L = 2.7 * Math.min(1.15, R.head / 6) * 6, NS = 10, CP = [[0, cb, 0, rc]];
+    // eixo da copa: sobe reto até a metade e entorta até ~50° na ponta; afinando, o lado de baixo fica a ~35° da vertical
+    for (let i = 1; i <= NS; i++) { const t = i / NS, a = 50 * deg * Math.max(0, (t - .5) / .5) ** 1.3, p = CP[i - 1], st = L / NS; CP.push([p[0] + .8 * st * Math.sin(a), p[1] + st * Math.cos(a), p[2] - .6 * st * Math.sin(a), rc * (1 - .9 * t) + .25 * t]); }   // entorta para o lado e um pouco para trás (de frente aparece)
+    const segs = CP.slice(1).map((p, i) => [CP[i].slice(0, 3), p.slice(0, 3), CP[i][3], p[3]]), yF = cb + 1.5, tipY = Math.max(...CP.map(p => p[1] + p[3]));
+    const fivela = (u, v) => smax(smax(Math.abs(u) - 1.05, Math.abs(v) - .9, .15), -smax(Math.abs(u) - .5, Math.abs(v) - .38, .1), .1);   // argola quadrada
+    sdAcc = (x, y, z) => {
+      x -= hx;   // na cabeça, mesmo deslocada (como o chapéu)
+      if (y < H.y0 - 3 || y > tipY + 2) return 9;
+      const yy = y - H.y0 - .03 * x * x, rho = Math.hypot(x, z / hz);
+      const aba = smax(smax((slope * (rho - r0) - yy) / Math.hypot(1, slope), yy - th, .5), rho - rb, .7);
+      let c = 9; for (const [a, b, r1, r2] of segs) c = Math.min(c, sdCone(x, y, z, a, b, r1, r2));
+      c = smax(c, cb - .5 - y, .2);   // copa (o fundo fica dentro da aba)
+      let d = Math.min(c, band(c, y - yF, .35, .8));   // fita, embaixo em rampa
+      if (z > 0 && Math.abs(y - yF) < 3) { const h = relief(fivela, Math.hypot(x, z) * Math.atan2(x, z), y - yF, .4); if (h > .03) d = Math.min(d, c - .35 - h); }
+      return smin(aba, d, .4);
+    };
+    accY0 = H.y0 - 6; accTop = tipY + 1;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+acessorio({ id: 'viking',
+  nome: 'capacete viking',
+  onde: 'cima',
+  semOrelhas: true,
+  alto: true,
+  nave: 'viking',
+  icone: () => CAB_LISA + '<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><rect x="4.4" y="10.6" width="15.2" height="2.8" rx="1.4"/><path d="M5.6 9.4C2.8 8.8 1.4 6.4 1.8 3.2c.9 2 2.4 3 4.6 3.4zM18.4 9.4c2.8-.6 4.2-3 3.8-6.2-.9 2-2.4 3-4.6 3.4z"/>',
+  forma: formaGorro });
+
+// lenço de cowboy: triângulo no peito com a ponta para baixo, saindo de uma gola fina; nó atrás com duas pontinhas
+acessorio({ id: 'lenco',
+  nome: 'lenço de cowboy',
+  onde: 'baixo',
+  icone: () => BUSTO + '<path d="M5.8 9.8h12.4L12 18.8z"/>',
+  forma: ctx => {
+  const { sm, band, strip, rampB, relief, neck, chestU, caiu, nk, inclina } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    const s = Math.min(1.2, Math.max(.7, neck / 34)), Yb = neck + .5, W = 5.4 * s, Hh = 7.2 * s, yT = Yb - .4, y1 = yT - Hh;
+    const tri = (u, v) => smax((Hh * Math.abs(u) - W * (v - y1)) / Math.hypot(Hh, W), v - yT, .5);   // ponta (0, y1), cantos (±W, yT)
+    sdAcc = (x, y, z, t) => {
+      const [xi, yi] = inclina(x, y);   // inclinado com o pescoço, como a gravata social
+      if (yi > neck + 3 || yi < y1 - 4) return 9;
+      let d = yi > neck - 3 ? band(t, yi - Yb + .9 * (1 + Math.cos(Math.atan2(xi, z))) / 2, .5, .5, nk) : 9;   // gola, mais baixa na frente
+      if (z > 0) {
+        const u = chestU(xi, z); let h = relief(tri, u, yi, s);
+        if (h > .5 && yi < yT - 1) for (const sg of [-1, 1]) h -= .22 * s * sm(1 - Math.abs(u - sg * .42 * W * (yi - y1) / Hh) / .35);   // duas dobras saindo da ponta
+        if (h > .03) d = Math.min(d, t - h);
+      } else {   // nó atrás
+        const ub = Math.hypot(xi, z) * Math.atan2(xi, -z), r = Math.hypot(ub, yi - Yb);
+        d = Math.min(d, t - smin(1.05, 1.35 - r, .5));
+        for (const [u0, du, len] of [[-.3, -.35, 2.6], [.4, .3, 2.2]]) d = Math.min(d, smax(smax(strip(t, ub - u0 - du * (Yb - yi), .5, .7), rampB(t, Yb - len, yi, .5, nk), .25), yi - Yb, .3));
+      }
+      return d;
+    };
+    accY0 = Math.min(y1, neck - caiu) - 4; accK = .1;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// pochete: cinto fino na cintura (o rabo passa por cima, como na faixa de karatê) e a bolsinha na frente meio de lado,
+acessorio({ id: 'pochete',
+  nome: 'pochete',
+  onde: 'baixo',
+  icone: () => BUSTO + '<rect x="5" y="15" width="14" height="1.8" rx=".9"/><rect x="10.6" y="14.2" width="8.4" height="5.6" rx="2.4"/>',
+  forma: ctx => {
+  const { leanAt, body, deg, sm, R2, band, rampB, neck, rbox } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    // frente abaulada, zíper (sulco raso) com puxador; fivela do cinto do lado. Embaixo a bolsinha desce em cunha até o corpo (como a bolsa de lado)
+    const s = Math.min(1.15, Math.max(.75, neck / 34)), Y = neck * .4, ba = 20 * deg, bt = new V3(Math.cos(ba), 0, -Math.sin(ba)), bn = new V3(Math.sin(ba), 0, Math.cos(ba));
+    const by = Y - .3 * s; let br = 0; for (let r = 25; r > 0; r -= .02) if (body(leanAt(by) + bn.x * r, by, bn.z * r) < 0) { br = r; break; }
+    const C = new V3(leanAt(by) + bn.x * (br - .5), by, bn.z * (br - .5)), BW = 3.4 * s, BH = 2.1 * s, BD = 2.3 * s, zy = .45 * BH, pu = .5 * BW, fa = -1.25;
+    sdAcc = (x, y, z) => {
+      if (Math.abs(y - Y) > BH + 8) return 9;
+      const tb = body(x, y, z); if (tb > BD + 3) return 9;
+      const x0 = x - leanAt(y), a = Math.atan2(x0, z);
+      let d = band(tb, y - Y, .45, .6);   // cinto
+      const fu = Math.hypot(x0, z) * (a - fa);
+      if (Math.abs(fu) < 3) d = Math.min(d, smax(tb - .85, (Math.max(Math.abs(fu), Math.abs(y - Y) * 1.25) - 1.1 - .85 + tb) * R2, .15));   // fivela
+      const qx = x - C.x, qy = y - C.y, qz = z - C.z, u = qx * bt.x + qz * bt.z, w = qx * bn.x + qz * bn.z;
+      if (Math.abs(u) > BW + 3) return d;
+      const wd = w + .55 * (u / BW) ** 2 + .35 * (qy / BH) ** 2;   // frente abaulada
+      let bag = smax(rbox(u, qy + .95, wd - BD / 2, BW, BH + .95, BD / 2, 1.1), rampB(tb, by - BH - 1.9, y, 0), .4);   // desce 1,9 a mais junto do corpo: o fundo vira rampa
+      const tab = smax(smax(smax(bag - .5, (Math.abs(u - pu) - .35 - .3 + bag) * R2, .1), ((zy - 1.4) - qy - .3 + bag) * R2, .1), qy - zy - .2, .1);   // puxador do zíper
+      if (Math.abs(bag) < .6) bag += .22 * sm(1 - Math.abs(qy - zy) / .35) * sm((BW - .6 - Math.abs(u)) / .5);   // zíper
+      return Math.min(d, bag, tab);
+    };
+    accY0 = by - BH - 6; accK = .2;
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+acessorio({ id: 'borboleta',
+  nome: 'asas de borboleta',
+  onde: 'baixo',
+  alto: true,
+  icone: () => `<path d="${circ(5.6, 9, 3.6)}${circ(18.4, 9, 3.6)}${circ(6.8, 15.2, 2.5)}${circ(17.2, 15.2, 2.5)}"/>` + BUSTO,
+  forma: formaAsas });
+
+acessorio({ id: 'anjo',
+  nome: 'asas de anjo',
+  onde: 'baixo',
+  alto: true,
+  icone: () => '<path d="M8.4 13C4.4 13 1.4 10 1 5.6c2.2 1.4 4.8 1.8 7.6 1.6zM15.6 13c4 0 7-3 7.4-7.4-2.2 1.4-4.8 1.8-7.6 1.6z"/>' + BUSTO,
+  forma: formaAsas });
+
+// cone da vergonha: saiu do menu e o código troca por 'nada' (ACC_FORA); fica só o nome, para os códigos velhos (a forma e o ícone saíram na v211)
+acessorio({ id: 'vergonha', nome: 'cone da vergonha', onde: 'baixo', fora: true });
+
+acessorio({ id: 'sapo',
+  nome: 'touca de sapo',
+  onde: 'cima',
+  semOrelhas: true,
+  alto: true,
+  nave: 'gorro',
+  pago: { preco: 100, fala: 'essa touca eu mesma tricotei.', icone: () => CAB_LISA + `<path fill="#6f9f45" d="M5 12.4a7 7.6 0 0 1 14 0z"/>` + (`<path fill="#6f9f45" d="${circ(8.4, 5.6, 2.7)}"/><path fill="#fff" d="${circ(8.4, 5.4, 1.6)}"/><path fill="#2b2118" d="${circ(8.4, 5.6, .75)}"/>`) + (`<path fill="#6f9f45" d="${circ(15.6, 5.6, 2.7)}"/><path fill="#fff" d="${circ(15.6, 5.4, 1.6)}"/><path fill="#2b2118" d="${circ(15.6, 5.6, .75)}"/>`) },
+  icone: () => CAB_LISA + `<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><path d="${circ(8.4, 5.6, 2.7)}${circ(15.6, 5.6, 2.7)}"/>`,
+  forma: formaGorro });
+
+// v183: boia de patinho: anel grosso em volta da barriga (o rabo passa por cima, como na faixa), metido 0,9 mm no corpo;
+acessorio({ id: 'boia',
+  nome: 'boia de patinho',
+  onde: 'baixo',
+  alto: true,
+  pago: { preco: 100, fala: 'pro seu gato não afundar, né?', icone: () => BUSTO + `<rect fill="#f2c230" x="2.6" y="15" width="18.8" height="4.6" rx="2.3"/><path fill="#f2c230" d="${circ(12, 12.6, 2.7)}"/><path fill="#e8802a" d="M14.2 12.6l3.4 1.6-3.6.9z"/><path fill="#2b2118" d="${circ(12.9, 11.9, .55)}"/>` },
+  icone: () => BUSTO + `<rect x="2.6" y="15" width="18.8" height="4.6" rx="2.3"/><path d="${circ(12, 12.6, 2.7)}"/><path d="M14.2 12.6l3.4 1.6-3.6.9z"/>`,
+  forma: ctx => {
+  const { leanAt, body, R2, neck } = ctx;
+  let sdAcc = null, accK = .3, accY0 = 0, paintIn = null, accTop = 0, ext = null;
+  {
+    // embaixo do anel, do ponto a 45° do tubo, uma rampa de 45° até o corpo (imprime sem suporte). Na frente, em cima do anel, a cabeça do pato
+    // (bola com o fundo em cone de 45°) e o bico descendo para a frente (~45°: o lado de baixo fica a ~33° da vertical)
+    const s = Math.min(1.15, Math.max(.75, neck / 34)), Y = neck * .3, rt = 2.2 * s, c = rt - .9, rh = 3 * s;
+    let br = 0; for (let r = 30; r > 0; r -= .02) if (body(leanAt(Y), Y, r) < 0) { br = r; break; }
+    let bR = 0; for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * Math.PI; for (let r = 30; r > bR; r -= .1) if (body(leanAt(Y) + r * Math.sin(a), Y, r * Math.cos(a)) < 0) { bR = r; break; } }
+    const hy = Y + rt + rh * .65, H = new V3(leanAt(Y), hy, br + c + .4);
+    const B0 = [H.x, H.y + rh * .05, H.z + rh * .7], B1 = [H.x, H.y - rh * .45, H.z + rh * 1.45];
+    sdAcc = (x, y, z) => {
+      if (y > hy + rh + 2 || y < Y - rt * 3 - 2) return 9;
+      const tb = body(x, y, z), dh = Math.hypot(x - H.x, y - H.y, z - H.z); if (tb > 2 * rt + 2 && dh > rh * 2.5) return 9;
+      const dy = y - Y;
+      let d = Math.min(Math.hypot(tb - c, dy) - rt, smax((tb - .84 * dy - (c + 1.307 * rt)) / 1.305, dy + .644 * rt, .2));   // tubo e a rampa embaixo, a 40° da vertical (tangente ao tubo; a 45° a textura dava manchas amarelas no medidor)
+      const rp = Math.hypot(x - H.x, z - H.z);
+      d = smin(d, smax(dh - rh, (rp - (y - H.y + rh * 1.42)) * R2, .3), .4);   // cabeça do pato
+      return smin(d, sdCone(x, y, z, B0, B1, 1.2 * s, .55 * s), .2);   // bico
+    };
+    accY0 = Y - rt * 3 - 3; accK = .2; ext = [new V3(leanAt(Y) - bR - 2 * rt - 1, Y, -bR - 2 * rt - 1), new V3(leanAt(Y) + bR + 2 * rt + 1, hy + rh + 1, bR + 2 * rt + 1)];
+  }
+  return { sdAcc, accY0, accK, paintIn, accTop, ext };
+} });
+
+// v211: o que antes era escrito à mão em 8 a 13 lugares sai do registro
+const ACC_NOME = ACC.map(id => ACESSORIOS[id].nome);
+const ACC_CIMA = ACC.filter(id => ACESSORIOS[id].onde !== 'baixo'), ACC_BAIXO = ACC.filter(id => ACESSORIOS[id].onde !== 'cima');   // o 'nada' nas duas
+const ACC_FORA = ACC.filter(id => ACESSORIOS[id].fora), ACC_BAIXO_MENU = ACC_BAIXO.filter(a => !ACC_FORA.includes(a)), ACC_CIMA_MENU = ACC_CIMA.filter(a => !ACC_FORA.includes(a));
+const NO_EARS = ACC.filter(id => ACESSORIOS[id].semOrelhas), ACC_ALTOS = ACC.filter(id => ACESSORIOS[id].alto);
+// v183: acessórios pagos (lojinha): id → item 'acc-<id>'. Sem o item no aparelho: dá para ver e compartilhar, mas o código do pedido e o STL não saem.
+const PAGOS = Object.fromEntries(ACC.filter(id => ACESSORIOS[id].pago).map(id => [id, 'acc-' + id]));
+let temItem = () => false, precoItem = () => 100, mostraProvando = () => {};   // v185: mostraProvando = a etiqueta "provando" (ligada junto com a carteira)   // a carteira (mais embaixo) liga isto quando fica pronta
+const livreAcc = n => !PAGOS[n] || temItem(PAGOS[n]);
+const travado = o => [ACC[o.acc], ACC[o.accB]].filter(n => !livreAcc(n));
+// conferência na abertura (página e trabalhadores): todo id da ordem tem registro e todo registro está na ordem
+{ const sem = ACC.filter(id => !ACESSORIOS[id]), sobra = Object.keys(ACESSORIOS).filter(id => !ACC.includes(id)), dup = ACC.filter((id, i) => ACC.indexOf(id) !== i);
+  if (sem.length || sobra.length || dup.length) console.error(`acessórios: ${sem.length ? 'sem registro: ' + sem + '. ' : ''}${sobra.length ? 'fora da ordem ACC: ' + sobra + '. ' : ''}${dup.length ? 'repetidos: ' + dup : ''}`); }
 /* ---------- código do gatinho: tudo que define o gato, em poucas letras ---------- */
+// v144: o código T guarda os acessórios pela posição nas listas da v129 (5 em cima, 6 embaixo); com as listas maiores o código passou a ser V
+const ACC_CIMA_T = ACC_CIMA.slice(0, 5), ACC_BAIXO_T = ACC_BAIXO.slice(0, 6);
+const ACC_CIMA_Y = ACC_CIMA.slice(0, 12), ACC_BAIXO_Y = ACC_BAIXO.slice(0, 15);   // v183: o Y guarda as listas da v164; com a touca de sapo e a boia o código passou a ser Z
+const ACC_CIMA_V = ACC_CIMA.slice(0, 9), ACC_BAIXO_V = ACC_BAIXO.slice(0, 10), ACC_CIMA_X = ACC_CIMA.slice(0, 10), ACC_BAIXO_X = ACC_BAIXO.slice(0, 10);   // v164: W e X guardam as listas da v145; com os 7 novos o código passou a ser Y   // v145: o V guarda as listas da v144; com o chifre o código passou a ser W
 // G8 (v71): jeito, boca, formato do nariz e o acessório de baixo com a cor dele; acc passa a ser só o de cima (código antigo com acessório de corpo vira acessório de baixo).
 // G7 = versão do gerador (G2 trouxe o campo rabo, G3 a pata, G4 a ponta do rabo, G5 a pintura do rosto e a cor dela, G6 orelhas e olhos de tamanhos diferentes, G7 a pintura do corpo; a G1 foi só do protótipo e nunca chegou a pedido). Campo novo vai no fim e sobe a versão.
 // Códigos antigos ainda abrem: o campo que falta vem da receita do gato. pata: 0 sem pintura, 1..N meia na cor n-1, N+1..2N só a ponta. raboC: 0 sem pintura, n cor n-1. rosto: 0 sem pintura, n = MASKS[n]; rostoC: cor. orelhas, olhos: LADO_NOME. corpoP: 0 sem pintura, n = COATS[n] (cor: rostoC).
@@ -1285,233 +2238,11 @@ function shape(R, o) {
   // v81: pontos no alto de cada olho (com a pálpebra), no mundo: o acessório de cima mantém folga deles
   const eyePts = open.flatMap(e => Array.from({ length: 44 }, (_, i) => { const u = (i % 11 / 5 - 1) * e.r, v = [.5, .7, .85, .95][i / 11 | 0] * e.r, h = e.prot + .1 + (e.lid ? e.lid.t : 0); return toW(e.surf.x + e.X.x * u + e.Y.x * v + e.N.x * h, e.surf.y + e.X.y * u + e.Y.y * v + e.N.y * h, e.surf.z + e.X.z * u + e.Y.z * v + e.N.z * h); }));
   const eyeGap = fn => Math.min(...eyePts.map(p => fn(p.x, p.y, p.z, base(p.x, p.y, p.z))));   // menor distância da peça até o alto dos olhos
-  // v71: cada acessório (o de cima e o de baixo) vira uma peça { sdAcc, accY0, accK }; os dois entram juntos
-  const accPiece = acc => {
-  let paintIn = null, accTop = 0, ext = null;   // v164: ext = pontos (no mundo) que a caixa da malha tem que conter (asas, cone, chifres)   // v83: onde a cor do acessório pode ir (null = em toda a peça); accTop: alto do gorro/boné (a caixa da malha vai até ele)
-  let sdAcc = acc === 'chapeu' ? (x, y, z) => sdHat(x, y, z) : null, accK = .3, accY0 = acc === 'chapeu' ? R.hat.y0 - 6 : 0;
+  // v211: o que as formas dos acessórios usam e não depende da peça (antes ficava dentro do accPiece)
   const rbox = (x, y, z, bx, by, bz, r) => { const qx = Math.abs(x) - bx + r, qy = Math.abs(y) - by + r, qz = Math.abs(z) - bz + r; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qy, qz), 0) - r; };
   // aba de bolsa/mochila: casca de grossura th por cima da peça (d = distância até a peça), da borda edge para cima; a borda de baixo desce em rampa de 45°
   const flapOn = (d, y, edge, th) => smax(d - th, (edge - y - th + d) * R2, .12);
-  if (acc === 'cachecol') {
-    const Y = neck + .3, kU = 2.2, kY = Y - 1.2;
-    sdAcc = (x, y, z, t) => {
-      [x, y] = inclina(x, y);   // v155
-      if (Math.abs(y - Y) > 11) return 9;
-      const a = Math.atan2(x, z), u = chestU(x, z);
-      let d = band(t, y - Y + .45 * Math.cos(a) - .25 * Math.sin(3 * a), 1 + .12 * Math.sin(2 * a + 1), 1.5, nk);   // rolo do cachecol (v55: mais fino), mais baixo na frente, meio torto
-      if (z > 0) {
-        const r = Math.hypot(u - kU, y - kY);
-        d = Math.min(d, t - smin(1.45, 1.75 - r, .5));   // nó: lados em 45°
-        for (const [u0, du, len] of [[kU - .5, .18, 7.5], [kU + .9, .42, 5.8]]) {   // as duas pontas penduradas no peito
-          const tail = smax(smax(strip(t, u - u0 - du * (kY - y), .7, 1.05), rampB(t, kY - len, y, .7, nk), .25), y - kY, .3);
-          d = Math.min(d, tail);
-        }
-      }
-      return d;
-    };
-    accY0 = neck - 11 - caiu;
-  }
-  if (acc === 'coleira') {   // v55: mais fina e curva, mais baixa na frente (como coleira de verdade, caída no peito)
-    const Yb = neck + .5, dip = 1.2, tY = Yb - dip - 1.45;
-    sdAcc = (x, y, z, t) => {
-      [x, y] = inclina(x, y);   // v155
-      if (Math.abs(y - neck) > 5) return 9;
-      const a = Math.atan2(x, z);
-      let d = band(t, y - Yb + dip * (1 + Math.cos(a)) / 2, .55, .45, nk);
-      if (z > 0) d = Math.min(d, smax(t - .55, (Math.hypot(chestU(x, z), y - tY) - .95 - .55 + t) * R2, .15));   // plaquinha redonda na frente
-      return d;
-    };
-    accY0 = neck - 5 - caiu;
-  }
-  if (acc === 'bolsa') {   // v55: bolsa carteiro de verdade: caixa de cantos redondos, frente abaulada, aba com borda curva, presilha; alça chata presa no alto da bolsa
-    const deg = Math.PI / 180, by = neck * .44, ba = 58 * deg, bt = new V3(Math.cos(ba), 0, -Math.sin(ba)), bn = new V3(Math.sin(ba), 0, Math.cos(ba));
-    let br = 0; for (let r = 25; r > 0; r -= .02) if (base(leanAt(by) + bn.x * r, by, bn.z * r) < 0) { br = r; break; }
-    const C = new V3(leanAt(by) + bn.x * (br - .5), by, bn.z * (br - .5)), BW = 2.9, BH = 3, BD = 2.4;   // fundo da bolsa um pouco dentro do corpo (encosta no lado curvo)
-    const top = C.clone().addScaledVector(bt, -1.9); top.y += BH - .4;   // onde a alça prende: canto de cima, do lado da frente do gato
-    const back = C.clone().addScaledVector(bt, 1.9); back.y += BH - .4;   // nas costas a alça prende no canto de cima de trás
-    // v56: alça = linha desenhada NA superfície do corpo (sem o rabo): do alto da bolsa, atravessa o peito, passa pelo ombro e desce pelas costas
-    // até o canto de trás da bolsa. Antes era uma faixa reta atravessando o corpo: no lado do pescoço ela ficava quase deitada na superfície e
-    // virava uma prateleira cortada reta, e nas costas terminava no meio. Onde cruza o rabo, a alça passa por baixo dele (fica dentro do rabo).
-    let ax = neckX - 20; while (ax < neckX && body(ax, neck + 1.2, 0) >= 0) ax += .02;
-    const A = [ax, neck + 1.2];   // por cima do ombro: a reta passa rente ao lado do corpo, aí a frente e as costas se encontram
-    const onBody = (P1, sz) => {   // pontos da superfície ao longo da reta A–P1 (vista de frente), do lado da frente (sz 1) ou de trás (-1)
-      const out = [];
-      for (let i = 0; i <= 240; i++) {
-        const k = i / 240, x = A[0] + (P1[0] - A[0]) * k, y = A[1] + (P1[1] - A[1]) * k;
-        if (body(x, y, 0) >= 0) continue;
-        let z = sz * 30;
-        for (let j = 0; j < 80; j++) { const d = body(x, y, z); if (d < .005) break; z -= sz * Math.max(d * .8, .01); }
-        const q = new V3(x, y, z);
-        if (!out.length || q.distanceTo(out[out.length - 1]) > .4) out.push(q);
-      }
-      return out;
-    };
-    // nas costas: dá a volta pelo corpo (ângulo em volta do eixo e altura andando juntos) do ombro até o canto de trás da bolsa, que fica no lado.
-    // Reta vista de frente, como na frente, terminava nas costas atrás da bolsa e faltava o pedaço até ela.
-    const th0 = -Math.PI / 2, th1 = Math.atan2(back.x - leanAt(back.y), back.z) - 2 * Math.PI, BKP = [];
-    for (let i = 0; i <= 160; i++) {
-      const k = i / 160, th = th0 + (th1 - th0) * k, y = A[1] + (back.y - A[1]) * k, cx = leanAt(y), dx = Math.sin(th), dz = Math.cos(th);
-      let r = 30; for (let j = 0; j < 80; j++) { const d = body(cx + dx * r, y, dz * r); if (d < .005) break; r -= Math.max(d * .8, .01); }
-      const q = new V3(cx + dx * r, y, dz * r);
-      if (!BKP.length || q.distanceTo(BKP[BKP.length - 1]) > .4) BKP.push(q);
-    }
-    const SP = [...onBody([top.x, top.y], 1).reverse(), ...BKP];
-    const lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9); for (const q of SP) { lo.min(q); hi.max(q); }
-    const strapD = (x, y, z) => {   // distância até a linha da alça
-      let m = 1e9;
-      for (let i = 1; i < SP.length; i++) {
-        const a = SP[i - 1], b = SP[i], ex = b.x - a.x, ey = b.y - a.y, ez = b.z - a.z, px = x - a.x, py = y - a.y, pz = z - a.z;
-        const h = Math.max(0, Math.min(1, (px * ex + py * ey + pz * ez) / (ex * ex + ey * ey + ez * ez))), dx = px - ex * h, dy = py - ey * h, dz = pz - ez * h;
-        m = Math.min(m, dx * dx + dy * dy + dz * dz);
-      }
-      return Math.sqrt(m);
-    };
-    // fivela no peito: a 36% do caminho da frente, com o referencial da alça ali (ao longo, através, normal)
-    const nF = onBody([top.x, top.y], 1).length, bi = Math.round((nF - 1) * .64), BK = SP[bi], bd = SP[bi + 1].clone().sub(SP[bi - 1]).normalize();
-    const e = .01, bN = new V3(body(BK.x + e, BK.y, BK.z) - body(BK.x - e, BK.y, BK.z), body(BK.x, BK.y + e, BK.z) - body(BK.x, BK.y - e, BK.z), body(BK.x, BK.y, BK.z + e) - body(BK.x, BK.y, BK.z - e)).normalize();
-    const bB = new V3().crossVectors(bN, bd).normalize();
-    const edge = u => .2 - .9 * (1 - (u / BW) ** 2);   // borda da aba: mais baixa no meio
-    sdAcc = (x, y, z, t) => {
-      if (y > hi.y + 3 || y < by - BH - 4) return 9;
-      let d = 9;
-      if (t < 1.5 && x > lo.x - 3 && x < hi.x + 3 && z > lo.z - 3 && z < hi.z + 3) d = strip(t, strapD(x, y, z), .45, .6);   // alça chata
-      const kx = x - BK.x, ky = y - BK.y, kz = z - BK.z;
-      if (kx * kx + ky * ky + kz * kz < 9) {   // fivela: argola quadrada em volta da alça
-        const fb = Math.max(Math.abs(kx * bd.x + ky * bd.y + kz * bd.z) * 1.6, Math.abs(kx * bB.x + ky * bB.y + kz * bB.z));
-        d = Math.min(d, smax(t - .8, (fb - .85 - .8 + t) * R2, .15));
-      }
-      const qx = x - C.x, qy = y - C.y, qz = z - C.z, u = qx * bt.x + qz * bt.z, w = qx * bn.x + qz * bn.z;
-      const wd = w + .45 * (u / BW) ** 2 + .25 * (qy / BH) ** 2;   // frente abaulada
-      let bag = rbox(u, qy + .95, wd - BD / 2, BW, BH + .95, BD / 2, .85);   // caixa: desce 1,9 mm a mais junto do corpo, cortada em rampa (fundo em cunha)
-      bag = smax(bag, rampB(t, by - BH - 1.9, y, 0), .4);
-      const flap = flapOn(bag, qy, edge(u), .32);   // aba por cima da parte de cima
-      const tab = smax(smax(bag - .62, (Math.abs(u) - .42 - .3 + bag) * R2, .1), ((edge(0) - 1.5) - qy - .3 + bag) * R2, .1);   // presilha que desce da aba
-      return Math.min(d, bag, flap, smax(tab, qy - edge(0) - .5, .1));
-    };
-    accY0 = by - BH - 5; accK = .2;
-  }
-  if (acc === 'mochila') {   // v55: sem alças; aba de cima com duas tiras e fivelas, bolso da frente com aba própria, bolsinhos dos lados
-    const cy = neck * .6, W = 4.6, Hh = 5.6, D = 2.3, fe = x => cy + 1.2 - .7 * (1 - (x / W) ** 2);
-    sdAcc = (x, y, z, t) => {
-      if (y > cy + Hh + 2 || y < cy - Hh - 4 || z > 0) return 9;
-      x -= leanAt(y);
-      const pk = smax(smax(smax(Math.abs(x) - W, Math.abs(y - cy + D / 2) - Hh - D / 2, 1.4), t - D, .7), rampB(t, cy - Hh, y, D), .5);   // caixa desce D a mais junto do corpo: o fundo vira a rampa (fundo reto ficava pendurado)
-      let d = smax(pk, z + 2.5, .5);
-      d = Math.min(d, flapOn(pk, y, fe(x), .35));   // aba de cima
-      const pe = cy - 1.1;   // bolso da frente: caixa saindo 1 mm, com aba
-      const po = smax(smax(smax(Math.abs(x) - 3.1, Math.abs(y - cy + 2.6) - 2.8, .9), pk - 1, .35), rampB(pk, cy - 4.4, y, 1), .3);   // a rampa de baixo cai na frente reta da mochila (na rampa do fundo, virava teto)
-      d = Math.min(d, po, flapOn(po, y, pe - .5 - .3 * (1 - (x / 3.1) ** 2), .28));
-      for (const sx of [-1, 1]) {
-        const st = smax(strip(pk, x - sx * 2.1, .25, .38), rampB(pk, fe(sx * 2.1) - 1.7, y, .25), .1);   // tiras da aba, descem até as fivelas
-        const fv = smax(pk - .55, (Math.max(Math.abs(x - sx * 2.1) * 1.3, Math.abs(y - fe(sx * 2.1) + 1.3) * 1.8) - .7 - .55 + pk) * R2, .1);   // fivela
-        const sp = smax(smax(smax(Math.abs(x - sx * (W + .3)) - 1.1, Math.abs(y - cy + 3.6) - 2.9, .7), t - D + .3, .4), rampB(t, cy - 4.5, y, D - .3), .3);   // bolsinho do lado
-        d = Math.min(d, st, fv, smax(sp, z + 1.5, .4));
-      }
-      return d;
-    };
-    accY0 = cy - Hh - 4; accK = .2;
-  }
   const BILL_L = 3.4, BILL_Y = 2.6;
-  if (acc === 'gorro' || acc === 'bone' || acc === 'viking' || acc === 'sapo') {
-    const sp = acc === 'sapo', g = acc === 'gorro' || sp, vk = acc === 'viking', th0 = g ? 1.1 : .95; let cut0 = R.hat.y0 + (g ? .9 : .3);   // v164: o capacete viking tem a copa do boné
-    let r0 = 0; for (let x = 20; x > 0; x -= .02) if (base(hx + x, cut0, 0) < 0) { r0 = x; break; }   // raio da cabeça onde a aba nasce
-    // v82: copa do boné = meio ovo (raio Rc, altura Hc) que cobre a cabeça inteira acima da borda com folga th; v83: medido na cabeça
-    // (com raio só da borda, no Nibs e no Bram a cabeça quadrada furava a copa atrás e em cima e virava um degrau)
-    let Rc = 0, Hc = 0, Hg = 0, VH = [], OLH = [];
-    // v183: olhos da touca de sapo: duas bolinhas em cima da copa, um pouco para a frente e para os lados, metidas 3/4 na copa
-    const mkOlhos = () => { const re = 2.7 * Math.min(1.15, R.head / 6);
-      OLH = [-1, 1].map(sg => { const ex = ox + sg * Rc * .46, ez = oz + Rc * .88 * .36, rq = Math.hypot(ex - ox, (ez - oz) / .88);
-        return [ex, cut0 + .11 * (ez - oz) + Hg * Math.sqrt(Math.max(0, 1 - (rq / Rc) ** 2)) + re * .25, ez, re]; }); };
-    // v164: chifres do viking: saem do lado da copa (100° da frente) a 50° da vertical e curvam até a ponta apontar um pouco para dentro;
-    // afinando, o lado de baixo fica no máximo a ~40° da vertical (imprime sem suporte). Trechos de cone [a, b, r1, r2] no referencial da cabeça.
-    const mkHorns = () => {
-      const kh = Math.min(1.15, R.head / 6), L = 7.2 * kh, n = 8, rr = Rc * Math.sqrt(1 - .4 * .4); VH = [];
-      for (const sg of [-1, 1]) {
-        const ah = sg * 100 * deg, ou = [Math.sin(ah), 0, Math.cos(ah)];
-        let p = [ox + ou[0] * (rr - 1), cut0 + .11 * (ou[2] * rr * .88) + .4 * Hc, oz + ou[2] * (rr - 1) * .88];   // a raiz entra 1 mm na copa
-        for (let i = 0; i < n; i++) {
-          const ps = (50 - 68 * (i + .5) / n) * deg, st = L / n, q = [p[0] + ou[0] * st * Math.sin(ps), p[1] + st * Math.cos(ps), p[2] + ou[2] * st * Math.sin(ps)];
-          VH.push([p, q, kh * (1.6 - 1.25 * i / n), kh * (1.6 - 1.25 * (i + 1) / n)]); p = q;
-        }
-      }
-    };
-    const fitDome = () => {
-      // v96: o gorro mede pela parte mais larga da cabeça, da borda até 3 mm abaixo dela (no Mott a borda fica na cintura fina e a copa virava um ovo alto, de cone;
-      // no Mallow e no Lofty a borda, acima dos olhos altos, já fica no topo da cabeça: medida só ali, a copa tinha raio zero e o gorro ficava chato)
-      let rw = r0; if (g) for (let hh = -3; hh < topY - cut0; hh += .5) for (let x = 20; x > rw; x -= .05) if (base(hx + x, cut0 + hh, 0) < 0) { rw = x; break; }
-      // a copa não passa muito da cabeça na borda (mais larga que ela, a rampa de 45° de baixo cortava o lado e o gorro abria como vaso): mais estreita e mais alta
-      const R0 = g ? Math.max(r0 + 1, rw * .8) : rw, H0 = g ? Math.max(topY + 1 - cut0, R0 * 1.05) : Math.max(topY + 1 - cut0, r0); let k = 1;
-      for (let i = 0; i < 40; i++) { const a = i / 40 * 2 * Math.PI, sa = Math.sin(a), ca = Math.cos(a);
-        for (let hh = 0; hh < H0 + 2; hh += .25) {
-          let rho = R0 * 1.8; while (rho > 0) { const lz = oz + ca * rho, ly = cut0 + .11 * (lz - oz) + hh, p = toW(ox + sa * rho, ly, lz); if (base(p.x, p.y, p.z) < 0) break; rho -= .1; }
-          if (rho > 0) k = Math.max(k, Math.hypot(Math.hypot(sa * rho, ca * rho / .88) / R0, hh / H0));
-        } }
-      Rc = k * R0 + .95; Hc = k * H0 + .95; Hg = Hc * 1.12;   // gorro um pouco mais alto que o boné
-      if (vk) mkHorns();
-      if (sp) mkOlhos();
-    };
-    fitDome();   // v96: o gorro também tem copa redonda (era casca em volta da cabeça, chata em cima)
-    // gorro sem costura, barra e pompom: casca + copa redonda, as duas com a rampa de baixo
-    const gPre = (x, y, z, t) => {
-      const [lx, ly, lz] = toL(x, y, z), cut = cut0 + .11 * (lz - oz), th = th0, rq = Math.hypot(lx - ox, (lz - oz) / .88);
-      return smin(smax(t - th, (cut - ly - th + t) * R2, .35), smax((Math.hypot(rq / Rc, (ly - cut) / Hg) - 1) * Math.min(Rc, Hg), (cut - ly - th + t) * R2, .35), .5);
-    };
-    sdAcc = (x, y, z, t) => {
-      const [lx, ly, lz] = toL(x, y, z);
-      if (ly < cut0 - 4) return 9;
-      const cut = cut0 + .11 * (lz - oz), th = g ? 1.1 : .95;   // cai para trás
-      let d = smax(t - th, (cut - ly - th + t) * R2, .35);   // copa: casca em volta da cabeça, borda de baixo em rampa
-      if (sp) {
-        // v183: touca de sapo: a copa redonda do gorro, lisa, sem barra nem pompom; os olhos são bolinhas com o fundo em cone de 45° (como o pompom), que entra na copa
-        d = gPre(x, y, z, t);
-        for (const e of OLH) { const rp = Math.hypot(lx - e[0], lz - e[2]); d = smin(d, smax(Math.hypot(rp, ly - e[1]) - e[3], (rp - (ly - e[1] + e[3] * 1.42)) * R2, .3), .4); }
-      } else if (g) {
-        // v96 (pedido do Daniel): copa redonda (meio ovo como a do boné, um pouco mais alto) com 6 gomos e costura em sulco raso, barra dobrada e pompom no alto
-        const aa = Math.atan2(lx - ox, lz - oz);
-        d = gPre(x, y, z, t);
-        const fade = Math.min(1, Math.max(0, (ly - cut - 2.3) / .8));   // costura só acima da barra
-        if (fade > 0) {
-          const m = aa - Math.round(aa / (Math.PI / 3)) * (Math.PI / 3), sd = Math.abs(Math.sin(m)) * Math.hypot(lx - ox, lz - oz);
-          if (sd < .7 && Math.abs(d) < .7) {
-            // a distância da copa não é em mm onde a rampa de baixo corta a copa (no Mallow e no Lofty a copa passa da cabeça): o sulco de 0,24 virava vinco de 1,6 mm.
-            // Perto da costura mede a inclinação de verdade (gm) e o sulco fica em mm
-            const e = .05, gm = Math.max(.1, Math.hypot(gPre(x + e, y, z, base(x + e, y, z)) - d, gPre(x, y + e, z, base(x, y + e, z)) - d, gPre(x, y, z + e, base(x, y, z + e)) - d) / e);
-            d = smax(d, (.24 * fade - Math.hypot(sd, d / gm)) * gm, .06);
-          }
-        }
-        d = Math.min(d, smax(smax(t - th - .65, ly - cut - 1.7, .3), (cut - ly - th - .65 + t) * R2, .3));   // barra dobrada
-        const py = cut0 + Hg + 1.2, rp = Math.hypot(lx - ox, lz - oz);
-        d = smin(d, smax(Math.hypot(rp, ly - py) - 1.9, (rp - (ly - py + 2.7)) * R2, .3), .5);   // pompom: em cima redondo, embaixo em cone de 45°
-      } else if (vk) {
-        // v164: capacete viking: copa redonda como a do boné, aro grosso embaixo, crista de frente para trás e os dois chifres
-        const rp = Math.hypot(lx - ox, (lz - oz) / .88), dd = (Math.hypot(rp / Rc, (ly - cut) / Hc) - 1) * Math.min(Rc, Hc);
-        d = smin(d, smax(dd, (cut - ly - th + t) * R2, .35), .5);   // copa; embaixo, a rampa da casca
-        d = Math.min(d, smax(smax(dd - .45, ly - cut - 1.5, .25), (cut - ly - th - .45 + t) * R2, .3));   // aro: sai 0,45 da copa, embaixo a mesma rampa
-        if (ly > cut + 1) d = Math.min(d, smax(dd - .4, Math.abs(lx - ox) - .6, .2));   // crista
-        for (const c of VH) d = smin(d, sdCone(lx, ly, lz, c[0], c[1], c[2], c[3]), .3);
-      } else {
-        // v82: com cara de boné: copa redonda (meio ovo por cima da cabeça) com 6 gomos, botão no alto e aba comprida na frente
-        const kb = Math.min(1.2, R.head / 6), aa = Math.atan2(lx - ox, lz - oz), rp = Math.hypot(lx - ox, (lz - oz) / .88), hq = rp - r0;   // hq: quanto sai da cabeça, na horizontal
-        d = smin(d, smax((Math.hypot(rp / Rc, (ly - cut) / Hc) - 1) * Math.min(Rc, Hc), (cut - ly - th + t) * R2, .35), .5);   // copa redonda; embaixo, a mesma rampa da casca
-        const Lb = BILL_L * kb * Math.sqrt(Math.max(0, 1 - (aa / 1.2) ** 2)), yb = cut - BILL_Y * kb * Lb / (BILL_L * kb);   // v83: nas pontas da aba a raiz sobe junto (descia no lado da cabeça e virava uma aba pendurada)
-        const brim = smax(smax(yb + .84 * hq - ly, ly - (yb + .84 * Lb + .8 + .4 * (Lb - hq)), .25), hq - Lb, .4);   // aba: embaixo rampa de 50° (imprime sem suporte) da testa até a ponta; em cima desce um pouco até a ponta (0,65 mm de grossura)
-        d = smin(d, brim, .15);
-        const fade = Math.min(1, Math.max(0, (ly - (yb + .84 * BILL_L * kb + .4)) / .8));   // gomos só na copa, acima da aba
-        if (fade > 0) { const m = aa - Math.round(aa / (Math.PI / 3)) * (Math.PI / 3), sd = Math.abs(Math.sin(m)) * Math.hypot(lx - ox, lz - oz); d = smax(d, .24 * fade - Math.hypot(sd, d), .06); }   // costura entre os gomos: sulco raso
-        d = Math.min(d, Math.hypot(lx - ox, ly - cut - Hc, lz - oz) - .75);   // botão em cima
-      }
-      return d;
-    };
-    // v81: a borda sobe só o que falta para ficar a 0,4 mm do alto dos olhos (com pálpebra); no Rufus, no Nibs e no Bram o gorro e o boné encostavam no olho
-    for (let i = 0; i < 3; i++) { const m = eyeGap(sdAcc); if (m >= .38) break; cut0 += .4 - m; fitDome(); }
-    accY0 = cut0 - 7; accTop = cut0 + .11 * 3 + (g ? Hg + 3.4 : Hc + 1.2);
-    if (vk) { accTop = Math.max(accTop, ...VH.map(c => c[1][1] + c[3] + 1)); ext = VH.map(c => toW(...c[1])); }
-    // v96: a cor vai até a divisão, onde a rampa de baixo encontra a cabeça (na v83 parava na metade da rampa e sobrava ~1 mm da peça na cor da cabeça).
-    // É uma linha de altura, não "o que é peça": no fim da rampa a peça é fina como a textura e por peça a cor saía em manchas soltas.
-    // Na frente, onde fica a aba do boné, vale a peça inteira.
-    const meet = g ? th0 + .65 - .2 : th0 - .2;
-    paintIn = (x, y, z, inAcc) => { const [lx, ly, lz] = toL(x, y, z); return ly > cut0 + .11 * (lz - oz) - meet || (!g && !vk && inAcc && lz > oz && Math.abs(Math.atan2(lx - ox, lz - oz)) < 1.25); };
-  }
   // lugar do lado da orelha direita, liso e longe dos olhos (laço e flor): ponto P na cabeça, normal N e o plano X (deitado), Y
   const ladoCabeca = (k, tl) => {
     // v58 (outros gatos): o raio que acha o ponto desce de 22° (até -14°: no Mallow o alto é chato e o rosto baixo) até achar um lugar liso (no Mallow e no Lofty caía na orelha e o laço virava espinho);
@@ -1536,319 +2267,10 @@ function shape(R, o) {
     const X = X0.clone().multiplyScalar(Math.cos(tl)).addScaledVector(Y0, Math.sin(tl)), Y = new V3().crossVectors(N, X);
     return { P, N, X, Y };
   };
-  if (acc === 'laco') {   // laço deitado no alto da cabeça, do lado da orelha direita
-    const k = Math.min(1, R.head / 6), { P, N, X, Y } = ladoCabeca(k, -22 * Math.PI / 180), T = { w: 2.9 * k, h: 2 * k };
-    sdAcc = (x, y, z, t) => {
-      const qx = x - P.x, qy = y - P.y, qz = z - P.z, n = qx * N.x + qy * N.y + qz * N.z;
-      if (Math.abs(n) > 3 || Math.abs(qx) + Math.abs(qy) + Math.abs(qz) > 9) return 9;
-      const bh = bowH(qx * X.x + qy * X.y + qz * X.z, qx * Y.x + qy * Y.y + qz * Y.z, T, 1.3 * k);
-      return bh > .08 ? t - bh : 9;
-    };
-    accY0 = P.y - 6; accK = .05;
-  }
-  if (acc === 'flor') {   // v144: flor de 5 pétalas em relevo no lugar do laço, miolo redondo mais alto (para pintar de outra cor)
-    const k = Math.min(1, R.head / 6), { P, N, X, Y } = ladoCabeca(k, 0), Rf = 2.4 * k;
-    const petals = (u, v) => { const r = Math.hypot(u, v), a = Math.atan2(v, u) - Math.PI / 2; return r - Rf * (.56 + .44 * Math.abs(Math.cos(2.5 * a)) ** .7); };   // uma pétala para cima
-    sdAcc = (x, y, z, t) => {
-      const qx = x - P.x, qy = y - P.y, qz = z - P.z;
-      if (Math.abs(qx) + Math.abs(qy) + Math.abs(qz) > 8 || Math.abs(qx * N.x + qy * N.y + qz * N.z) > 1.8) return 9;   // longe do plano da flor (no Bram sobrava um pedacinho solto na orelha)
-      const u = qx * X.x + qy * X.y + qz * X.z, v = qx * Y.x + qy * Y.y + qz * Y.z, r = Math.hypot(u, v);
-      const h = Math.max(relief(petals, u, v, .9 * k), 1.35 * k * sm((.85 * k - r) / (.55 * k)));   // miolo: domo baixo
-      return h > .06 ? t - h : 9;
-    };
-    accY0 = P.y - 6; accK = .05;
-  }
-  if (acc === 'coroa') {   // v144: anel de 5 pontas retas em pé no alto da cabeça, entre as orelhas; desce até a cabeça em toda a volta
-    const k = Math.min(1.15, R.head / 6), Rr = 2.5 * k, th = .8, Hb = 1.3 * k, Pk = 1.9 * k, NA = 72, yb = new Float64Array(NA + 1);
-    for (let i = 0; i <= NA; i++) { const a = i / NA * 2 * Math.PI; let y = topY + 2; while (y > topY - 9) { const p = toW(ox + Math.sin(a) * Rr, y, oz + Math.cos(a) * Rr); if (base(p.x, p.y, p.z) < 0) break; y -= .04; } yb[i] = y; }
-    const Ym = Math.max(...yb), ybA = a => { const f = ((a / (2 * Math.PI)) % 1 + 1) % 1 * NA, i = f | 0; return yb[i] + (yb[i + 1] - yb[i]) * (f - i); };
-    sdAcc = (x, y, z) => {
-      const [lx, ly, lz] = toL(x, y, z), rx = lx - ox, rz = lz - oz, rho = Math.hypot(rx, rz);
-      if (ly < Ym - 10 || ly > Ym + Hb + Pk + 2 || rho > Rr + 3) return 9;
-      const a = Math.atan2(rx, rz), f = ((a * 5 / (2 * Math.PI)) % 1 + 1) % 1, tri = 1 - 2 * Math.min(f, 1 - f);   // 1 na ponta (uma na frente), 0 no vão
-      const top = Ym + Hb + Pk * tri ** 1.3;
-      return smax(smax(Math.abs(rho - Rr) - th / 2, ly - top, .3), ybA(a) - .6 - ly, .2);
-    };
-    accY0 = Ym - 10; accTop = Ym + Hb + Pk + .5; accK = .25;
-  }
-  if (acc === 'festa') {   // v144: chapéu de festa: cone em pé no alto da cabeça, meio torto para a direita, pompom na ponta (cone de 45° embaixo)
-    const k = Math.min(1.15, R.head / 6), rb = 2.4 * k, Hc = 6.4 * k, tl = 13 * Math.PI / 180;
-    // a base fica onde a cabeça já é mais larga que ela em toda a volta: a base do cone fica dentro da cabeça (sem beiral)
-    let yb = topY; for (; yb > topY - 12; yb -= .05) { let ok = true; for (let i = 0; i < 24 && ok; i++) { const a = i / 24 * 2 * Math.PI, p = toW(ox + Math.sin(a) * (rb + .25), yb, oz + Math.cos(a) * (rb + .25)); if (base(p.x, p.y, p.z) > 0) ok = false; } if (ok) break; }
-    const B = [ox, yb, oz], T = [ox + Math.sin(tl) * Hc, yb + Math.cos(tl) * Hc, oz], pr = 1.05 * k;
-    sdAcc = (x, y, z) => {
-      const [lx, ly, lz] = toL(x, y, z);
-      if (ly < yb - 3 || ly > T[1] + 3 || Math.abs(lx - ox) > 7 || Math.abs(lz - oz) > 7) return 9;
-      const rp = Math.hypot(lx - T[0], lz - T[2]), py = T[1] + pr * .3;
-      return smin(sdCone(lx, ly, lz, B, T, rb, .5 * k), smax(Math.hypot(rp, ly - py) - pr, (rp - (ly - py + pr * 1.42)) * R2, .25), .35);
-    };
-    accY0 = yb - 3; accTop = T[1] + pr * 1.6 + .5; accK = .3;
-  }
-  if (acc === 'chifre') {   // v145: chifre de unicórnio na testa, acima dos olhos: cone em espiral (3 sulcos rasos torcidos), em pé e 20° para a frente
-    // (com o cone fino, o lado de baixo fica a ~30° da vertical: imprime sem suporte); a base entra 1,5 mm na cabeça
-    const k = Math.min(1.15, R.head / 6), rb = 1.75 * k, L = 6 * k, tl = 20 * Math.PI / 180;   // v146 (pedido do Daniel): mais grosso para imprimir (base 1,3 → 1,75, ponta 0,28 → 0,55)
-    const eyeTop = Math.max(...eyePts.map(p => toL(p.x, p.y, p.z)[1]));
-    const y0 = Math.min(eyeTop + rb + .7, topY - .6), z0 = front(ox, y0) - 1.5;
-    const B = [ox, y0, z0], dir = [0, Math.cos(tl), Math.sin(tl)], T = [ox, y0 + dir[1] * (L + 1.5), z0 + dir[2] * (L + 1.5)];
-    const e2 = [0, -dir[2], dir[1]];   // e1 = x; e2 = perpendicular ao eixo, no plano y-z
-    sdAcc = (x, y, z) => {
-      const [lx, ly, lz] = toL(x, y, z), px = lx - B[0], py = ly - B[1], pz = lz - B[2];
-      if (py < -3 || py > L + 4 || Math.abs(px) > rb + 2) return 9;
-      let d = sdCone(lx, ly, lz, B, T, rb, .55 * k);
-      if (d < .5) {
-        const sAx = py * dir[1] + pz * dir[2], th = Math.atan2(px, py * e2[1] + pz * e2[2]), fade = Math.max(0, Math.min(1, (L + 1.5 - sAx) / 2)) * Math.min(1, Math.max(0, (sAx - 1.6) / 1));
-        d += .26 * k * fade * (.5 + .5 * Math.cos(3 * th - sAx * 2.4 / k));   // espiral: sulcos rasos que giram subindo
-      }
-      return d;
-    };
-    accY0 = y0 - 3; accTop = T[1] + 1; accK = .5;
-  }
-  if (acc === 'bandana') {   // v144: faixa em volta da cabeça acima dos olhos (cai um pouco para trás), nó do lado direito atrás com duas pontas penduradas
-    let Yb = R.hat.y0 - .4; const h = .9, th = .6, kA = 2.05;
-    sdAcc = (x, y, z, t) => {
-      const [lx, ly, lz] = toL(x, y, z), cut = Yb + .11 * (lz - oz), dy = ly - cut;
-      if (dy > 3 || dy < -8) return 9;
-      let d = smax(smax(t - th, dy - h, .3), (t - th - (dy + h) * .65) / 1.19, .3);   // faixa: borda de baixo em rampa mais deitada que a do cachecol (do lado da cabeça, 45° virava teto)
-      const rx = lx - ox, rz = lz - oz, a = Math.atan2(rx, rz), rho = Math.hypot(rx, rz);
-      let da = a - kA; da -= Math.round(da / (2 * Math.PI)) * 2 * Math.PI;
-      if (Math.abs(da) < 1.2) {
-        const u = rho * da, kY = -.2;
-        d = Math.min(d, t - smin(1.15, 1.45 - Math.hypot(u, (dy - kY) * (dy < kY ? .6 : 1)), .5));   // nó: lados em 45°, embaixo mais deitado
-        for (const [u0, du, len] of [[-.4, -.3, 3.4], [.6, .25, 2.8]]) {   // pontas penduradas, abrindo
-          const tail = smax(smax(strip(t, u - u0 - du * (kY - dy), .55, .8), rampB(t, kY - len, dy, .55), .25), dy - kY, .3);
-          d = Math.min(d, tail);
-        }
-      }
-      return d;
-    };
-    for (let i = 0; i < 3; i++) { const m = eyeGap(sdAcc); if (m >= .38) break; Yb += .4 - m; }   // longe do alto dos olhos, como o gorro
-    accY0 = Yb - 9; accK = .25;
-  }
-  if (acc === 'gsocial') {   // v144: gravata social: gola fina em volta do pescoço, nó em trapézio e a gravata descendo pelo peito até a ponta em V
-    const s = Math.min(1.2, Math.max(.7, neck / 34)), yk = neck + .1 * s, hk = 2.3 * s, L = neck * .4, yT = yk - hk - L, Yb = neck + .5;
-    const knot = (u, v) => smax(Math.abs(u) - (.62 * s + .34 * s * (v - yk + hk) / hk), Math.abs(v - yk + hk / 2) - hk / 2, .25);
-    const blade = (u, v) => { const w = .6 * s + 1.15 * s * Math.min(1, Math.max(0, (yk - hk - v) / (L * .7))); return smax(smax(Math.abs(u) - w, (yT + .9 * Math.abs(u) - v) / 1.345, .25), v - yk + hk - .4, .2); };
-    sdAcc = (x, y, z, t) => {
-      const [xi, yi] = inclina(x, y);   // v155: gola e nó inclinados com o pescoço; a gravata desce seguindo o corpo torto
-      if ((y > neck + 3 && yi > neck + 3) || y < yT - 3) return 9;
-      x -= leanAt(y);
-      let d = yi > neck - 3 ? band(t, yi - Yb + .8 * (1 + Math.cos(Math.atan2(xi, z))) / 2, .45, .45, nk) : 9;   // gola: mais baixa na frente
-      if (z > 0) { const h = Math.max(relief(blade, chestU(x, z), y, .8), relief(knot, chestU(xi, z), yi, 1.2)); if (h > .03) d = Math.min(d, t - h); }
-      return d;
-    };
-    accY0 = Math.min(yT, neck - caiu) - 3; accK = .1;
-  }
-  if (acc === 'ukulele') {   // v144: ukulele em relevo na barriga, inclinado: corpo em 8 com boca, braço subindo para o lado e a mão (cabeça) no fim
-    const s = Math.min(1.15, Math.max(.7, neck / 34)), cy = neck * .34, c = Math.cos(42 * Math.PI / 180), sn = Math.sin(42 * Math.PI / 180), u0 = -2.6 * s;
-    const frame = (u, v) => { const p = u - u0, q = v - cy; return [p * c + q * sn, -p * sn + q * c]; };   // ao longo do braço, através
-    const corpo = (u, v) => { const [al, ac] = frame(u, v); return smin(Math.hypot(al, ac) - 3.7 * s, Math.hypot(al - 4.3 * s, ac) - 2.9 * s, 1.6 * s); };
-    const braco = (u, v) => { const [al, ac] = frame(u, v); return smax(Math.abs(ac) - .8 * s, Math.abs(al - 9.4 * s) - 3.4 * s, .2); };
-    const mao = (u, v) => { const [al, ac] = frame(u, v); return smax(Math.abs(ac) - 1.15 * s, Math.abs(al - 13.9 * s) - 1.3 * s, .6); };
-    const yTop = cy + 15.5 * s * sn + 1.5, yBot = cy - 3.8 * s - 1;
-    sdAcc = (x, y, z, t) => {
-      if (z < 0 || y > yTop + 2 || y < yBot - 3) return 9;
-      const u = chestU(x - leanAt(y), z), [al, ac] = frame(u, y);
-      let h = Math.max(relief(corpo, u, y, 1.8 * s), relief(braco, u, y, 1.1 * s), relief(mao, u, y, 1.2 * s));
-      if (h > .5) {
-        h -= .55 * s * sm((1.05 * s - Math.hypot(al - 4 * s, ac)) / (.5 * s));   // boca: covinha redonda (pintar de escuro)
-        h += .35 * s * sm((.3 * s - Math.max(Math.abs(al + 1.4 * s) - .35 * s, Math.abs(ac) - 1.6 * s)) / .3);   // cavalete
-      }
-      return h > .03 ? t - h : 9;
-    };
-    accY0 = yBot - 3; accK = .1;
-  }
-  if (acc === 'faixa') {   // v144: faixa de karatê na cintura, nó na frente um pouco de lado, duas pontas penduradas. O rabo passa por cima dela.
-    const Y = neck * .42, kU = 1.5, kY = Y - .1;
-    sdAcc = (x, y, z, t) => {
-      if (Math.abs(y - Y) > 8) return 9;
-      const tb = body(x, y, z); if (tb > 3) return 9;
-      const x0 = x - leanAt(y);
-      let d = band(tb, y - Y, .6, .95);
-      if (z > 0) {
-        const u = chestU(x0, z), r = Math.hypot(u - kU, y - kY);
-        d = Math.min(d, tb - smin(1.25, 1.6 - r, .5));   // nó
-        for (const [uu, du, len] of [[kU - .6, -.35, 4.6], [kU + .7, .35, 3.9]]) {
-          const tail = smax(smax(strip(tb, u - uu - du * (kY - y), .6, .7), rampB(tb, kY - len, y, .6), .25), y - kY, .3);
-          d = Math.min(d, tail);
-        }
-      }
-      return d;
-    };
-    accY0 = Y - 8; accK = .25;
-  }
-  if (acc === 'capa') {   // v144: capa nas costas, do pescoço até o chão, colada no corpo (o rabo passa por cima), com ondas e uma presilha redonda na frente do pescoço
-    const Yt = neck + .3;
-    sdAcc = (x, y, z, t) => {
-      const [xi, yi] = inclina(x, y);   // v155: gola, presilha e o alto da capa inclinados com o pescoço
-      if (yi > neck + 3) return 9;
-      const x0 = x - leanAt(y), a = Math.atan2(x0, z), tb = body(x, y, z); if (tb > 4) return 9;   // sem o rabo (passa por cima)
-      let d = 9;
-      if (yi > neck - 3) {   // gola fina e presilha
-        d = band(t, yi - Yt + 1 * (1 + Math.cos(Math.atan2(xi, z))) / 2, .5, .45, nk);
-        if (z > 0) d = Math.min(d, smax(t - .7, (Math.hypot(chestU(xi, z), yi - (Yt - 2.1)) - .8 - .7 + t) * R2, .15));
-      }
-      const f = Math.min(1, Math.max(0, (Yt - y) / Yt)), back = Math.PI - Math.abs(a), rr = Math.hypot(x0, z);
-      // ondas (pedido do Daniel): dobras de ~6 mm que descem pelas costas curvando um pouco (a fase anda com a altura), quase lisas no pescoço e fundas embaixo;
-      // os lados ondulam; a barra vai até o chão (barra subindo entre as dobras ficava em balanço onde a base arredonda para dentro)
-      const ph = back * rr * 1.05 + 1.6 * Math.sin(y * .16 + back * 1.3), wave = .5 + .5 * Math.sin(ph);   // dobra a cada ~6 mm, medida ao longo das costas
-      const th = .6 + .5 * f + 1.5 * f ** .9 * wave, half = 1.05 + .4 * f + .08 * f * Math.sin(y * .45 + 1);   // até ~85° das costas: abrindo mais, no Mallow a borda caía nas patas de trás e sobravam bolinhas soltas no chão
-      let cape = smax(smax(tb - th, (back - half) * rr, .3), yi - Yt, .3);
-      return Math.min(d, cape);
-    };
-    accY0 = -1; accK = .25;
-  }
-  // v164 (pedido do Daniel): chapéu de bruxa e capacete viking em cima (o viking fica junto do gorro e do boné); lenço de cowboy, pochete,
-  // asas de borboleta, asas de anjo e cone da vergonha embaixo
-  if (acc === 'bruxa') {   // chapéu de bruxa: aba larga como a do chapéu (embaixo a mesma rampa de ~50°), copa em cone alto que entorta para trás na ponta, fita com fivela
-    const H = R.hat, hz = .88, rb = H.rb * 1.15, slope = .85; let r0 = 0;
-    for (let x = 20; x > 0; x -= .02) if (base(hx + x, H.y0, 0) < 0) { r0 = x; break; }
-    const th = .85 * (rb - r0) + .5, rc = H.rb * .6, cb = H.y0 + th - .5, L = 2.7 * Math.min(1.15, R.head / 6) * 6, NS = 10, CP = [[0, cb, 0, rc]];
-    // eixo da copa: sobe reto até a metade e entorta até ~50° na ponta; afinando, o lado de baixo fica a ~35° da vertical
-    for (let i = 1; i <= NS; i++) { const t = i / NS, a = 50 * deg * Math.max(0, (t - .5) / .5) ** 1.3, p = CP[i - 1], st = L / NS; CP.push([p[0] + .8 * st * Math.sin(a), p[1] + st * Math.cos(a), p[2] - .6 * st * Math.sin(a), rc * (1 - .9 * t) + .25 * t]); }   // entorta para o lado e um pouco para trás (de frente aparece)
-    const segs = CP.slice(1).map((p, i) => [CP[i].slice(0, 3), p.slice(0, 3), CP[i][3], p[3]]), yF = cb + 1.5, tipY = Math.max(...CP.map(p => p[1] + p[3]));
-    const fivela = (u, v) => smax(smax(Math.abs(u) - 1.05, Math.abs(v) - .9, .15), -smax(Math.abs(u) - .5, Math.abs(v) - .38, .1), .1);   // argola quadrada
-    sdAcc = (x, y, z) => {
-      x -= hx;   // na cabeça, mesmo deslocada (como o chapéu)
-      if (y < H.y0 - 3 || y > tipY + 2) return 9;
-      const yy = y - H.y0 - .03 * x * x, rho = Math.hypot(x, z / hz);
-      const aba = smax(smax((slope * (rho - r0) - yy) / Math.hypot(1, slope), yy - th, .5), rho - rb, .7);
-      let c = 9; for (const [a, b, r1, r2] of segs) c = Math.min(c, sdCone(x, y, z, a, b, r1, r2));
-      c = smax(c, cb - .5 - y, .2);   // copa (o fundo fica dentro da aba)
-      let d = Math.min(c, band(c, y - yF, .35, .8));   // fita, embaixo em rampa
-      if (z > 0 && Math.abs(y - yF) < 3) { const h = relief(fivela, Math.hypot(x, z) * Math.atan2(x, z), y - yF, .4); if (h > .03) d = Math.min(d, c - .35 - h); }
-      return smin(aba, d, .4);
-    };
-    accY0 = H.y0 - 6; accTop = tipY + 1;
-  }
-  if (acc === 'lenco') {   // lenço de cowboy: triângulo no peito com a ponta para baixo, saindo de uma gola fina; nó atrás com duas pontinhas
-    const s = Math.min(1.2, Math.max(.7, neck / 34)), Yb = neck + .5, W = 5.4 * s, Hh = 7.2 * s, yT = Yb - .4, y1 = yT - Hh;
-    const tri = (u, v) => smax((Hh * Math.abs(u) - W * (v - y1)) / Math.hypot(Hh, W), v - yT, .5);   // ponta (0, y1), cantos (±W, yT)
-    sdAcc = (x, y, z, t) => {
-      const [xi, yi] = inclina(x, y);   // inclinado com o pescoço, como a gravata social
-      if (yi > neck + 3 || yi < y1 - 4) return 9;
-      let d = yi > neck - 3 ? band(t, yi - Yb + .9 * (1 + Math.cos(Math.atan2(xi, z))) / 2, .5, .5, nk) : 9;   // gola, mais baixa na frente
-      if (z > 0) {
-        const u = chestU(xi, z); let h = relief(tri, u, yi, s);
-        if (h > .5 && yi < yT - 1) for (const sg of [-1, 1]) h -= .22 * s * sm(1 - Math.abs(u - sg * .42 * W * (yi - y1) / Hh) / .35);   // duas dobras saindo da ponta
-        if (h > .03) d = Math.min(d, t - h);
-      } else {   // nó atrás
-        const ub = Math.hypot(xi, z) * Math.atan2(xi, -z), r = Math.hypot(ub, yi - Yb);
-        d = Math.min(d, t - smin(1.05, 1.35 - r, .5));
-        for (const [u0, du, len] of [[-.3, -.35, 2.6], [.4, .3, 2.2]]) d = Math.min(d, smax(smax(strip(t, ub - u0 - du * (Yb - yi), .5, .7), rampB(t, Yb - len, yi, .5, nk), .25), yi - Yb, .3));
-      }
-      return d;
-    };
-    accY0 = Math.min(y1, neck - caiu) - 4; accK = .1;
-  }
-  if (acc === 'pochete') {   // pochete: cinto fino na cintura (o rabo passa por cima, como na faixa de karatê) e a bolsinha na frente meio de lado,
-    // frente abaulada, zíper (sulco raso) com puxador; fivela do cinto do lado. Embaixo a bolsinha desce em cunha até o corpo (como a bolsa de lado)
-    const s = Math.min(1.15, Math.max(.75, neck / 34)), Y = neck * .4, ba = 20 * deg, bt = new V3(Math.cos(ba), 0, -Math.sin(ba)), bn = new V3(Math.sin(ba), 0, Math.cos(ba));
-    const by = Y - .3 * s; let br = 0; for (let r = 25; r > 0; r -= .02) if (body(leanAt(by) + bn.x * r, by, bn.z * r) < 0) { br = r; break; }
-    const C = new V3(leanAt(by) + bn.x * (br - .5), by, bn.z * (br - .5)), BW = 3.4 * s, BH = 2.1 * s, BD = 2.3 * s, zy = .45 * BH, pu = .5 * BW, fa = -1.25;
-    sdAcc = (x, y, z) => {
-      if (Math.abs(y - Y) > BH + 8) return 9;
-      const tb = body(x, y, z); if (tb > BD + 3) return 9;
-      const x0 = x - leanAt(y), a = Math.atan2(x0, z);
-      let d = band(tb, y - Y, .45, .6);   // cinto
-      const fu = Math.hypot(x0, z) * (a - fa);
-      if (Math.abs(fu) < 3) d = Math.min(d, smax(tb - .85, (Math.max(Math.abs(fu), Math.abs(y - Y) * 1.25) - 1.1 - .85 + tb) * R2, .15));   // fivela
-      const qx = x - C.x, qy = y - C.y, qz = z - C.z, u = qx * bt.x + qz * bt.z, w = qx * bn.x + qz * bn.z;
-      if (Math.abs(u) > BW + 3) return d;
-      const wd = w + .55 * (u / BW) ** 2 + .35 * (qy / BH) ** 2;   // frente abaulada
-      let bag = smax(rbox(u, qy + .95, wd - BD / 2, BW, BH + .95, BD / 2, 1.1), rampB(tb, by - BH - 1.9, y, 0), .4);   // desce 1,9 a mais junto do corpo: o fundo vira rampa
-      const tab = smax(smax(smax(bag - .5, (Math.abs(u - pu) - .35 - .3 + bag) * R2, .1), ((zy - 1.4) - qy - .3 + bag) * R2, .1), qy - zy - .2, .1);   // puxador do zíper
-      if (Math.abs(bag) < .6) bag += .22 * sm(1 - Math.abs(qy - zy) / .35) * sm((BW - .6 - Math.abs(u)) / .5);   // zíper
-      return Math.min(d, bag, tab);
-    };
-    accY0 = by - BH - 6; accK = .2;
-  }
-  if (acc === 'boia') {   // v183: boia de patinho: anel grosso em volta da barriga (o rabo passa por cima, como na faixa), metido 0,9 mm no corpo;
-    // embaixo do anel, do ponto a 45° do tubo, uma rampa de 45° até o corpo (imprime sem suporte). Na frente, em cima do anel, a cabeça do pato
-    // (bola com o fundo em cone de 45°) e o bico descendo para a frente (~45°: o lado de baixo fica a ~33° da vertical)
-    const s = Math.min(1.15, Math.max(.75, neck / 34)), Y = neck * .3, rt = 2.2 * s, c = rt - .9, rh = 3 * s;
-    let br = 0; for (let r = 30; r > 0; r -= .02) if (body(leanAt(Y), Y, r) < 0) { br = r; break; }
-    let bR = 0; for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * Math.PI; for (let r = 30; r > bR; r -= .1) if (body(leanAt(Y) + r * Math.sin(a), Y, r * Math.cos(a)) < 0) { bR = r; break; } }
-    const hy = Y + rt + rh * .65, H = new V3(leanAt(Y), hy, br + c + .4);
-    const B0 = [H.x, H.y + rh * .05, H.z + rh * .7], B1 = [H.x, H.y - rh * .45, H.z + rh * 1.45];
-    sdAcc = (x, y, z) => {
-      if (y > hy + rh + 2 || y < Y - rt * 3 - 2) return 9;
-      const tb = body(x, y, z), dh = Math.hypot(x - H.x, y - H.y, z - H.z); if (tb > 2 * rt + 2 && dh > rh * 2.5) return 9;
-      const dy = y - Y;
-      let d = Math.min(Math.hypot(tb - c, dy) - rt, smax((tb - .84 * dy - (c + 1.307 * rt)) / 1.305, dy + .644 * rt, .2));   // tubo e a rampa embaixo, a 40° da vertical (tangente ao tubo; a 45° a textura dava manchas amarelas no medidor)
-      const rp = Math.hypot(x - H.x, z - H.z);
-      d = smin(d, smax(dh - rh, (rp - (y - H.y + rh * 1.42)) * R2, .3), .4);   // cabeça do pato
-      return smin(d, sdCone(x, y, z, B0, B1, 1.2 * s, .55 * s), .2);   // bico
-    };
-    accY0 = Y - rt * 3 - 3; accK = .2; ext = [new V3(leanAt(Y) - bR - 2 * rt - 1, Y, -bR - 2 * rt - 1), new V3(leanAt(Y) + bR + 2 * rt + 1, hy + rh + 1, bR + 2 * rt + 1)];
-  }
-  if (acc === 'borboleta' || acc === 'anjo') {   // asas nas costas: uma placa em pé de cada lado, saindo das costas e abrindo 50° para o lado (de frente aparecem as pontas).
-    // Placa em pé imprime sem suporte se a borda de baixo não for mais deitada que 45°: embaixo de cada ponto da asa entra uma saia que desce a 40° da vertical para dentro
-    // até o corpo (a borda de baixo vira uma reta a 40°). Sulcos rasos nas duas faces marcam o desenho para pintar.
-    const anjo = acc === 'anjo', s = Math.min(1.15, Math.max(.7, neck / 34)), phi = 50 * deg, xr = 1.6 * s, yc = neck * .7, X0 = leanAt(yc);
-    const [AO, AA, AD, AL, AR, AU, AV] = [[.3, -4], 52, 9, [15, 14, 12.5, 11, 9.5], 8, 11.5, 10];   // anjo: centro do leque, ângulo da pena de fora, passo, comprimentos, raio das penas pequenas, largura e altura da caixa
-    const ell = (u, v, cu, cv, a, b, r) => { const c = Math.cos(r), sn = Math.sin(r), p = u - cu, q = v - cv; return (Math.hypot((p * c + q * sn) / a, (-p * sn + q * c) / b) - 1) * Math.min(a, b); };
-    // v164 (Daniel: "como se fossem penas"): asa de anjo de penas. Contorno: 5 penas compridas em leque, a de baixo bem mais comprida (as pontas fazem a diagonal de uma asa aberta; iguais pareciam concha) (pontas redondas separadas por um
-    // dentinho) e, no alto, o ombro de penas pequenas com a borda em escamas. Nas faces: duas fileiras de penas pequenas em escama, cada uma um degrau
-    // acima, e as penas compridas encavaladas (cada uma sobe devagar e cai em degrau curto na divisão com a de cima; o degrau fica virado para cima).
-    // v195 (Daniel: "começar no ponto inferior, direto grudado no gato" e "asa de arara, com as penas subindo para cima"): o leque nasce embaixo, colado nas costas,
-    // e as penas sobem de 52° (a de fora, mais comprida, como a ponta da asa de arara levantada) a 88°. Nenhuma borda de baixo passa de 40° da vertical, então quase não precisa de saia.
-    const O = [AO[0] * s, AO[1] * s], PA = [...Array(5)].map((_, i) => (AA + AD * i) * deg), PL = AL.map(L => L * s);
-    const pena = (u, v, a, L) => { const ex = Math.cos(a), ey = Math.sin(a), p = u - O[0], q = v - O[1], t = Math.max(0, Math.min(L, p * ex + q * ey)); return Math.hypot(p - ex * t, q - ey * t) - s * (1.9 - .95 * t / L); };
-    const arco = x => { const f = (x % 1 + 1) % 1; return 1 - (2 * f - 1) ** 2; };   // 0 nas emendas, 1 no meio: borda em escamas
-    const polar = (u, v) => { const p = u - O[0], q = v - O[1]; return [Math.hypot(p, q), Math.atan2(q, p)]; };
-    const ombro = (u, v) => { const [r, a] = polar(u, v), p = u - O[0], q = v - O[1], A0 = PA[0] - 4 * deg, A4 = PA[4] + 2 * deg;   // penas pequenas: setor entre a pena de fora e a de dentro, borda em escamas
-      return Math.max(r - s * (AR + .45 * arco((a - A0) / (9 * deg) + .5)), p * Math.sin(A0) - q * Math.cos(A0), q * Math.cos(A4) - p * Math.sin(A4)); };
-    const raiz = (u, v) => anjo ? ell(u, v, O[0] - 2 * s, O[1] + 1.2 * s, 3 * s, 2.6 * s, 0) : ell(u, v, -1 * s, 1.2 * s, 3 * s, 3.6 * s, 0);   // dentro do corpo
-    const forma = anjo ? (u, v) => { let f = ombro(u, v); for (let i = 0; i < 5; i++) f = smin(f, pena(u, v, PA[i], PL[i]), .35 * s); return smin(f, raiz(u, v), .8 * s); }
-      : (u, v) => smin(smin(ell(u, v, 4.8 * s, 3.4 * s, 5.2 * s, 3.5 * s, .6), ell(u, v, 3.6 * s, -2.2 * s, 3.3 * s, 2.3 * s, -.35), s), raiz(u, v), .8 * s);
-    const saw = x => { const f = (x % 1 + 1) % 1; return f < .82 ? .3 + .7 * f / .82 : 1 - .7 * sm((f - .82) / .18); };   // sobe devagar, cai curto
-    const penas = (u, v) => {   // anjo: quanto cada face sai (relevo das penas)
-      const [r, a] = polar(u, v), e1 = s * (AR * .7 + .45 * arco(a / (9 * deg))) - r, e2 = s * (AR * .42 + .35 * arco(a / (12 * deg) + .5)) - r;
-      return Math.max(.2 * s * saw((a - (AA - AD / 2) * deg) / (AD * deg)) * sm((r - AR * .85 * s) / s), .3 * s * sm(e1 / .5) + .16 * s * sm(e2 / .5));
-    };
-    const sulco = (u, v, f) => f < -.3 ? Math.min(Math.abs(f + s), Math.abs(Math.hypot(u - 5.7 * s, v - 4.3 * s) - 1.3 * s), Math.abs(Math.hypot(u - 4 * s, v + 2.5 * s) - .75 * s)) : 9;   // borboleta: contorno por dentro e duas bolinhas
-    const UMAX = (anjo ? AU : 10.5) * s, w0 = [];
-    const lado = sg => {
-      const dx = sg * Math.sin(phi), dz = -Math.cos(phi), nx = Math.cos(phi), nz = sg * Math.sin(phi), Qx = X0 + sg * xr;
-      let uB = 30; for (let j = 0; j < 120; j++) { const dd = body(Qx + dx * uB, yc, dz * uB); if (dd < .005) break; uB -= Math.max(dd * .8, .01); }   // costas, na altura do meio da asa
-      for (const [uu, vv] of [[UMAX, 0], [UMAX * .8, 9 * s], [UMAX, AV * s]]) w0.push(new V3(Qx + dx * (uB + uu), yc + vv, dz * (uB + uu)));   // pontas (caixa da malha)
-      return (x, y, z) => {
-        const px = x - Qx, u = px * dx + z * dz - uB, w = px * nx + z * nz, v = y - yc;
-        if (Math.abs(w) > 2.5 || u > UMAX + 2 || u < -7 || v > (anjo ? AV : 10) * s + 1 || v < -20) return 9;
-        let f = forma(u, v), g = f;
-        if (g > 0) for (let k = .4; k <= (u + 7) / .84 && g > -.3; k += .4) g = Math.min(g, forma(u + .84 * k, v + k));   // saia embaixo, a 40° da vertical (a 45° a textura passava em pontinhos vermelhos)
-        if (anjo) return smax(g, Math.abs(w) - s * (1.1 - .3 * sm(u / (10 * s))) / 2 - (f < .5 ? penas(u, v) : 0), .3);
-        const th = s * (1.2 - .3 * sm(u / (9 * s))), gr = sulco(u, v, f);
-        return smax(g, Math.abs(w) - th / 2 + (gr < .4 ? .22 * sm(1 - gr / .38) : 0), .3);
-      };
-    };
-    const asaE = lado(-1), asaD = lado(1);
-    sdAcc = (x, y, z) => z > 2 ? 9 : Math.min(asaE(x, y, z), asaD(x, y, z));
-    accY0 = Math.max(0, yc - 20); accK = .3; ext = w0;
-  }
-  if (acc === 'vergonha') {   // cone da vergonha (colar elizabetano): casca em cone em volta do pescoço, abrindo para cima a 38° da vertical (imprime sem suporte),
-    // do peito até a altura da boca (de frente o rosto aparece por cima). Medido em cada ângulo: passa a ~1,4 mm da cabeça e entra no corpo embaixo.
-    const kc = Math.tan(38 * deg), cc = Math.cos(38 * deg), th = .8, gap = 1.4, NA = 48;   // a 42° a textura passava de 45° em manchas (amarelo no medidor)
-    const yR = toW(ox, (R.face.mouthY ?? R.face.noseY - 1.2) - .2, oz).y;   // borda na altura da boca
-    const dw = (xi, yi) => { const q = yi - neck; return [neckX + (xi + neckS * q) / neckN, neck + (-neckS * xi + q) / neckN]; };   // inverso do inclina
-    const surf = (a, yi) => { let r = 30; for (let j = 0; j < 150; j++) { const [x, y] = dw(r * Math.sin(a), yi), dd = body(x, y, r * Math.cos(a)); if (dd < .005) break; r -= Math.max(dd * .8, .01); if (r <= 0) return 0; } return r; };
-    const A = i => i / NA * 2 * Math.PI, ring = f => Array.from({ length: NA }, (_, i) => f(A(i), i));
-    const req = ring(a => { let m = 0; for (let yi = neck - 2; yi <= yR; yi += .5) m = Math.max(m, surf(a, yi) + gap - (yi - neck) * kc); return m; });
-    const win = (L, f, k = 3) => L.map((_, i) => f(Array.from({ length: 2 * k + 1 }, (_, j) => L[(i + j - k + NA) % NA])));
-    const rN = win(win(req, v => Math.max(...v)), v => v.reduce((p, q) => p + q, 0) / v.length);   // alisado sem ficar abaixo do necessário
-    const yC = win(ring((a, i) => { let yi = neck - 2; for (; yi > 1; yi -= .5) if (rN[i] + (yi - neck) * kc < surf(a, yi) - th - .4) break; return yi; }), v => Math.min(...v));   // embaixo: até onde a casca já está dentro do corpo
-    const at = (L, a) => { const f = ((a / (2 * Math.PI)) % 1 + 1) % 1 * NA, i = f | 0; return L[i] + (L[(i + 1) % NA] - L[i]) * (f - i); };
-    const yMin = Math.min(...yC), rT = Math.max(...rN) + (yR - neck) * kc + th;
-    sdAcc = (x, y, z) => {
-      const [xi, yi] = inclina(x, y);   // em volta do eixo do pescoço, inclinado com ele
-      if (yi > yR + 1 || yi < yMin - 1) return 9;
-      const a = Math.atan2(xi, z), sh = (Math.abs(Math.hypot(xi, z) - at(rN, a) - (yi - neck) * kc) - th / 2) * cc;
-      return smax(smax(sh, yi - yR, .35), at(yC, a) - yi, .3);
-    };
-    accY0 = yMin - 2 - caiu; accK = .2; ext = [new V3(neckX - rT, yR, -rT), new V3(neckX + rT, yR, rT)];
-  }
-  return sdAcc && { sdAcc, accY0, accK, paintIn, accTop, ext };
-  };
+  // v211 (fase 4): a forma de cada acessório está no registro (12-acessorios.js) e recebe este contexto (acc = a peça)
+  const ctxAcc = { R, tail, band, strip, rampB, neck, chestU, caiu, nk, inclina, R2, sz, leanAt, body, deg, base, neckX, rbox, flapOn, cy, n, ox, oz, L, hx, toL, toW, topY, eyeGap, BILL_L, BILL_Y, P, T, bowH, ladoCabeca, sm, relief, NA, front, eyePts, nx, neckS, neckN, sdHat };
+  // v71: cada acessório (o de cima e o de baixo) vira uma peça { sdAcc, accY0, accK, paintIn, accTop, ext, caixa }; os dois entram juntos
+  const accPiece = acc => { const p = ACESSORIOS[acc]?.forma?.({ ...ctxAcc, acc }); return p?.sdAcc ? p : null; };
   const accs = [accPiece(acc), accPiece(accB)];   // [de cima, de baixo] (null = nenhum)
   // tudo junto: textura, olhos, chapéu, gravata, base reta
   function sdf(x, y, z) {
@@ -1871,7 +2293,7 @@ function shape(R, o) {
     return Math.max(d, -y);
   }
   const box = catBox(R, hat); box.max.y = Math.max(box.max.y, (accs[0]?.accTop || 0) + 1);
-  if (accB === 'capa') { box.min.x -= 3; box.max.x += 3; box.min.z -= 3; }
+  for (const A of accs) A?.caixa?.(box);   // v211: a peça que passa da caixa diz quanto (a capa: forma no registro, 12-acessorios.js)
   for (const A of accs) for (const p of A?.ext || []) { box.expandByPoint(new V3(p.x - 1.5, p.y + 1, p.z - 1.5)); box.expandByPoint(new V3(p.x + 1.5, p.y + 1, p.z + 1.5)); }   // v164   // v144: a capa grossa embaixo passava da caixa na coxa do Lofty (malha aberta)
   // borda do branco do olho, no próprio rosto (o decalque projeta de frente: o ponto tem que estar na superfície, não no plano do olho)
   const rimAt = (e, a) => { const r = ringAt(e, a), u = Math.cos(a) * r, v = Math.sin(a) * r; return e.surf.clone().addScaledVector(e.X, u).addScaledVector(e.Y, v).addScaledVector(e.N, hSurf(e, u, v)); };
@@ -1943,7 +2365,6 @@ function shape(R, o) {
     for (const c of tail) if (sdCone(x, y, z, c.a, c.b, c.r1, c.r2) < .35) return true;
     return false;
   };
-  const SPOTS = [[2.45, .62, 5.5], [-1.95, .36, 5], [.75, .2, 3.6], [-2.85, .12, 3.2]];   // manchas soltas: [ângulo, altura / pescoço, raio em mm no Rufus]
   const coatAt = kind => {
     const C = COATS[kind]; if (!C) return null;
     const sc = neck / 34.2;   // medidas tiradas do Rufus, esticadas pela altura do pescoço
@@ -1961,29 +2382,9 @@ function shape(R, o) {
       if (C.face && faceW(x, y, z, C.face)) return true;
       const dx = x - leanAt(y), zz = z / sz, a = Math.atan2(dx, zz), rho = Math.hypot(dx, zz), t = Math.min(1, Math.max(0, y / neck));
       const n = brush(a * 2.2 + y * .9, 1);   // borda de pincel
-      const nape = C.k === 'capa' ? (R.eyes.y - neck) * Math.min(1, Math.max(0, (Math.abs(a) - 1.3) / .9)) : 0;   // a capa sobe pela nuca até a altura dos olhos: emenda com a pintura do rosto (capuz) sem faixa no pescoço
+      const nape = C.nuca ? (R.eyes.y - neck) * Math.min(1, Math.max(0, (Math.abs(a) - 1.3) / .9)) : 0;   // a capa sobe pela nuca até a altura dos olhos: emenda com a pintura do rosto (capuz) sem faixa no pescoço
       if (y > neck + .8 + nape + .3 * n) return false;   // só o corpo: a cabeça é da pintura do rosto
-      if (C.k === 'peito') return Math.hypot(a * rho / (4.3 * sc), (y - neck * .68) / (neck * .3)) < 1 + .07 * n;   // v68: babador oval comprido no peito, do pescoço até o meio da barriga (escolhido pelo Daniel entre ele e o redondo da v67)
-      if (C.k === 'listras') {   // listras de tigrado em volta do corpo, descendo um pouco para a frente e afinando até sumir no peito.
-        // Como no gato de verdade (pedido do Daniel: "mais aleatório e realista"): cada listra tem grossura, altura e onda próprias,
-        // quebra em pedaços de ponta fina, os dois lados são diferentes, e uma linha escura desce pela espinha.
-        // A onda é suave (o pincel de sempre tinha frequência alta: numa listra comprida virava serrote).
-        const A = Math.abs(a), back = Math.min(1, Math.max(0, (A - .45) / 1.1));
-        const ph = y / (4.3 * sc) - .2 * A + .18 * Math.sin(a * 2.3 + 1), i = Math.floor(ph), h = q => hash(i, q, 3, 95);
-        const mid = .5 + .2 * (h(1) - .5) + .1 * Math.sin(a * (2 + 2.5 * h(2)) + 6.3 * h(3));   // centro da listra dentro da faixa
-        const seg = Math.min(1, Math.max(0, (Math.sin(a * (2.5 + 3 * h(4)) + 6.3 * h(5)) + .6) / .7));   // pedaços com ponta fina
-        const w = (.14 + .16 * h(6)) * back * seg + .025 * Math.sin(a * 9 + y * 1.7);
-        if (y > 1.2 && Math.abs(ph - i - mid) < w) return true;
-        return y > neck * .25 && Math.PI - A < (.1 + .04 * Math.sin(y * 1.3)) * (1 + .5 * (y > neck * .6));   // espinha
-      }
-      if (C.k === 'smoking') { const u = Math.min(1, Math.max(0, (y - neck * .5) / (neck * .45))); return Math.abs(a) < .3 + .42 * u * u * (3 - 2 * u) + .05 * n; }   // largo no peito, faixa estreita na barriga até embaixo
-      if (C.k === 'bicolor') return Math.abs(a) < 1.15 + .25 * (1 - t) + .08 * n;   // a frente toda, a borda subindo na diagonal para a frente
-      if (C.k === 'capa') return Math.abs(a) > 1.05 + .55 * (1 - t) + .12 * n && y > neck * .2 + 1.2 * n;   // costas e lados, do pescoço até o quadril
-      for (const [a0, y0, r0] of SPOTS) {
-        let da = Math.abs(a - a0); if (da > Math.PI) da = 2 * Math.PI - da;
-        if (Math.hypot(da * rho, y - y0 * neck) < r0 * sc + .7 * n) return true;
-      }
-      return false;
+      return C.pinta({ a, y, t, n, rho, sc, neck });   // a forma de cada pintura fica em COATS (10-tintas.js)
     };
   };
   return { sdf, base, tail: pts, sdHat, accs, tieH, maskAt, coatAt, inLegs, inTailTip, toW, toL, eyes, rimAt, front, box, yaw: R.yaw || 0, roll: R.roll || 0 };
@@ -3068,6 +3469,9 @@ const vivo = (() => {
     },
     get giroX() { return giroX; },   // v151: somado ao giro da pessoa (vira de costas sem mexer no giro dela)
     toque: () => reage(),   // para conferir no console
+    // v210: o vídeo do take final (app local) pede a piscada e o pulinho na hora certa (sem som: o vídeo é mudo)
+    pisca() { const t = performance.now(); fimFecha = Math.max(fimFecha, t + 130); proxPisca = t + 3000; duplo = 0; },
+    pula() { const t = performance.now(); anim = { tipo: 'pula', t0: t, dur: 720 }; fimFecha = t + 150; },
     get estado() { return { bravo: performance.now() < fimBravo, tipo: anim && anim.tipo, giroX }; },
   };
 })();
@@ -3200,7 +3604,16 @@ onmessage = ({ data: t }) => {
     }
   } catch (e) { console.warn('sem trabalhadores', e); }
 })();
-const inlineShapes = new Map();
+// v211 (I6): a forma (shape) de um gato com as suas peças, guardada uma vez por shapeKey: a caixa dos acessórios altos, o desenho sem trabalhadores
+// e a pintura usavam cada um a sua (a dos altos era montada duas vezes). Também confere o campo alto do registro: peça que passa da caixa e não diz.
+const formas = new Map();
+function formaDe(o) {
+  const k = shapeKey(o); let sh = formas.get(k);
+  if (sh) { formas.delete(k); formas.set(k, sh); return sh; }
+  sh = shape(CATS[o.gato], o); formas.set(k, sh); if (formas.size > 4) formas.delete(formas.keys().next().value);
+  for (const [i, A] of sh.accs.entries()) { const id = ACC[i ? o.accB || 0 : o.acc]; if (A && (A.accTop || A.ext?.length || A.caixa) && !ACESSORIOS[id].alto) console.error(`acessório ${id} passa da caixa da receita: marque alto: true no registro (12-acessorios.js)`); }
+  return sh;
+}
 let inlineBusy = false;
 function got(job, part) {
   job.parts.push(part);
@@ -3215,8 +3628,8 @@ function pump() {
     const job = jobs.find(j => j.todo.length); if (!job) return;
     inlineBusy = true;
     setTimeout(() => {
-      const j0 = job.todo.shift(), k = shapeKey(job);
-      let sh = inlineShapes.get(k); if (!sh) { if (inlineShapes.size > 3) inlineShapes.clear(); sh = shape(CATS[job.gato], job); inlineShapes.set(k, sh); }
+      const j0 = job.todo.shift();
+      const sh = formaDe(job);
       const part = meshPart(sh.sdf, sh.box, job.h, j0, j0 + ROWS);
       inlineBusy = false; got(job, { j0, ...part, ...paintRegions(CATS[job.gato], sh, null, part.pos) }); pump();
     });
@@ -3231,7 +3644,7 @@ function pump() {
 function meshAsync(o, q, urgent) {
   // v96: com gorro ou boné a caixa sobe até o alto da copa, que só a forma sabe (o gorro alto do Mallow saía cortado, oco em cima)
   let box = catBox(CATS[o.gato], ACC[o.acc] === 'chapeu');
-  if (['gorro', 'bone', 'coroa', 'festa', 'chifre', 'bruxa', 'viking', 'sapo'].includes(ACC[o.acc]) || ['capa', 'borboleta', 'anjo', 'vergonha', 'boia'].includes(ACC[o.accB])) { const k = shapeKey(o); let sh = inlineShapes.get(k); if (!sh) { if (inlineShapes.size > 3) inlineShapes.clear(); sh = shape(CATS[o.gato], o); inlineShapes.set(k, sh); } box = sh.box; }
+  if (ACESSORIOS[ACC[o.acc]].alto || ACESSORIOS[ACC[o.accB || 0]].alto) box = formaDe(o).box;   // v211: alto no registro (era uma lista à mão)
   const h = QUALITY[q], ny = grid(box, h)[1], job = { ...shapeArgs(o), h, todo: [], parts: [] };
   for (let j = 0; j < ny - 1; j += ROWS) job.todo.push(j);
   job.n = job.todo.length;
@@ -3259,7 +3672,7 @@ function sculpt(q = quality, s = S, urgent = true) {
   }
   return e;
 }
-const shapeOf = e => e.sh || (e.sh = shape(CATS[e.gato], e));   // a forma também aqui: pintura, rosto e chapéu
+const shapeOf = e => e.sh || (e.sh = formaDe(e));   // a forma também aqui: pintura, rosto e chapéu
 // pintura do rosto (maskAt) e do corpo (coatAt): que vértices ficam dentro da forma escolhida (uma vez por malha e forma; trocar a cor só repinta)
 function paintFlags(e, geo, at, kind) {
   const M = e.masks || (e.masks = {}), key = at + kind;
@@ -3325,6 +3738,7 @@ async function build() {
   renderer.shadowMap.needsUpdate = true; dirty = true;
   sync();
   prefetch();
+  window.__acorda?.();   // v213: o primeiro gato está pronto: o rostinho da tela de carregamento acorda (novo.html)
 }
 // depois do primeiro gato, os outros vão sendo feitos por trás (só no computador: no celular gasta memória)
 let prefetched = false;
@@ -3434,63 +3848,21 @@ const BOCA_IC = {
 };
 const icBoca = v => NARIZ_P + BOCA_IC[BOCAS[v][0]];
 const icNariz = v => NARIZES[v][0] === 'tri' ? `<path d="M5.6 7.6h12.8L12 16.8z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>` : `<path d="${circ(12, 12, 5.2, 4.4)}"/>`;
-// pintura do rosto: cabeça apagada, a parte pintada cheia; olhos furados
+// pintura do rosto: cabeça apagada, a parte pintada cheia (MASKS[v].icone(), 10-tintas.js); olhos furados
 const CABECA = `<path d="${circ(12, 13.6, 9, 7.6)}"/><path d="M3.6 11.4 4.6 2.8l6 4.6zM20.4 11.4l-1-8.6-6 4.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`;
-const MASCARA = ['', '<path d="M0 0h24v21h-5.6l-1.2-10.6L12 8l-5.2 2.4L5.6 21H0z"/>', '<path d="M0 0h24v15.4c-4 .6-7.4.2-9.6-1.6L12 12.6l-2.4 1.2C7.4 15.6 4 16 0 15.4z"/>',
-  '<rect width="24" height="24"/>', `<rect width="24" height="7.6"/><path d="${circ(12, 15.6, 5, 4.4)}"/>`, '<rect width="24" height="7.6"/>'];   // v156: só as orelhas (sphynx)
 const OLHOS_ROSTO = `<path d="${circ(8.3, 13.4, 1.6)}"/><path d="${circ(15.7, 13.4, 1.6)}"/>`;
-const icRosto = v => furado(`<g ${AP}>${CABECA}</g>` + (v ? recorte(CABECA, MASCARA[v]) : ''), OLHOS_ROSTO);
-// pintura do corpo: gato sentado apagado (cabeça, orelhas e corpo), a parte pintada cheia
+const icRosto = v => furado(`<g ${AP}>${CABECA}</g>` + (v ? recorte(CABECA, MASKS[v].icone()) : ''), OLHOS_ROSTO);
+// pintura do corpo: gato sentado apagado (cabeça, orelhas e corpo), a parte pintada cheia (COATS[v].icone(), 10-tintas.js)
 const CORPO = `<path d="${circ(12, 7, 4.6)}"/><path d="M7.7 5.6 8 1.4l3 2.6zM16.3 5.6 16 1.4 13 4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="${circ(12, 17, 7.4, 6.4)}"/>`;
-const PELO = {
-  peito: `<path d="${circ(12, 17.6, 3.6, 5.4)}"/>`,
-  capa: `<path fill-rule="evenodd" d="M0 11.4h24V24H0z${circ(12, 18.4, 3.6, 7)}"/>`,
-  manchas: `<path d="${circ(8.4, 15, 2.6)}${circ(15.6, 19.6, 2.9)}${circ(14.6, 5.4, 1.9)}${circ(17.6, 13.4, 1.4)}"/>`,
-  listras: `<path d="M3 12.4c6 1.6 12 1.6 18 0M3 16.2c6 1.6 12 1.6 18 0M3 20c6 1.6 12 1.6 18 0M9 3.2c2 .6 4 .6 6 0" ${TR} stroke-width="1.7"/>`,
-  smoking: `<path d="${circ(12, 18.2, 2.9, 6)}${circ(12, 9.6, 2.6, 1.8)}"/><path d="M11 7.4 12 4l1 3.4z"/>`,
-  bicolor: `<path d="${circ(12, 19.2, 6.4, 6)}${circ(12, 9.6, 4, 2.4)}"/>`,
-};
 const OLHOS_CORPO = `<path d="${circ(10.3, 6.6, .95)}"/><path d="${circ(13.7, 6.6, .95)}"/>`;
-const icPelo = v => furado(`<g ${AP}>${CORPO}</g>` + (v ? recorte(CORPO, PELO[COATS[v].k]) : ''), OLHOS_CORPO);
+const icPelo = v => furado(`<g ${AP}>${CORPO}</g>` + (v ? recorte(CORPO, COATS[v].icone()) : ''), OLHOS_CORPO);
 // patas: meia (a perna toda) ou só a ponta (dedos)
 const PERNA = `<path d="M8 4.5a4 4 0 0 1 8 0V16H8z"/><path d="${circ(12, 18.4, 5.6, 3.6)}"/>`;
 const icPonta = so => `<g ${AP}>${PERNA}</g>` + recorte(PERNA, `<rect y="${so ? 16.6 : 9.5}" width="24" height="15"/>`);
 // acessórios: a cabeça ou o corpo apagado, a peça cheia
 const CAB_LISA = `<path ${AP} d="${circ(12, 16.4, 8, 6.2)}"/>`, CAB_OREL = `<g ${AP}><path d="${circ(12, 15.4, 8, 6.4)}"/><path d="M5 12.4 5.6 5l5 3.6zM19 12.4 18.4 5l-5 3.6z"/></g>`;
 const BUSTO = `<g ${AP}><path d="${circ(12, 6.6, 4.6)}"/><path d="${circ(12, 17.8, 7, 6.2)}"/></g>`;
-const ACC_IC = {
-  nada: NADA,
-  chapeu: CAB_LISA + '<rect x="7" y="1.8" width="10" height="9.4" rx="1.6"/><rect x="2.6" y="10.2" width="18.8" height="2.8" rx="1.4"/>',
-  bone: CAB_LISA + '<path d="M4.8 12.4a7.2 7.2 0 0 1 14.4 0z"/><path d="M17 10.6h4.6a1.4 1.4 0 0 1 0 2.8H17z"/>',
-  gorro: CAB_LISA + `<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><rect x="4.2" y="10.6" width="15.6" height="3.4" rx="1.7"/><path d="${circ(12, 3, 2.1)}"/>`,
-  laco: CAB_OREL + `<path d="M15.6 6.4 10.8 3v6.8zM15.6 6.4l4.8-3.4v6.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="${circ(15.6, 6.4, 1.5)}"/>`,
-  gravata: BUSTO + `<path d="M12 11.6 6.4 8.4v6.4zM12 11.6l5.6-3.2v6.4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="${circ(12, 11.6, 1.7)}"/>`,
-  cachecol: BUSTO + '<rect x="5.6" y="9.6" width="12.8" height="3.4" rx="1.7"/><rect x="13.2" y="11" width="3.4" height="8.6" rx="1.2"/>',
-  bolsa: BUSTO + `<path d="M8.4 9.4 16 16.6" ${TR} stroke-width="1.8"/><rect x="13" y="15" width="7.4" height="6" rx="1.6"/>`,
-  mochila: BUSTO + `<rect x="2.4" y="11.4" width="4.2" height="9" rx="1.8"/><rect x="17.4" y="11.4" width="4.2" height="9" rx="1.8"/><path d="M8.6 10.4v9.4M15.4 10.4v9.4" ${TR} stroke-width="1.8"/>`,
-  coleira: BUSTO + `<rect x="6.6" y="10" width="10.8" height="2.4" rx="1.2"/><path d="${circ(12, 14.4, 1.8)}"/>`,
-  chifre: CAB_OREL + '<path d="M10.2 10.6 12.6 1.2l1.4 9.6z"/>',   // v145
-  // v144
-  coroa: CAB_OREL + '<path d="M7 11V4.6l2.5 2.6L12 3.4l2.5 3.8L17 4.6V11z"/>',
-  festa: CAB_OREL + `<path d="M8.6 10.6 13.8 1.8l3.4 8.2z"/><path d="${circ(14, 2, 1.7)}"/>`,
-  flor: CAB_OREL + `<path d="${[0, 72, 144, 216, 288].map(g => { const r = g * Math.PI / 180, x = 16 + 2.6 * Math.sin(r), y = 6.6 - 2.6 * Math.cos(r); return circ(+x.toFixed(2), +y.toFixed(2), 1.9); }).join('')}"/>`,
-  bandana: CAB_OREL + '<path d="M4.4 10.2h15.2v3.2H4.4z"/><path d="M19.6 11.8l2.4 3.6-1.4 1-2.2-3.4z"/><path d="M19 12.4l.6 5-1.8.2-.4-4.6z"/>',
-  capa: `<path d="M5.6 9.4 3 22h18L18.4 9.4z"/>` + `<g ${AP}><path d="${circ(12, 6.6, 4.6)}"/><path d="${circ(12, 17.8, 7, 6.2)}"/></g>` + `<path d="${circ(12, 11.4, 1.4)}"/>`,
-  faixa: BUSTO + '<rect x="5" y="15" width="14" height="2.6" rx="1.3"/><path d="M13 16.2l-1.6 6 1.6.4 1.2-6zM14 16.2l2.4 5.4 1.5-.7-2.4-5.2z"/>',
-  ukulele: BUSTO + `<path d="${circ(9, 18.4, 3.4)}"/><path d="${circ(11.4, 15.6, 2.6)}"/><path d="M12 15.4 18.6 8l1.3 1.2-6.6 7.4z"/><path d="M18 6.6l2.4-1.6 1.6 1.8-1.6 2.4z"/>`,
-  gsocial: BUSTO + '<path d="M10.6 10.4h2.8l-.5 2h-1.8z"/><path d="M11.1 12.6h1.8l1.3 6.4L12 21.4 9.8 19z"/>',
-  // v164
-  bruxa: CAB_LISA + '<rect x="1.6" y="10.2" width="20.8" height="2.6" rx="1.3"/><path d="M7.4 10.6 11 4c.9-1.8 3-2.8 5.6-2.4-1.6.8-2.6 2-2.8 3.8L16.6 10.6z"/>',
-  viking: CAB_LISA + '<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><rect x="4.4" y="10.6" width="15.2" height="2.8" rx="1.4"/><path d="M5.6 9.4C2.8 8.8 1.4 6.4 1.8 3.2c.9 2 2.4 3 4.6 3.4zM18.4 9.4c2.8-.6 4.2-3 3.8-6.2-.9 2-2.4 3-4.6 3.4z"/>',
-  lenco: BUSTO + '<path d="M5.8 9.8h12.4L12 18.8z"/>',
-  pochete: BUSTO + '<rect x="5" y="15" width="14" height="1.8" rx=".9"/><rect x="10.6" y="14.2" width="8.4" height="5.6" rx="2.4"/>',
-  borboleta: `<path d="${circ(5.6, 9, 3.6)}${circ(18.4, 9, 3.6)}${circ(6.8, 15.2, 2.5)}${circ(17.2, 15.2, 2.5)}"/>` + BUSTO,
-  anjo: '<path d="M8.4 13C4.4 13 1.4 10 1 5.6c2.2 1.4 4.8 1.8 7.6 1.6zM15.6 13c4 0 7-3 7.4-7.4-2.2 1.4-4.8 1.8-7.6 1.6z"/>' + BUSTO,
-  vergonha: BUSTO + '<path d="M2.2 6.8h19.6l-6.2 5.8H8.4z"/>',
-  // v183 (pagos)
-  sapo: CAB_LISA + `<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><path d="${circ(8.4, 5.6, 2.7)}${circ(15.6, 5.6, 2.7)}"/>`,
-  boia: BUSTO + `<rect x="2.6" y="15" width="18.8" height="4.6" rx="2.3"/><path d="${circ(12, 12.6, 2.7)}"/><path d="M14.2 12.6l3.4 1.6-3.6.9z"/>`,
-};
+const ACC_IC = Object.fromEntries(ACC.map(id => [id, ACESSORIOS[id].icone?.() ?? NADA]));   // v211: o ícone de cada peça fica no registro (12-acessorios.js)
 const icAcc = v => ACC_IC[ACC[v]];
 // rabo: o gato apagado, o rabo cheio
 const GATO_AP = `<g ${AP}><path d="${circ(10.6, 6.6, 4.4)}"/><path d="M6.6 5.2 6.8 1.2l3 2.4zM14.6 5.2l-.2-4-3 2.4z"/><path d="${circ(10.6, 16.6, 6.8, 6.4)}"/></g>`;
@@ -3546,12 +3918,6 @@ const parteN = {};   // parte aberta de cada aba (no celular aparece uma de cada
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 abasEl.innerHTML = ABAS.map(a => `<button class="aba" role="tab" data-aba="${a.id}" aria-selected="false" aria-label="${a.nome}" title="${a.nome}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg></button>`).join('');   // v121: ícone flat (pedido do Gabriel); o nome fica no título do painel
 const icCache = new Map(), ico = (chave, f) => { if (!icCache.has(chave)) icCache.set(chave, f()); return icCache.get(chave); };
-/* v183: na lojinha os acessórios pagos aparecem com as cores de pintura, para dar vontade */
-const olhoSapo = x => `<path fill="#6f9f45" d="${circ(x, 5.6, 2.7)}"/><path fill="#fff" d="${circ(x, 5.4, 1.6)}"/><path fill="#2b2118" d="${circ(x, 5.6, .75)}"/>`;
-const ACC_COR = {
-  sapo: CAB_LISA + `<path fill="#6f9f45" d="M5 12.4a7 7.6 0 0 1 14 0z"/>` + olhoSapo(8.4) + olhoSapo(15.6),
-  boia: BUSTO + `<rect fill="#f2c230" x="2.6" y="15" width="18.8" height="4.6" rx="2.3"/><path fill="#f2c230" d="${circ(12, 12.6, 2.7)}"/><path fill="#e8802a" d="M14.2 12.6l3.4 1.6-3.6.9z"/><path fill="#2b2118" d="${circ(12.9, 11.9, .55)}"/>`,
-};
 const svgIc = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 function montaAba() {   // v123: opções em ícone (o nome fica no title e no aria-label); v124: as partes voltaram a ser palavras (pedido do Gabriel)
   document.getElementById('tituloAba').textContent = aba.nome.toLowerCase();
@@ -3687,9 +4053,10 @@ addEventListener('keydown', e => { if (e.key !== 'Escape' || aviso.open || windo
 const pick = n => Math.floor(Math.random() * n), pickOf = L => ACC.indexOf(L[pick(L.length)]);
 // v93: sorteio bonito (pedido do Daniel). Cores pelo círculo do pintor (vermelho, amarelo e azul primárias: é tinta),
 // em tríade ou complementar, como o Rufus (vermelho + chapéu azul) e o Bram (oliva + gravata laranja vivo), que são tríades nele.
-// HUE: casa de cada tinta no círculo de 12 (0 vermelho, 4 amarelo, 8 azul); as que não estão são neutras.
-const HUE = { 14: 0, 3: 1, 12: 1, 4: 2, 5: 3, 7: 5, 6: 6, 8: 8, 16: 8, 17: 9, 18: 10, 10: 11 }, CROMA = Object.keys(HUE).map(Number), NEUTRAS = [0, 2, 9, 13, 15];   // v194: sem branco e amarelo; vermelho, marrom claro, azul claro, roxo e lilás novos
-const NARIZ_CORES = [10, 4, 12, 3, 0, 5], ESCURAS = [0, 9, 8];   // nariz só nas cores das fotos; rosto escuro pede bigode branco
+// HUE: casa de cada tinta no círculo de 12 (0 vermelho, 4 amarelo, 8 azul). Tudo vem do PAL (10-tintas.js): casa, nariz e escura de cada cor.
+const corCom = f => PAL.flatMap(([, , c], i) => f(c) ? [i] : []);
+const HUE = Object.fromEntries(corCom(c => typeof c.casa === 'number').map(i => [i, PAL[i][2].casa])), CROMA = Object.keys(HUE).map(Number), NEUTRAS = corCom(c => c.casa === 'neutra');   // v194: sem branco e amarelo (casa 'fora')
+const NARIZ_CORES = corCom(c => c.nariz), ESCURAS = corCom(c => c.escura);   // nariz só nas cores das fotos; rosto escuro pede bigode branco
 const any = L => L[pick(L.length)], hd = (a, b) => { const d = Math.abs(HUE[a] - HUE[b]) % 12; return Math.min(d, 12 - d); };
 const near = h => CROMA.filter(c => { const d = Math.abs(HUE[c] - h) % 12; return Math.min(d, 12 - d) <= 1; });   // folga de 1 casa: a paleta é curta (sem roxo nem verde-azulado)
 const parece = (a, b) => a === b || (a in HUE && b in HUE && hd(a, b) <= 1);   // "mesma cor" (mostarda e amarelo contam como iguais)
@@ -3756,6 +4123,7 @@ document.getElementById('sortear').addEventListener('click', () => { Object.assi
 
 /* ---------- laço ---------- */
 function resize() {
+  if (tela) return;   // v210: quadro emprestado (desenhaNoQuadro): ele mesmo volta ao tamanho da tela
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); brilho.resize(canvas.width, canvas.height); refit = true; if (lastSize) fit(); dirty = true; if (window.lojinhaAberta) lojaFundo.desenha(); else if (window.fliperamaAberto) fliperFundo.desenha(); else if (window.cadernoAberto) desenha(); }   // v174: com o caderno aberto a cena não roda, mas o fundo atrás dele não pode ficar preto
 }
@@ -3767,6 +4135,7 @@ let ultimo = 0;
 let parT = 0;   // v168: quando o fundo deu o último passo
 renderer.setAnimationLoop(() => {
   if (MED) MED.laco++;
+  if (tela) return;   // v210: com o quadro emprestado (o vídeo do app local grava por alguns segundos), quem desenha é quem pegou o quadro
   if (window.lojinhaAberta) { lojaFundo.passo(); return; }   // v185: com a lojinha aberta, só o fundo da loja da vovó (paralaxe)
   if (window.fliperamaAberto && !window.navinhaAberta) { fliperFundo.passo(); return; }   // v203: o fliperama também (com o jogo aberto em cima, nada)
   if (window.navinhaAberta || window.cadernoAberto) return;   // v179: a lojinha também (v185: ela tem o próprio fundo); v174: o caderno aberto também para a cena 3D   // v147: com a navinha aberta a cena 3D fica parada (ela cobre a tela)
@@ -3803,25 +4172,48 @@ function desenha() { const t0 = MED && performance.now(); if (emCasa()) brilho.r
 // v129: sempre no tamanho dos stories do Instagram (1080 × 1920): desenha a cena de novo nesse quadro e volta ao da tela, tudo antes da tela pintar.
 // O texto fica fora das faixas que o Instagram cobre (perfil em cima, resposta embaixo), e o gato no meio do resto.
 const STORIES = { w: 1080, h: 1920, cima: 250, baixo: 520 };
-async function imagemDoGato() {
-  vivo.quieto();   // v135: olhos abertos, olhar escolhido, sem pulo
-  await document.fonts.load('120px Bristol');
-  const W = STORIES.w, H = STORIES.h, pr = renderer.getPixelRatio();
-  tela = STORIES; renderer.setPixelRatio(1); renderer.setSize(W, H, false); brilho.resize(W, H);
-  if (emCasa()) casaCam(); else fit();
-  desenha();
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), m = 64, base = H - 270;   // base: linha do código, acima da faixa de resposta dos stories
-  g.drawImage(canvas, 0, 0);
-  tela = null; renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
-  if (emCasa()) casaCam(); else fit();
-  desenha();
+// v210 (M5 da revisão): desenhar a cena noutro quadro (w × h px, sem a razão de pixels da tela) e voltar ao da tela, num lugar só.
+// fn() roda com o renderer e o brilho nesse tamanho e `tela` = o quadro (fit() enquadra nele; cima e baixo = faixas sem gato); ela devolve o que tirou.
+// Se fn devolver uma promessa (o vídeo do app local), o quadro só volta quando ela acabar; enquanto isso o laço e o resize não mexem nele.
+// A volta: tamanho da tela, câmera da casa refeita ou a câmera do estúdio onde a pessoa deixou, e um desenho.
+function desenhaNoQuadro(w, h, fn, { cima = 0, baixo = 0 } = {}) {
+  const pr = renderer.getPixelRatio(), pos = camera.position.clone(), alvo = controls.target.clone();
+  tela = { w, h, cima, baixo }; renderer.setPixelRatio(1); renderer.setSize(w, h, false); brilho.resize(w, h);
+  const volta = () => {
+    tela = null; renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
+    fit(); if (!emCasa()) { camera.position.copy(pos); controls.target.copy(alvo); controls.update(); }
+    desenha();
+  };
+  let r; try { r = fn(); } catch (e) { volta(); throw e; }
+  if (r && typeof r.then === 'function') return r.finally(volta);
+  volta(); return r;
+}
+// v210: o desenho do quadro duas vezes, em fundo branco e em fundo preto (a diferença dá a transparência sem mexer no tom, na luz nem na cor);
+// devolve as duas ImageData { B, P } (w × h) e a cor de fundo volta como estava. desenho(): quem desenha a cena (padrão: desenha()).
+function brancoEPreto(w, h, desenho = desenha) {
+  const cor = renderer.getClearColor(new THREE.Color()), alfa = renderer.getClearAlpha();
+  const tira = c => { renderer.setClearColor(c, 1); desenho(); const t = document.createElement('canvas'); t.width = w; t.height = h; const g = t.getContext('2d'); g.drawImage(canvas, 0, 0); return g.getImageData(0, 0, w, h); };
+  try { return { B: tira(0xffffff), P: tira(0x000000) }; } finally { renderer.setClearColor(cor, alfa); }
+}
+// o desenho da imagem de compartilhar por cima do quadro (degradê, código, nome e marca); também no vídeo do app local
+function letreiroStories(g, W, H) {
+  const m = 64, base = H - 270;   // base: linha do código, acima da faixa de resposta dos stories
+  g.save();
   const gr = g.createLinearGradient(0, H * .62, 0, H); gr.addColorStop(0, 'rgba(20,13,9,0)'); gr.addColorStop(1, 'rgba(20,13,9,.72)');
   g.fillStyle = gr; g.fillRect(0, H * .62, W, H * .38);
   g.fillStyle = '#fbf5ec'; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 16;
   g.font = '600 38px ui-monospace, Consolas, monospace'; g.globalAlpha = .8; g.fillText(encode(S), m, base);
   if (S.nome) { g.globalAlpha = 1; g.font = '128px Bristol'; g.fillText(S.nome, m, base - 104, W - 2 * m); }   // espaço para as pernas do p, q, j
   g.globalAlpha = .85; g.textAlign = 'right'; g.font = '80px Bristol'; g.fillText('tosco', W - m, base);
+  g.restore();
+}
+async function imagemDoGato() {
+  vivo.quieto();   // v135: olhos abertos, olhar escolhido, sem pulo
+  await document.fonts.load('120px Bristol');
+  const W = STORIES.w, H = STORIES.h, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  desenhaNoQuadro(W, H, () => { fit(); desenha(); g.drawImage(canvas, 0, 0); }, STORIES);
+  letreiroStories(g, W, H);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 const recado = document.getElementById('recado');
@@ -4004,20 +4396,15 @@ async function figurinhaDoGato() {
   const cru = raw; if (cru) setRaw(false);   // v177: com "ver sem pintura" ligado, o adesivo sai pintado mesmo assim
   try {
     vivo.quieto();
-    const N = 640, pr = renderer.getPixelRatio(), era = { studio, giro: cat.rotation.y, chao: ground.visible, cor: renderer.getClearColor(new THREE.Color()), alfa: renderer.getClearAlpha(),
-      pos: camera.position.clone(), alvo: controls.target.clone() };
-    let B, P;
-    try {
-      studio = true; modo(); ground.visible = false; cat.rotation.y = 0; renderer.shadowMap.needsUpdate = true;
-      tela = { w: N, h: N, cima: 0, baixo: 0 }; renderer.setPixelRatio(1); renderer.setSize(N, N, false); fit();
-      const tira = cor => { renderer.setClearColor(cor, 1); desenha(); const c = document.createElement('canvas'); c.width = c.height = N; c.getContext('2d').drawImage(canvas, 0, 0); return c.getContext('2d').getImageData(0, 0, N, N); };
-      B = tira(0xffffff); P = tira(0x000000);
-    } finally {   // a tela volta como estava, mesmo se algo falhar no meio
-      tela = null; studio = era.studio; ground.visible = era.chao; renderer.setClearColor(era.cor, era.alfa); cat.rotation.y = era.giro;
-      renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
-      modo(); if (!emCasa()) { camera.position.copy(era.pos); controls.target.copy(era.alvo); controls.update(); }
-      desenha();
-    }
+    const N = 640, era = { studio, giro: cat.rotation.y, chao: ground.visible };
+    const { B, P } = desenhaNoQuadro(N, N, () => {   // v210: o quadro emprestado e a volta ficam no desenhaNoQuadro (53-laco)
+      try {
+        studio = true; modo(); ground.visible = false; cat.rotation.y = 0; renderer.shadowMap.needsUpdate = true; fit();
+        return brancoEPreto(N, N, desenha);
+      } finally {   // a tela volta como estava, mesmo se algo falhar no meio
+        studio = era.studio; ground.visible = era.chao; cat.rotation.y = era.giro; modo();
+      }
+    });
     return await recortaFigurinha(N, B, P);
   } finally { if (cru) setRaw(true); }
 }
@@ -4402,8 +4789,7 @@ const ITENS = [   // tipo: nave | rastro | moldura | folha | brilho | fundo | ac
   { id: 'brilho', tipo: 'brilho', nome: 'adesivo brilhante', preco: 40, desenho: () => HOLO_SVG },
   // v182: fundo da casa (imagem do Gabriel)
   // v183: acessórios pagos (escolhas do Gabriel no print v183-acessorios-ideias)
-  { id: 'acc-sapo', tipo: 'acc', nome: 'touca de sapo', preco: 100, acc: 'sapo', desenho: () => svgIc(ACC_COR.sapo) },
-  { id: 'acc-boia', tipo: 'acc', nome: 'boia de patinho', preco: 100, acc: 'boia', desenho: () => svgIc(ACC_COR.boia) },
+  ...ACC.filter(id => ACESSORIOS[id].pago).map(id => ({ id: PAGOS[id], tipo: 'acc', nome: ACESSORIOS[id].nome, preco: ACESSORIOS[id].pago.preco, acc: id, desenho: () => svgIc(ACESSORIOS[id].pago.icone()) })),   // v183; v211: do registro (12-acessorios.js), na cor da pintura
   { id: 'fundo-noite', tipo: 'fundo', nome: 'quarto à noite', preco: 80, casa: 'noite', desenho: () => `<img class="foto" alt="" src="${FOTO_NOITE}">` },
 ];
 const carteira = (() => {
@@ -4487,7 +4873,7 @@ const navinha = (() => {
     bruxa: { y: -4, l: ['.......A...', '......AA...', '.....AAA...', '....AAAA...', '...aaaaa...', 'AAAAAAAAAAA'], orelha: false },   // v164
     viking: { y: -2, l: ['W.........W', 'W..AAAAA..W', '.AAAAAAAAA.', '.aaaaaaaaa.'], orelha: false },
   };
-  const CIMA = { chapeu: 'chapeu', bone: 'chapeu', gorro: 'gorro', bandana: 'gorro', coroa: 'coroa', festa: 'cone', chifre: 'chifre', laco: 'laco', flor: 'laco', bruxa: 'bruxa', viking: 'viking', sapo: 'gorro' };
+  const CIMA = Object.fromEntries(ACC.filter(id => ACESSORIOS[id].nave).map(id => [id, ACESSORIOS[id].nave]));   // v211: do registro (12-acessorios.js)
   const SPR = {};
   // v180: cascos da lojinha (17 de largura, 8 linhas, no lugar do CASCO); cores próprias por cima das do gato
   const CASCOS = {
@@ -5054,7 +5440,7 @@ const VOVO = {
   item: { 'nave-disco': 'esse disco veio de muito longe, dizem.', 'nave-caixa': 'feita de papelão, igual à caixa da loja.', 'rastro-fogo': 'cuidado que esquenta, hein!',
     'rastro-estrelas': 'estrelinha atrás da nave... que chique.', 'rastro-coracoes': 'esse é o meu preferido.', 'moldura-fita': 'fita nos cantinhos, bem caprichado.',
     'moldura-patas': 'carimbei pata por pata.', 'moldura-bolinhas': 'bolinha é sempre bom.', 'folha-rosa': 'rosinha, como bochecha de gato.', 'folha-lilas': 'lilás acalma, sabia?',
-    brilho: 'brilha quando você mexe, olha!', 'acc-sapo': 'essa touca eu mesma tricotei.', 'acc-boia': 'pro seu gato não afundar, né?', 'fundo-noite': 'o quarto à noite é bem quentinho.' },
+    brilho: 'brilha quando você mexe, olha!', ...Object.fromEntries(Object.entries(PAGOS).map(([id, item]) => [item, ACESSORIOS[id].pago.fala])), 'fundo-noite': 'o quarto à noite é bem quentinho.' },
   toque: ['hihi, faz cócegas!', 'quer um biscoitinho? ah, é de gato...', 'na minha época as moedas eram de chocolate.', 'esse gatinho da sorte nunca falha.', 'já tomou água hoje?'],
 };
 const vovoBalao = lojinha.querySelector('.vovo-balao'), vovoBt = lojinha.querySelector('.vovo'), umDe = l => l[Math.floor(Math.random() * l.length)];
