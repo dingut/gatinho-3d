@@ -196,39 +196,43 @@ body.ocupado .modelando{opacity:1;transition-delay:.25s}
 body.so-gato #abas,body.so-gato #painel,body.so-gato #oficina,body.so-gato #barra>:not(#sogato):not(#compartilhar){display:none}
 body.so-gato #barra{justify-content:flex-end}
 @media(max-width:820px){body.so-gato #barra>#sogato,body.so-gato #barra>#compartilhar{display:grid}}   /* v149: no celular o só o gato fica no ☰; aberto, o botão de voltar aparece no topo */
-/* v220 (pedido do Gabriel; desenho em docs/superpowers/specs/2026-12-09-comodos-design.md): no celular as abas e o painel viram uma pedra só
-   embaixo (categorias → partes → opções), setas nas laterais do gato, dado embaixo dele, caderninho à esquerda e caixinha do pedir à direita.
-   No topo, à direita, só o fliperama (alavanca), as moedas e o ☰. O computador não muda. */
-#fila,.seta,#jogoBtn .alav,#cadernoBtn .num{display:none}
+/* v221 (pedido do Gabriel; antes, v220: fileira em pedras com setas): no celular o jogo abre só com o caderninho, o armário e a caixinha do pedir
+   embaixo do gato. O armário (claro e redondo, a pedra do dado da v220) esconde os três e abre a faixa da v219 (abas, partes, opções), com uma alça
+   para fechar. No topo, à direita: fliperama (alavanca), moedas e ☰. O computador não muda. */
+#armarioBtn,#fechaArm,.lugar,#jogoBtn .alav,#cadernoBtn .num{display:none}
 @media(max-width:820px){
-  :root{--faixa:calc(168px + env(safe-area-inset-bottom))}
-  #abas,#painel,#barra>#somBtn{display:none!important}
+  #barra>#somBtn,#barra>#jogoBtn{display:none!important}   /* v223: o fliperama é a seta da esquerda */
   #jogoBtn .ctrl{display:none}#jogoBtn .alav{display:block}#jogoBtn .alav circle{stroke:none}
   #menu [data-m=caderno]{display:none}
-  #fila{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:6px;padding:6px;zoom:var(--ui,1);overflow-x:auto;scrollbar-width:none;background:var(--vidro-forte);border:1px solid var(--linha);border-radius:30px 34px 32px 28px/28px 30px 34px 30px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-  #fila::-webkit-scrollbar{display:none}
-  #fila[data-modo=abas]{justify-content:space-between}
-  #fila>button[data-f]{flex:none;display:grid;place-items:center;height:46px;min-width:52px;padding:0 6px;border:0;border-radius:var(--pedra);background:none;color:var(--apagado)}
-  #fila>button[data-f][aria-pressed=true]{background:var(--claro);color:var(--escuro);border-radius:var(--seixo)}
-  #fila>button[data-f] svg{width:30px;height:30px;fill:currentColor}
-  #fila .apagado{opacity:.4}
-  #fila .bol{display:block;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
-  #fila .bol.sem{background:repeating-linear-gradient(135deg,rgba(251,245,236,.3) 0 4px,transparent 4px 8px)}
-  #fila>button.volta{position:sticky;left:-6px;z-index:2;min-width:40px;height:46px;margin:-6px 0 -6px -6px;padding:0 4px 0 8px;border-radius:30px 0 0 28px;background:#21160f;color:var(--claro)}
-  #fila>button.volta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  #fila[data-modo=ops]{gap:8px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
-  #fila .op{width:52px;height:46px;background:none;border:0;color:var(--apagado)}#fila .op[aria-pressed=true]{background:var(--claro);color:var(--escuro);border-radius:var(--seixo)}#fila .cor{flex:none}#fila .ponta{width:44px;height:44px}
-  .seta{position:fixed;top:calc(50% - 26px);transform:translateY(-50%);z-index:3;display:grid;place-items:center;width:52px;height:96px;padding:0;color:var(--claro);background:var(--vidro-forte);border:1px solid var(--linha);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);zoom:var(--ui,1)}
-  .seta svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  #setaE{left:0;border-left:0;border-radius:0 40px 46px 0/0 50% 50% 0}#setaD{right:0;border-right:0;border-radius:46px 0 0 40px/50% 0 0 50%}
-  .seta:active{background:var(--vidro)}
-  #barra>#sortear{position:fixed;left:calc(50% - 32px);bottom:calc(82px + env(safe-area-inset-bottom));width:64px;height:64px;background:var(--claro);color:var(--escuro);border:0;box-shadow:0 3px 10px rgba(0,0,0,.35)}
-  #barra>#sortear svg{width:32px;height:32px}
-  #barra>#cadernoBtn{display:grid;position:fixed;left:14px;bottom:calc(88px + env(safe-area-inset-bottom));width:44px;height:54px;border:0;border-radius:4px 10px 10px 4px;background:#c9a273;color:#2c1d10;box-shadow:inset 4px 0 0 #2c1d10,0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
+  body:not(.armario) :is(#abas,#painel){display:none}
+  #armarioBtn{display:grid;position:fixed;left:calc(50% - 32px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;width:64px;height:64px;zoom:var(--ui,1);background:var(--claro);color:var(--escuro);border:0;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  #armarioBtn svg{width:32px;height:32px}
+  #barra>#cadernoBtn{display:grid;position:fixed;left:16px;bottom:calc(23px + env(safe-area-inset-bottom));width:44px;height:54px;border:0;border-radius:4px 10px 10px 4px;background:#c9a273;color:#2c1d10;box-shadow:inset 4px 0 0 #2c1d10,0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
   #barra>#cadernoBtn svg{width:24px;height:24px}
   #cadernoBtn .num{display:block;position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--claro);color:var(--escuro);font:600 12px/20px system-ui,sans-serif;text-align:center}
   #cadernoBtn .num[hidden]{display:none}
-  body.so-gato :is(#fila,.seta),body.na-loja :is(#fila,.seta,#barra>#sortear,#barra>#cadernoBtn),body.no-fliper :is(#fila,.seta,#barra>#sortear,#barra>#cadernoBtn){display:none!important}
+  body.armario #fechaArm{display:grid;place-items:center;position:fixed;left:calc(50% - 30px);bottom:calc(var(--faixa) + 6px);z-index:3;width:60px;height:30px;padding:0;zoom:var(--ui,1);color:var(--claro);background:var(--vidro-forte);border:1px solid var(--linha);border-radius:18px 20px 16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  body.armario :is(#armarioBtn,#barra>#cadernoBtn,#pedirBtn,.lugar){display:none!important}
+  body.armario #provando{bottom:calc(var(--faixa) + 48px)}
+  body:is(.so-gato,.na-loja,.no-fliper) :is(#armarioBtn,#fechaArm,#barra>#cadernoBtn,#barra>#sortear){display:none!important}
+  /* v222 (pedido do Gabriel): o dado só aparece com o armário aberto, em cima da faixa, à direita (sorteia tudo) */
+  #barra>#sortear{display:none}
+  body.armario #barra>#sortear{display:grid;position:fixed;right:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.armario #barra>#sortear svg{width:26px;height:26px}
+  /* v223 (pedido do Gabriel): setas de lugar ao lado do armário: fliperama ‹ quarto › lojinha. Seta clara sem fundo, com o ícone do destino.
+     Na lojinha e no fliperama ficam no mesmo canto (as caixas deles encurtam embaixo para elas caberem). */
+  .lugar{display:flex;align-items:center;gap:2px;position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));z-index:8;height:52px;padding:0 6px;zoom:var(--ui,1);border:0;background:none;color:var(--claro);filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));-webkit-tap-highlight-color:transparent}
+  #lugarE{right:calc(50% + 34px)}#lugarD{left:calc(50% + 34px)}
+  .lugar .chev{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .lugar .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .lugar:active{transform:scale(.9)}
+  .lugar .i-quarto,body:is(.no-fliper,.na-loja) .lugar :is(.i-fliper,.i-loja){display:none}
+  body:is(.no-fliper,.na-loja) .lugar .i-quarto{display:block}
+  body.no-fliper #lugarE,body.na-loja #lugarD{display:none}
+  body.so-gato .lugar,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden])) .lugar{display:none!important}
+  body #lojinha .caixa{height:calc(100dvh - 37vh - 74px);margin:0 10px 84px}
+  body #fliperama .caixa{max-height:calc(100dvh - 37vh - 70px);margin-bottom:84px}
 }
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
@@ -372,8 +376,8 @@ body.na-loja #provando,body.na-loja #barra,body.na-loja #abas,body.na-loja #pain
 #pedirBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #pedirBtn:hover{background:rgba(26,17,12,.82)}
 #pedirBtn .caixa{display:none}
-/* v220 (pedido do Gabriel): no celular o pedir é a caixinha de papelão do tosco, redonda, no canto de baixo acima da fileira */
-@media(max-width:820px){#pedirBtn{right:14px;bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#c9a273;color:#2c1d10;border:0;box-shadow:0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}#pedirBtn:hover{background:#c9a273}#pedirBtn .zap,#pedirBtn .pal{display:none}#pedirBtn .caixa{display:block;width:28px;height:28px}#provando:not([hidden])~#pedirBtn{bottom:calc(var(--faixa) + 74px)}}
+/* v220 (pedido do Gabriel): no celular o pedir é a caixinha de papelão do tosco, redonda; v221: embaixo, à direita do armário */
+@media(max-width:820px){#pedirBtn{right:16px;bottom:calc(22px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#c9a273;color:#2c1d10;border:0;box-shadow:0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}#pedirBtn:hover{background:#c9a273}#pedirBtn .zap,#pedirBtn .pal{display:none}#pedirBtn .caixa{display:block;width:28px;height:28px}}
 body.so-gato #pedirBtn,body.na-loja #pedirBtn,body.no-fliper #pedirBtn,body:has(#caderno:not([hidden]),#lojinha:not([hidden]),#fliperama:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden])) #pedirBtn{display:none}
 #comanda,#pedidoAviso{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(28,18,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#2a1d14;animation:cadAbre .22s ease-out}
 #comanda[hidden],#pedidoAviso[hidden]{display:none}
@@ -570,9 +574,10 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
     <div id="partes" role="group" aria-label="Partes"></div>
     <div id="ops"></div>
   </aside>
-  <nav id="fila" aria-label="Montar o gato" data-modo="abas"></nav>
-  <button id="setaE" class="seta" aria-label="Opção anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
-  <button id="setaD" class="seta" aria-label="Próxima opção"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <button id="armarioBtn" class="redondo" aria-expanded="false" title="Armário: montar o gato" aria-label="Armário: montar o gato"><svg viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="16.6" rx="2"/><path d="M12 2.8v16.6M7 19.4v1.8M17 19.4v1.8"/><circle cx="10.1" cy="11.2" r=".9" fill="currentColor"/><circle cx="13.9" cy="11.2" r=".9" fill="currentColor"/></svg></button>
+  <button id="lugarE" class="lugar" aria-label="Ir para o fliperama"><svg class="chev" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><svg class="ic i-fliper" viewBox="0 0 24 24"><rect x="4" y="16.5" width="16" height="4.5" rx="2"/><path d="M12 16.5V9.5"/><circle cx="12" cy="7" r="3.2" fill="currentColor"/></svg><svg class="ic i-quarto" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M4.2 9.2 5 2.8l4.6 3.6c1.5-.4 3.3-.4 4.8 0L19 2.8l.8 6.4c.8 1.3 1.2 2.8 1.2 4.4 0 4.4-4 7.6-9 7.6s-9-3.2-9-7.6c0-1.6.4-3.1 1.2-4.4z"/></g></svg></button>
+  <button id="lugarD" class="lugar" aria-label="Ir para a lojinha"><svg class="ic i-loja" viewBox="0 0 24 24"><path d="M3.5 9.5 5.2 4h13.6l1.7 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v8h14v-8M10 20v-4.5h4V20"/></svg><svg class="ic i-quarto" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M4.2 9.2 5 2.8l4.6 3.6c1.5-.4 3.3-.4 4.8 0L19 2.8l.8 6.4c.8 1.3 1.2 2.8 1.2 4.4 0 4.4-4 7.6-9 7.6s-9-3.2-9-7.6c0-1.6.4-3.1 1.2-4.4z"/></g></svg><svg class="chev" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <button id="fechaArm" title="Fechar o armário" aria-label="Fechar o armário"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
   <section id="oficina" class="vidro" hidden>
     <h2>Oficina</h2>
     <div class="code"><input id="code" aria-label="Código do gatinho" spellcheck="false" autocomplete="off"><button id="open" class="carta">Abrir</button></div>
@@ -2802,7 +2807,7 @@ function livre() {   // [esquerda, direita, em cima, embaixo], em px do palco
   if (tela) return [0, 0, tela.cima, tela.baixo];   // v129: quadro de stories (imagem de compartilhar)
   if (document.body.classList.contains('so-gato')) return [0, 0, 0, 0];
   const a = document.getElementById('abas').getBoundingClientRect(), p = document.getElementById('painel').getBoundingClientRect();
-  if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById('sortear').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v220: acima do dado (a fileira e os botões de baixo)
+  if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById(document.body.classList.contains('armario') ? 'fechaArm' : 'armarioBtn').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v221: acima da alça do armário aberto, ou dos três botões de baixo (fechado); v220: dado (a fileira e os botões de baixo)
   return [a.right, Math.max(0, innerWidth - p.left), 0, 0];
 }
 function casaCam() {
@@ -4010,7 +4015,7 @@ function sync() {
     b.setAttribute('aria-label', ACC_NOME[+b.dataset.v] + (tv ? `: ${precoItem(PAGOS[n])} moedas na lojinha` : ''));
   }
   history.replaceState(null, '', '#' + c + (S.nome ? '/' + encodeURIComponent(S.nome) : ''));
-  desenhaFila();   // v220: a fileira do celular (54-fila)
+  aposSync();   // v220: caderninho e "colar no caderno" do celular (54-armario)
 }
 // câmera de cada aba (só na cena de casa): anima até o alvo no laço de desenho; arrastar, roda e pinça cancelam
 const ROSTO_Z = 2.6;   // v128: aproximação das abas do rosto (era 1,8; pedido do Gabriel: mais perto)
@@ -4167,7 +4172,7 @@ function confereSorteio() { for (let i = 0; i < 2000; i++) {   // conferência d
   const o = sorteio(), pelo = o.rosto > 0 || o.corpoP > 0 ? [o.corpo, o.rostoC] : [o.corpo];
   console.assert(!pelo.some(p => parece(o.accC, p) || parece(o.accBC, p)) && o.accC !== o.accBC && !ruim(o) && JEITO_OK.includes(o.jeito) && FIELDS.every(k => k === 'gato' || (o[k] >= 0 && o[k] < LIMIT[k])), 'sorteio', o);
 } }
-document.getElementById('sortear').addEventListener('click', () => { if (sorteiaParte()) return; Object.assign(S, sorteio()); build(); });   // v220: no celular, dentro de uma parte, só ela (54-fila)
+document.getElementById('sortear').addEventListener('click', () => { Object.assign(S, sorteio()); build(); });
 
 /* ---------- laço ---------- */
 function resize() {
@@ -4271,63 +4276,35 @@ const avisaCom = (t, rotulo, acao) => {   // v176: recado com um botão, por 5 s
   const b = document.createElement('button'); b.textContent = rotulo; b.addEventListener('click', () => { recado.classList.remove('on', 'com'); acao(); });
   recado.append(b); recado.classList.add('com'); avisa.t = setTimeout(() => recado.classList.remove('on', 'com'), 5000);
 };
-/* ---------- fileira do celular (v220, pedido do Gabriel; desenho em docs/superpowers/specs/2026-12-09-comodos-design.md) ---------- */
-// No celular as abas e o painel dão lugar a uma pedra só embaixo: categorias → partes (ícone da opção escolhida em cada uma) → opções da parte.
-// Setas nas laterais do gato trocam a opção da parte aberta; o dado embaixo do gato sorteia só a parte aberta (ou tudo, nas categorias).
-// Os botões da fileira só repetem os do painel (#ops): tocar num deles clica no do painel, que continua sendo quem muda o gato.
-// var (não const): o sync do 52 chama desenhaFila() antes desta seção rodar; aí filaEl ainda é undefined e ela não faz nada.
-var filaEl = document.getElementById('fila'), filaModo = 'abas', filaAntes = '';
+/* ---------- armário do celular (v221, pedido do Gabriel; antes, v220: a fileira em pedras com setas) ---------- */
+// No celular o jogo abre só com o caderninho, o armário e a caixinha do pedir embaixo do gato. Tocar no armário esconde os três e abre a
+// faixa de antes (abas, partes e opções, v219); a alça de cima da faixa fecha e os três voltam. O computador não muda (abas e painel sempre).
+var armarioEl = document.getElementById('armarioBtn');
 var celular = () => matchMedia('(max-width: 820px)').matches;
-var VOLTA = '<button class="volta" data-f="volta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>';
-const valParte = p => p.k === 'pata' ? S.pata && (S.pata - 1) % PAL.length + 1 : S[p.k];
-const vazia = (p, v) => v === p.ops[0][0] && /^(sem|nada|nenhum)/i.test(p.ops[0][1]);   // "sem pintura", "nada": mostra o ícone da 2ª opção apagado
-function icParte(p) {
-  const v = valParte(p);
-  if (p.cor) { const c = p.ops.find(o => o[0] === v)?.[2]; return `<i class="bol${c ? '' : ' sem'}" style="--c:${c || 'none'}"></i>`; }
-  const w = vazia(p, v) && p.ops[1] ? p.ops[1][0] : v;
-  return `<span class="${w === v ? '' : 'apagado'}">${svgIc(ico(p.k + w, () => icOp(p.k, w)))}</span>`;
+function armario(abre) {
+  document.body.classList.toggle('armario', abre);
+  armarioEl.setAttribute('aria-expanded', abre);
+  focar(abre ? focoAtual() : 'todo');   // aberto: a câmera vai à parte da aba (rosto, costas); fechado: o gato inteiro
+  if (lastSize && emCasa()) casaCam(); dirty = true;   // o espaço livre embaixo mudou (32-paralaxe: livre)
+  if (abre) opsEl.querySelector('.parte.on [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
-function desenhaFila() {
-  if (!filaEl) return;
-  const modo = filaModo, n = parteAberta(), sec = opsEl.querySelector(`.parte[data-p="${n}"]`);
-  let h;
-  if (modo === 'abas') h = ABAS.map(a => `<button data-f="aba" data-aba="${a.id}" aria-pressed="${a === aba}" aria-label="${a.nome}" title="${a.nome}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg></button>`).join('');
-  else if (modo === 'partes') h = VOLTA + aba.partes.map((p, i) => vale(p) ? `<button data-f="parte" data-p="${i}" aria-pressed="${i === n}" aria-label="${esc(p.nome)}" title="${esc(p.nome)}">${icParte(p)}</button>` : '').join('');
-  else h = VOLTA + (sec?.querySelector('.cartas,.cores')?.innerHTML || '');
-  const sx = filaEl.scrollLeft, novo = modo + aba.id + n !== filaAntes;
-  filaEl.dataset.modo = modo; filaEl.innerHTML = h; filaAntes = modo + aba.id + n;
-  if (novo) filaEl.querySelector('[aria-pressed=true]:not([data-f=aba])')?.scrollIntoView({ block: 'nearest', inline: 'center' }); else filaEl.scrollLeft = sx;
-  const p = aba.partes[n];
-  document.getElementById('setaE').setAttribute('aria-label', `${p.nome}: opção anterior`); document.getElementById('setaD').setAttribute('aria-label', `${p.nome}: próxima opção`);
-  numCaderno(); esperaColar();
+armarioEl.addEventListener('click', () => armario(true));
+document.getElementById('fechaArm').addEventListener('click', () => armario(false));
+// v223 (pedido do Gabriel): setas ao lado do armário trocam de lugar: fliperama ‹ quarto › lojinha (o quarto no meio, sem dar a volta).
+// Na lojinha e no fliperama a seta de volta fica no mesmo canto; o ícone de cada seta é o do destino (CSS pelas classes no-fliper / na-loja).
+const LUGARES = ['fliper', 'quarto', 'loja'];
+const lugarAgora = () => window.fliperamaAberto ? 'fliper' : window.lojinhaAberta ? 'loja' : 'quarto';
+function vaiPara(l) {
+  if (l !== 'loja' && window.lojinhaAberta) abreLojinha(false);
+  if (l !== 'fliper' && window.fliperamaAberto) abreFliperama(false);
+  if (l === 'loja') abreLojinha(true); else if (l === 'fliper') abreFliperama(true);
+  const s = document.querySelector(l === 'fliper' ? '#lugarD' : '#lugarE'); if (l !== 'quarto' && s) s.focus({ preventScroll: true });
 }
-filaEl.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const f = b.dataset.f;
-  if (f === 'volta') filaModo = filaModo === 'ops' && aba.partes.length > 1 ? 'partes' : 'abas';
-  else if (f === 'aba') { aba = ABAS.find(a => a.id === b.dataset.aba); filaModo = aba.partes.length > 1 ? 'partes' : 'ops'; montaAba(); focar(focoAtual()); return; }   // categoria de uma parte só (Gato) vai direto às opções
-  else if (f === 'parte') { const i = +b.dataset.p; if (i === parteAberta()) filaModo = 'ops'; else { parteN[aba.id] = i; focar(focoAtual()); } }   // tocar de novo na parte aberta mostra as opções dela
-  else {   // opção (ou meia/ponta da pata): o mesmo botão do painel
-    const sel = b.dataset.ponta != null ? `[data-ponta="${b.dataset.ponta}"]` : `[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`;
-    opsEl.querySelector(`.parte.on ${sel}`)?.click(); return;
-  }
-  sync();
-});
-// setas: a opção anterior ou a próxima da parte aberta, dando a volta; acessório pago que o aparelho não tem fica de fora (aparece na fileira, com cadeado)
-function passa(d) {
-  const p = aba.partes[parteAberta()], L = p.ops.map(o => o[0]).filter(v => !((p.k === 'acc' || p.k === 'accB') && !livreAcc(ACC[v])));
-  const i = L.indexOf(valParte(p)), v = L[((i < 0 ? 0 : i + d) % L.length + L.length) % L.length];
-  opsEl.querySelector(`.parte.on [data-k="${p.k}"][data-v="${v}"]`)?.click();
-}
-document.getElementById('setaE').addEventListener('click', () => passa(-1));
-document.getElementById('setaD').addEventListener('click', () => passa(1));
-// dado (52-painel): dentro de uma parte, no celular, sorteia só ela
-function sorteiaParte() {
-  if (!filaEl || !celular() || filaModo === 'abas') return false;
-  const p = aba.partes[parteAberta()], L = p.ops.map(o => o[0]).filter(v => v !== valParte(p) && !((p.k === 'acc' || p.k === 'accB') && !livreAcc(ACC[v])));
-  if (L.length) opsEl.querySelector(`.parte.on [data-k="${p.k}"][data-v="${L[pick(L.length)]}"]`)?.click();
-  return true;
-}
+const anda = d => { const i = LUGARES.indexOf(lugarAgora()) + d; if (i >= 0 && i < LUGARES.length) vaiPara(LUGARES[i]); };
+document.getElementById('lugarE').addEventListener('click', () => anda(-1));
+document.getElementById('lugarD').addEventListener('click', () => anda(1));
+// chamado no fim do sync (52-painel); antes desta seção rodar, armarioEl ainda é undefined e não faz nada
+function aposSync() { if (!armarioEl) return; numCaderno(); esperaColar(); }
 // caderninho no quarto: o número de adesivos (o 61-caderno chama de novo quando o caderno muda)
 function numCaderno() {
   let n = 0; try { n = cadMem?.length || 0; } catch { }   // o cadMem (61-caderno) ainda não existe na 1ª vez
@@ -4346,7 +4323,7 @@ function esperaColar() {
   }, 6000);
 }
 addEventListener('pointerdown', () => { if (colarT) esperaColar(); }, true);
-desenhaFila();
+aposSync();
 // v205 (pedido do Daniel; desenho em docs/superpowers/specs/2026-12-08-pedido-whatsapp-design.md): pedido do gato impresso pelo WhatsApp
 const PEDIDO = { zap: '5518991571135', precos: [29.9, 39.9, 49.9] };
 const pedido = {
@@ -4563,7 +4540,7 @@ async function recortaFigurinha(N, B, P) {
 // v174: a tela do caderno. Uma camada por cima da cena (a cena para enquanto ela está aberta); só a página aberta vira <img>.
 const ESPACOS = [[30, 25], [70, 25], [30, 53], [70, 53], [30, 81], [70, 81]];   // centros dos 6 espaços de uma página (% da folha)
 let cadMem = null, cadPag = 0, cadPronto = null;   // cadMem: os adesivos (sem a imagem dos stories), na memória; null = sem armazenamento
-const cadRecarrega = () => (cadPronto = cadernoDB.lista().then(l => { cadMem = l; numCaderno(); }, () => { cadMem = null; }));   // v220: o número no caderninho do quarto (54-fila)
+const cadRecarrega = () => (cadPronto = cadernoDB.lista().then(l => { cadMem = l; numCaderno(); }, () => { cadMem = null; }));   // v220: o número no caderninho do quarto (54-armario)
 cadRecarrega();
 const noCaderno = () => !!cadMem?.some(a => a.codigo === encode(S) && a.nome === (S.nome || ''));
 const cad = document.createElement('section'); cad.id = 'caderno'; cad.hidden = true; cad.setAttribute('aria-label', 'Caderno de adesivos');
