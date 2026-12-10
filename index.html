@@ -485,6 +485,8 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
 }
 @media(prefers-reduced-motion:reduce){#caderno,#caderno .livro,#caderno img.adesivo.colou,#caderno .grande,#caderno .gfig,#caderno .gholo{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* v227 (pedido do Gabriel): no celular sai o ✕ da lojinha e do fliperama; troca-se de lugar pelos botões do pé da caixa (no computador o ✕ fica: lá não tem esses botões) */
+@media (max-width:820px){body :is(#lojinha,#fliperama) .fecha{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -5480,13 +5482,26 @@ const navinha = (() => {
       g.drawImage(nv, nx - 8, ny - 12);
       return c.toDataURL();
     },
-    // v225: faixa de máquina sem jogo: chuvisco de TV e "EM BREVE"
+    // v226 (escolha do Gabriel entre 3 opções): faixa de máquina sem jogo em obra: fita zebrada, o gato de agora de capacete e um cone
     foraDoAr(w, h) {
       const c = novoCanvas(w, h), g = c.getContext('2d'); let sem = 11;
       const sorte = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = 20 + sorte() * 70 | 0; g.fillStyle = `rgb(${v},${v},${v + 6})`; g.fillRect(i, j, 1, 1); }
-      texto('EM BREVE', w / 2, Math.round(h / 2) - 9, { k: 2, meio: true, cor: '#e8e4f0', sombra: '#111', c: g });
-      texto('JOGO NOVO CHEGANDO', w / 2, Math.round(h / 2) + 6, { meio: true, cor: '#a8a2b8', sombra: '#111', c: g });
+      if (!SPR.vida) montaNave();
+      const cab = SPR.vida, gato = (x, y) => {   // cabecinha do gato de agora em 2×, capacete entre as orelhas (as pontas ficam à mostra)
+        g.imageSmoothingEnabled = false; g.drawImage(cab, x, y, cab.width * 2, cab.height * 2);
+        g.fillStyle = '#f1c232'; g.fillRect(x + 6, y - 3, 6, 9); g.fillRect(x + 5, y - 1, 8, 7); g.fillStyle = '#b8901f'; g.fillRect(x + 3, y + 5, 12, 2); g.fillStyle = '#fff3b0'; g.fillRect(x + 7, y - 2, 2, 2);
+      };
+      {
+        g.fillStyle = '#17131f'; g.fillRect(0, 0, w, h);
+        for (let n = 0; n < w * h / 90; n++) { g.fillStyle = sorte() > .6 ? '#5a5470' : '#332d44'; g.fillRect(Math.floor(sorte() * w), Math.floor(sorte() * h), 1, 1); }
+        const fita = y => { for (let x = -8; x < w + 8; x++) for (let t = 0; t < 7; t++) { g.fillStyle = ((x + t) >> 2) % 2 ? '#1a1a1a' : '#f1c232'; g.fillRect(x, y + t, 1, 1); } };
+        fita(4); fita(h - 11);
+        texto('EM OBRA', w / 2, Math.round(h / 2) - 10, { k: 2, meio: true, cor: '#f1c232', sombra: '#3a2a00', c: g });
+        texto('JOGO NOVO CHEGANDO', w / 2, Math.round(h / 2) + 5, { meio: true, cor: '#c9c2d8', c: g });
+        gato(12, Math.round(h / 2) - 8);
+        const cx0 = w - 22, cy0 = Math.round(h / 2) + 8; g.fillStyle = '#ff7a2f'; for (let t = 0; t < 12; t++) g.fillRect(cx0 - (t >> 1), cy0 - 12 + t, (t >> 1) * 2 + 2, 1);
+        g.fillStyle = '#fff'; g.fillRect(cx0 - 2, cy0 - 7, 6, 2); g.fillRect(cx0 - 4, cy0 - 3, 10, 2); g.fillStyle = '#7a3a12'; g.fillRect(cx0 - 9, cy0, 20, 2);
+      }
       return c.toDataURL();
     },
     // v180: desenho de um item da navinha para a lojinha (o gato de agora na nave; rastro parado atrás da nave de hoje)
@@ -5674,7 +5689,7 @@ const fliperLista = fliperama.querySelector('.lista'), mocoBalao = fliperama.que
 const recordeNave = () => { try { return +localStorage.getItem('tosco-recorde') || 0; } catch { return 0; } };
 const PLAY_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>';
 // v225 (pedido do Gabriel; escolheu a C entre opções): cada jogo é uma faixa inteira com a capa dele em pixel (o logo de verdade do jogo) e
-// tocar nela já entra; a máquina sem jogo é chuvisco de TV com "EM BREVE". A capa é desenhada pela própria navinha no tamanho da faixa (2×).
+// tocar nela já entra; a máquina sem jogo está em obra (v226). A capa é desenhada pela própria navinha no tamanho da faixa (2×).
 const desenhaFliper = () => {
   const r = recordeNave();
   fliperLista.innerHTML = JOGOS.map(j => j.breve
