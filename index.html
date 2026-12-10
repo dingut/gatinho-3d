@@ -612,7 +612,7 @@ body.so-gato #pedirBtn,body:not([data-lugar=quarto]) #pedirBtn,body:has(#caderno
     <button id="original" class="redondo vidro" title="Voltar ao original (como na foto)" aria-label="Voltar ao original (como na foto)" disabled><svg viewBox="0 0 24 24"><path d="M3.8 4.5v5h5"/><path d="M4.5 14.5a8 8 0 1 0 2-8.2L3.8 9.5"/></svg></button>
     <button id="jogoBtn" class="redondo vidro" title="Jogar: tosco no espaço" aria-label="Jogar: tosco no espaço"><svg class="alav" viewBox="0 0 24 24"><rect x="4" y="16.5" width="16" height="4.5" rx="2"/><path d="M12 16.5V9.5"/><circle cx="12" cy="7" r="3.2" fill="currentColor"/><circle cx="17" cy="18.8" r="1" fill="currentColor" stroke="none"/></svg><svg class="ctrl" viewBox="0 0 24 24"><path d="M7.2 7.5h9.6a4.6 4.6 0 0 1 4.4 3.3l1 3.6a2.9 2.9 0 0 1-5 2.6l-1.6-1.8H8.4l-1.6 1.8a2.9 2.9 0 0 1-5-2.6l1-3.6a4.6 4.6 0 0 1 4.4-3.3z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="15.6" cy="10.6" r=".9" fill="currentColor"/><circle cx="17.6" cy="12.6" r=".9" fill="currentColor"/></svg></button>
     <button id="cadernoBtn" class="redondo vidro" title="Caderno de adesivos" aria-label="Caderno de adesivos"><svg viewBox="0 0 24 24"><path d="M7.5 3.8h10a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2h-10z"/><path d="M4.6 7.4h4.8M4.6 12h4.8M4.6 16.6h4.8"/><path d="M12.6 8.6h4"/></svg><span class="num" hidden></span></button>
-    <button id="ambBtn" class="redondo vidro" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.8" width="15" height="16.4" rx="2"/><path d="M12 3.8v16.4M4.5 12h15"/></svg></button>
+    <button id="ambBtn" class="redondo vidro" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><path d="M3.8 11.2 12 4.2l8.2 7"/><path d="M6 9.6v9.6a1 1 0 0 0 1 1h3.4v-5.6h3.2v5.6H17a1 1 0 0 0 1-1V9.6"/></svg></button>
     <button id="cofrinho" class="vidro" title="Cofrinho: abrir a lojinha" aria-label="Cofrinho: 0 moedas. Abrir a lojinha"><svg class="moeda" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#e8b84a" stroke="#8a6416" stroke-width="1.5"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#a87c22" stroke-width="1.2"/></svg><span>0</span></button>
     <button id="sortear" class="redondo vidro" title="Sortear tudo (menos o gato)" aria-label="Sortear tudo (menos o gato)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg></button>
     <button id="oficinaBtn" class="redondo vidro" aria-pressed="false" aria-controls="oficina" title="Código do gato" aria-label="Oficina: código do gato"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg></button>
@@ -652,7 +652,7 @@ body.so-gato #pedirBtn,body:not([data-lugar=quarto]) #pedirBtn,body:has(#caderno
     <div id="ops"></div>
   </aside>
   <button id="armarioBtn" class="redondo" aria-expanded="false" title="Armário: montar o gato" aria-label="Armário: montar o gato"><svg viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="16.6" rx="2"/><path d="M12 2.8v16.6M7 19.4v1.8M17 19.4v1.8"/><circle cx="10.1" cy="11.2" r=".9" fill="currentColor"/><circle cx="13.9" cy="11.2" r=".9" fill="currentColor"/></svg></button>
-  <button id="ambArm" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.8" width="15" height="16.4" rx="2"/><path d="M12 3.8v16.4M4.5 12h15"/></svg></button>
+  <button id="ambArm" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><path d="M3.8 11.2 12 4.2l8.2 7"/><path d="M6 9.6v9.6a1 1 0 0 0 1 1h3.4v-5.6h3.2v5.6H17a1 1 0 0 0 1-1V9.6"/></svg></button>
   <button id="fechaArm" title="Fechar o armário" aria-label="Fechar o armário"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
   <section id="oficina" class="vidro" hidden>
     <h2>Oficina</h2>
@@ -2700,7 +2700,7 @@ const CASAS = {
     // v114: contorno da cama refeito em cima da foto (o da v113 deixava fiapo da manta na parede), com ~3 px de folga para fora; v115: cama a 98% (a 70% parecia sair do chão)
     CH: 690, cama: [[-500, -500], [338, -500], [338, 0], [403, 50], [473, 100], [515, 150], [549, 200], [569, 240], [583, 270], [591, 320], [592, 400], [583, 450], [577, 500], [572, 550], [566, 600], [555, 615], [501, 615], [501, 689], [341, 689], [335, 577], [-500, 577]], kCama: .98,
     cadeira: [[1556, -500], [2172, -500], [2172, 705], [1535, 705], [1548, 455], [1497, 432], [1508, 300], [1540, 150], [1556, 0]], kCadeira: .85,
-    luz: { key: [0xffa456, 3.6], dir: [-.55, .5, -.65], frente: [0xffc08a, 1.5], fPos: [.4, .5, 1], hemi: [0xffb27a, 0x6a2c14, .8], env: .25, sombraLonga: 1, sombra: 0x2a0b02, contato: 0x2a0d03, rim: [[1, .85, .32], 4.5] } },   // v111: mais claro de frente
+    luz: { key: [0xff9a40, 3.7], dir: [-.55, .5, -.65], frente: [0xffaa66, 1.4], fPos: [.4, .5, 1], hemi: [0xff9f5c, 0x6a2410, .8], env: .15, sombraLonga: 1, sombra: 0x2a0b02, contato: 0x2a0d03, rim: [[1, .85, .32], 4.5] } },   // v111: mais claro de frente; v240 (pedido do Gabriel, foto de referência): luzes mais alaranjadas e menos reflexo branco, cor do gato mais viva
   noite: { foto: FOTO_NOITE, cam: { W: 1672, H: 941, fov: 34, horiz: .66, pe: [.57, .81], alto: .42 },   // no tapete, à direita da mesinha (sem cobrir o abajur)
     CH: 700, cama: [[-500, -500], [163, -500], [163, 0], [218, 38], [293, 98], [363, 148], [423, 198], [473, 248], [508, 298], [531, 348], [545, 398], [555, 448], [561, 498], [565, 548], [563, 592], [543, 618], [503, 623], [500, 706], [380, 706], [377, 600], [-500, 600]], kCama: .9,
     cadeira: [[1316, 346], [1403, 343], [1403, 213], [1477, 213], [1482, 243], [1583, 243], [1586, 148], [2172, 148], [2172, 706], [1345, 706], [1345, 460], [1316, 460]], kCadeira: .92,   // mesa, cadeira e tela
@@ -4220,7 +4220,9 @@ function sync() {
     if (tv) b.querySelector('.cadeado').lastChild.textContent = precoItem(PAGOS[n]);   // o 1º sync vem antes da carteira: o preço certo entra no seguinte
     b.setAttribute('aria-label', ACC_NOME[+b.dataset.v] + (tv ? `: ${precoItem(PAGOS[n])} moedas na lojinha` : ''));
   }
-  history.replaceState(null, '', '#' + c + (S.nome ? '/' + encodeURIComponent(S.nome) : ''));
+  const h = c + (S.nome ? '/' + encodeURIComponent(S.nome) : '');
+  history.replaceState(null, '', '#' + h);
+  try { localStorage.setItem('tosco-ultimo-gato', h); } catch {}   // v240 (pedido do Gabriel): entrar sem link (Instagram) volta no último gato
   aposSync();   // v220: caderninho e "colar no caderno" do celular (54-armario)
 }
 // câmera de cada aba (só na cena de casa): anima até o alvo no laço de desenho; arrastar, roda e pinça cancelam
@@ -4250,7 +4252,7 @@ opsEl.addEventListener('click', e => {
   build();
   if ((k === 'acc' || k === 'accB') && !livreAcc(ACC[v])) pedeCompra(PAGOS[ACC[v]]).then(() => sync());   // v183: pago: fica no gato com cadeado e pergunta se quer comprar
 });
-const hashInicial = (h => { try { return decodeURIComponent(h); } catch { return h; } })(location.hash.slice(1));   // v208: link com % cortado (acento pela metade) derrubava a página   // v126: lido antes do primeiro sync, que reescreve o endereço (desde a v119 o link com código abria o gato padrão)
+const hashInicial = (h => { try { return decodeURIComponent(h); } catch { return h; } })(location.hash.slice(1) || (() => { try { return localStorage.getItem('tosco-ultimo-gato') || ''; } catch { return ''; } })());   // v240: sem link, o último gato guardado   // v208: link com % cortado (acento pela metade) derrubava a página   // v126: lido antes do primeiro sync, que reescreve o endereço (desde a v119 o link com código abria o gato padrão)
 montaAba();
 function openCode(c) { const v = decode(c); if (!v) { msg.textContent = 'Código inválido: confira as letras.'; return false; } Object.assign(S, v); msg.textContent = ''; refit = true; build(); avisaTravado(); return true; }
 let avisoPronto = false;   // v197: o openCode do link roda antes do 'avisa' existir (typeof dele travava a carga); o aviso sai depois, na linha do temItem
