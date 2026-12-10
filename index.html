@@ -2694,9 +2694,9 @@ const FOTO_FLIPER = 'img/fliperama-6dc70840.webp';   // v203: o fliperama à noi
 // cam: tamanho, abertura (graus), horizonte e pé do gato (fração da foto, de cima), altura do gato (fração da altura da foto).
 // CH: linha do chão com a parede (px). cama/cadeira: contornos (px; 500 de sobra além da borda) das peças da frente e a distância delas (k: 0 câmera, 1 parede).
 // luz: key = luz com sombra (cor, força) e dir (de onde vem); frente = luz sem sombra (cor, força) e fPos (em tamanhos do gato); hemi (céu, chão, força);
-// env = reflexo do ambiente; sombra e contato = cor da sombra no chão e da sombra embaixo do gato; rim = cor (r, g, b) e força do contorno de luz.
+// satura = cor da foto (1 = como veio; v240: a tarde um pouco mais viva, pedido do Gabriel). env = reflexo do ambiente; sombra e contato = cor da sombra no chão e da sombra embaixo do gato; rim = cor (r, g, b) e força do contorno de luz.
 const CASAS = {
-  tarde: { foto: FOTO, cam: { W: 1672, H: 941, fov: 34, horiz: .64, pe: [.47, .79], alto: .42 },   // v110: mais para trás, perto da luz da janela
+  tarde: { foto: FOTO, satura: 1.15, cam: { W: 1672, H: 941, fov: 34, horiz: .64, pe: [.47, .79], alto: .42 },   // v110: mais para trás, perto da luz da janela
     // v114: contorno da cama refeito em cima da foto (o da v113 deixava fiapo da manta na parede), com ~3 px de folga para fora; v115: cama a 98% (a 70% parecia sair do chão)
     CH: 690, cama: [[-500, -500], [338, -500], [338, 0], [403, 50], [473, 100], [515, 150], [549, 200], [569, 240], [583, 270], [591, 320], [592, 400], [583, 450], [577, 500], [572, 550], [566, 600], [555, 615], [501, 615], [501, 689], [341, 689], [335, 577], [-500, 577]], kCama: .98,
     cadeira: [[1556, -500], [2172, -500], [2172, 705], [1535, 705], [1548, 455], [1497, 432], [1508, 300], [1540, 150], [1556, 0]], kCadeira: .85,
@@ -2763,7 +2763,7 @@ function fazSala(C0) {   // v185: fábrica: o quarto (sala) e a loja da vovó (l
   // v114: a câmera mexendo mostra um pedaço da parede que a cama escondia, e a foto não tem esse pedaço (aparecia uma cópia da beirada
   // da cama e do pé dela). Na parede, o que cai dentro do contorno da cama ou da cadeira pega a parede do outro lado da beirada, espelhada.
   const poli = (P, n) => Array.from({ length: n }, (_, i) => new THREE.Vector2(...(P[Math.min(i, P.length - 1)])));
-  const U = { foto: { value: texCasa(C) }, M0: { value: M0 }, pA: { value: poli(alargaContorno(C.cama, C.folgaParede), 24) }, nA: { value: C.cama.length }, pB: { value: poli(alargaContorno(C.cadeira, C.folgaParede), 24) }, nB: { value: C.cadeira.length } };   // v204: folgaParede: a parede apaga um pouco além da peça (o brilho da beirada não fica de fantasma)
+  const U = { foto: { value: texCasa(C) }, M0: { value: M0 }, pA: { value: poli(alargaContorno(C.cama, C.folgaParede), 24) }, nA: { value: C.cama.length }, pB: { value: poli(alargaContorno(C.cadeira, C.folgaParede), 24) }, nB: { value: C.cadeira.length }, satura: { value: C.satura || 1 } };   // v240: satura = cor da foto (1 = como veio)   // v204: folgaParede: a parede apaga um pouco além da peça (o brilho da beirada não fica de fantasma)
   const FORA = `
     vec2 fora(vec2 q, vec2 P[24], int n, out bool den){   // q em pixels da foto; den: q está dentro do contorno P
       float L = -1e5, R = 1e5; int c = 0;
@@ -2774,11 +2774,11 @@ function fazSala(C0) {   // v185: fábrica: o quarto (sala) e a loja da vovó (l
       return vec2(u, q.y); }`;
   const mk = tapa => new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, toneMapped: false, side: THREE.DoubleSide,
     vertexShader: 'uniform mat4 M0; varying vec4 p0; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p0 = M0 * w; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform sampler2D foto; uniform vec2 pA[24], pB[24]; uniform int nA, nB; varying vec4 p0;${FORA}
+    fragmentShader: `uniform sampler2D foto; uniform float satura; uniform vec2 pA[24], pB[24]; uniform int nA, nB; varying vec4 p0;${FORA}
       void main(){ vec2 uv = p0.xy / p0.w * .5 + .5;
         ${tapa ? `vec2 q = vec2(uv.x * 1672., (1. - uv.y) * 941.); bool d; vec2 f = fora(q, pA, nA, d); if (d) q = f; else { f = fora(q, pB, nB, d); if (d) q = f; }
         uv = vec2(q.x / 1672., 1. - q.y / 941.);` : ''}
-        gl_FragColor = vec4(texture2D(foto, uv).rgb, 1.); }` });
+        vec3 c = texture2D(foto, uv).rgb; c = max(mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, satura), 0.); gl_FragColor = vec4(c, 1.); }` });
   const matParede = mk(true), mat = mk(false);
   const raio = (u, v) => { const o = cam0.position.clone(); return [o, new V3(u / W * 2 - 1, 1 - v / H * 2, .5).unproject(cam0).sub(o).normalize()]; };
   const noChao = (u, v) => { const [o, d] = raio(u, v); return o.addScaledVector(d, -o.y / d.y); };
@@ -2800,7 +2800,7 @@ function fazSala(C0) {   // v185: fábrica: o quarto (sala) e a loja da vovó (l
     },
     render(alvo, cam = camera) { renderer.setRenderTarget(alvo); renderer.render(sc, cam); },
     trocar(c) {   // v182: outro quarto: foto e contornos; as peças se refazem no próximo montar
-      C = c; U.foto.value = texCasa(c); U.pA.value = poli(alargaContorno(c.cama, c.folgaParede), 24); U.nA.value = c.cama.length; U.pB.value = poli(alargaContorno(c.cadeira, c.folgaParede), 24); U.nB.value = c.cadeira.length; chave = '';
+      C = c; U.foto.value = texCasa(c); U.pA.value = poli(alargaContorno(c.cama, c.folgaParede), 24); U.nA.value = c.cama.length; U.pB.value = poli(alargaContorno(c.cadeira, c.folgaParede), 24); U.nB.value = c.cadeira.length; U.satura.value = c.satura || 1; chave = '';
     },
     get foto() { return U.foto.value; },
   };
