@@ -199,7 +199,15 @@ body.so-gato #barra{justify-content:flex-end}
 /* v221 (pedido do Gabriel; antes, v220: fileira em pedras com setas): no celular o jogo abre só com o caderninho, o armário e a caixinha do pedir
    embaixo do gato. O armário (claro e redondo, a pedra do dado da v220) esconde os três e abre a faixa da v219 (abas, partes, opções), com uma alça
    para fechar. No topo, à direita: fliperama (alavanca), moedas e ☰. O computador não muda. */
-#armarioBtn,#fechaArm,.lugar,#jogoBtn .alav,#cadernoBtn .num{display:none}
+#armarioBtn,#fechaArm,.vai-lugar,#jogoBtn .alav,#cadernoBtn .num{display:none}
+/* v235 (pedido do Daniel): setas dos cômodos nas laterais, no meio da altura da tela, perto das bordas. No quarto do computador ficam por dentro
+   das abas (esquerda) e do painel (direita). Somem no só o gato, com o armário aberto e com uma tela por cima. */
+.seta-comodo{position:fixed;top:50%;z-index:4;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;padding:0;border-radius:var(--seixo);background:var(--vidro);border:1px solid var(--linha);color:var(--claro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;zoom:var(--ui,1);-webkit-tap-highlight-color:transparent}
+.seta-comodo[hidden],body:is(.so-gato,.armario) .seta-comodo,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) .seta-comodo{display:none}
+.seta-comodo svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.seta-comodo:active{transform:scale(.9)}
+#setaEsq{left:12px}#setaDir{right:12px}
+@media(min-width:821px){body[data-lugar=quarto] #setaEsq{left:100px}body[data-lugar=quarto] #setaDir{right:366px}}
 @media(max-width:820px){
   #barra>#somBtn,#barra>#jogoBtn{display:none!important}   /* v223: o fliperama é a seta da esquerda */
   #jogoBtn .ctrl{display:none}#jogoBtn .alav{display:block}#jogoBtn .alav circle{stroke:none}
@@ -213,24 +221,25 @@ body.so-gato #barra{justify-content:flex-end}
   #cadernoBtn .num[hidden]{display:none}
   body.armario #fechaArm{display:grid;place-items:center;position:fixed;left:calc(50% - 30px);bottom:calc(var(--faixa) + 6px);z-index:3;width:60px;height:30px;padding:0;zoom:var(--ui,1);color:var(--claro);background:var(--vidro-forte);border:1px solid var(--linha);border-radius:18px 20px 16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  body.armario :is(#armarioBtn,#barra>#cadernoBtn,#pedirBtn,.lugar){display:none!important}
+  body.armario :is(#armarioBtn,#barra>#cadernoBtn,#pedirBtn,.vai-lugar){display:none!important}
   body.armario #provando{bottom:calc(var(--faixa) + 48px)}
-  body:is(.so-gato,.na-loja,.no-fliper) :is(#armarioBtn,#fechaArm,#barra>#cadernoBtn,#barra>#sortear){display:none!important}
+  body:is(.so-gato,:not([data-lugar=quarto])) :is(#armarioBtn,#fechaArm,#barra>#cadernoBtn,#barra>#sortear){display:none!important}
   /* v222 (pedido do Gabriel): o dado só aparece com o armário aberto, em cima da faixa, à direita (sorteia tudo) */
   #barra>#sortear{display:none}
   body.armario #barra>#sortear{display:grid;position:fixed;right:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
   body.armario #barra>#sortear svg{width:26px;height:26px}
   /* v223/v224 (pedido do Gabriel): os três lugares sempre à vista embaixo: fliperama · quarto · lojinha. No quarto o armário é o quarto (no meio);
      na lojinha e no fliperama o meio vira o gatinho e o lugar de agora fica aceso. Lá o menu é o pé da caixa, na cor dela (papelão / vidro). */
-  .lugar{display:grid;place-items:center;position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));z-index:8;width:52px;height:52px;padding:0;zoom:var(--ui,1);border:0;border-radius:var(--seixo);background:none;color:var(--claro);-webkit-tap-highlight-color:transparent}
-  .lugar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  body:not(.na-loja):not(.no-fliper) .lugar{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
-  #lugarE{right:calc(50% + 44px)}#lugarD{left:calc(50% + 44px)}#lugarC{left:calc(50% - 26px)}
-  body:not(.na-loja):not(.no-fliper) #lugarC{display:none}
-  .lugar:active{transform:scale(.9)}
-  body.no-fliper #lugarE,body.no-fliper #lugarC:active{background:var(--claro);color:var(--escuro)}
-  body.na-loja .lugar{color:#3a2a1e}body.na-loja #lugarD{background:#3a2a1e;color:#f3e6cc}
-  body.so-gato .lugar,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden])) .lugar{display:none!important}
+  .vai-lugar{display:grid;place-items:center;position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));z-index:8;width:52px;height:52px;padding:0;zoom:var(--ui,1);border:0;border-radius:var(--seixo);background:none;color:var(--claro);-webkit-tap-highlight-color:transparent}
+  .vai-lugar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  body[data-lugar=quarto] .vai-lugar{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+  #vai-fliper{right:calc(50% + 44px)}#vai-loja{left:calc(50% + 44px)}#vai-quarto{left:calc(50% - 26px)}
+  body[data-lugar=cozinha] .vai-lugar{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}   /* v235: na cozinha o menu de baixo fica sobre a foto, como no quarto */
+  body[data-lugar=quarto] #vai-quarto{display:none}
+  .vai-lugar:active{transform:scale(.9)}
+  body[data-lugar=fliper] #vai-fliper,body[data-lugar=fliper] #vai-quarto:active{background:var(--claro);color:var(--escuro)}
+  body[data-lugar=loja] .vai-lugar{color:#3a2a1e}body[data-lugar=loja] #vai-loja{background:#3a2a1e;color:#f3e6cc}
+  body.so-gato .vai-lugar,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden])) .vai-lugar{display:none!important}
   /* o pé da caixa: a caixa desce até embaixo e guarda 80 px para o menu, com um risco em cima */
   body #lojinha .caixa{height:calc(100dvh - 37vh + 10px);margin:0 10px calc(10px + env(safe-area-inset-bottom));padding-bottom:80px}
   body #fliperama .caixa{max-height:calc(100dvh - 37vh + 10px);margin-bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:84px}
@@ -300,18 +309,40 @@ body.so-gato #barra{justify-content:flex-end}
 #caderno .bt:disabled{opacity:.35;cursor:default}
 #caderno .fecha{top:-50px;right:0}
 #caderno .volta,#caderno .vai{bottom:-56px;left:0}#caderno .vai{left:50px}
-#caderno .grande{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px;background:rgba(20,13,9,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--claro);animation:cadAbre .18s ease-out}
+#caderno .grande{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;gap:4px;padding:64px 12px calc(22px + env(safe-area-inset-bottom));background:rgba(20,13,9,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--claro);animation:cadAbre .18s ease-out}
 #caderno .grande[hidden]{display:none}
-#caderno .gfig{position:relative;display:block;transform:rotate(var(--g,0deg));animation:cadCresce .22s ease-out;pointer-events:none}
-#caderno .gimg{display:block;height:min(50dvh,460px);max-width:82vw;object-fit:contain;filter:drop-shadow(0 0 .6px rgba(60,40,30,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.4))}
+#caderno .gfig{position:relative;display:block;margin-top:auto;transform:rotate(var(--g,0deg));animation:cadCresce .22s ease-out;pointer-events:none}
+#caderno .gimg{display:block;height:min(48dvh,440px);max-width:82vw;object-fit:contain;filter:drop-shadow(0 0 .6px rgba(60,40,30,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.4))}
 #caderno .gholo{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:repeating-linear-gradient(115deg,#ffb3dc 0,#a9dcff 7%,#fff1a0 14%,#cdb2ff 21%,#ffb3dc 28%) var(--hx,50%) 50%/220% 220%;mix-blend-mode:multiply;opacity:.55;animation:holo 3.4s ease-in-out infinite alternate}
 #caderno .gholo.luz{background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.85) 46%,transparent 58%) var(--hx,50%) 50%/300% 100% no-repeat;mix-blend-mode:screen;opacity:1}
 #caderno .gholo.segue{animation:none}
 #caderno .gholo[hidden]{display:none}
 @keyframes holo{from{background-position:15% 50%}to{background-position:85% 50%}}
 @keyframes cadCresce{from{transform:rotate(var(--g,0deg)) scale(.6);opacity:0}}
-#caderno .gnome{margin:12px 0 0;font:400 clamp(30px,8vw,42px)/1 Bristol,serif;text-align:center}
-#caderno .gdata{margin:0 0 12px;font:13px system-ui,sans-serif;color:var(--apagado)}
+/* v233: o adesivo aberto (versão 2 da maquete v233-adesivo-b-final): nome com lápis, data, código que copia e a fileira de 5 pedras */
+#caderno .gx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:var(--seixo);background:rgba(255,250,240,.88);color:#3a2a1e;cursor:pointer}
+#caderno .grande svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#caderno .gnome{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:2px 8px;border:0;background:none;color:var(--claro);font:400 clamp(34px,10vw,42px)/1 Bristol,serif;cursor:pointer}
+#caderno .gnome svg{width:18px;height:18px;opacity:.7}
+#caderno .gnome[hidden],#caderno .gedita[hidden]{display:none}
+#caderno .gedita{display:flex;align-items:center;gap:8px;margin-top:12px}
+#caderno .gedita input{width:min(200px,52vw);height:48px;box-sizing:border-box;padding:0 14px;border:1.5px solid var(--claro);border-radius:var(--pedra);background:rgba(251,245,236,.1);color:var(--claro);font:400 32px/1 Bristol,serif;outline:none}
+#caderno .gedita button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--linha);border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer}
+#caderno .gedita .gdado{background:var(--claro);color:var(--escuro);border-color:var(--claro)}#caderno .gedita .gdado svg{width:26px;height:26px}
+#caderno .gdata{margin:2px 0 0;font:13px system-ui,sans-serif;color:var(--apagado)}
+#caderno .gcod{display:flex;align-items:center;gap:7px;margin:8px 0 0;padding:6px 12px;border:1px solid var(--linha);border-radius:999px;background:rgba(251,245,236,.06);color:var(--claro);font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.06em;cursor:pointer}
+#caderno .gcod svg{width:15px;height:15px;opacity:.8}
+#caderno .gcod.ok{background:var(--claro);color:var(--escuro);font:13px system-ui,sans-serif;letter-spacing:0}#caderno .gcod.ok svg{display:none}
+#caderno .gacoes{display:flex;justify-content:space-around;align-items:flex-end;width:100%;max-width:400px;margin-top:auto;padding-top:18px}
+#caderno .gacoes[hidden]{display:none}
+#caderno .gacoes button{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;padding:0;border:0;background:none;color:var(--apagado);font:12.5px system-ui,sans-serif;cursor:pointer}
+#caderno .gacoes i{display:grid;place-items:center;width:54px;height:54px;border:1px solid var(--linha);border-radius:var(--seixo);background:rgba(251,245,236,.1);color:var(--claro)}
+#caderno .gacoes button:hover i{background:rgba(251,245,236,.18)}
+#caderno .gacoes [data-g=pedir]{color:var(--claro)}#caderno .gacoes [data-g=pedir] i{width:72px;height:72px;background:var(--claro);color:var(--escuro);border-color:var(--claro)}#caderno .gacoes [data-g=pedir] svg{width:30px;height:30px}
+#caderno .gacoes [data-g=brilho][aria-pressed=true]{color:var(--claro)}#caderno .gacoes [data-g=brilho][aria-pressed=true] i{border:1.5px solid var(--claro)}
+#caderno .gacoes [data-g=descolar]{opacity:.6}
+#caderno .gpergunta{margin-top:auto}
+#caderno .grande.editando .gimg{height:min(30dvh,300px)}
 #caderno .gpergunta p{margin:0 0 10px;text-align:center;font:15px system-ui,sans-serif}
 #caderno .gbotoes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:440px}
 #caderno .gbotoes[hidden],#caderno .gpergunta[hidden]{display:none}
@@ -372,8 +403,39 @@ body.so-gato #barra{justify-content:flex-end}
 #provando button{display:flex;align-items:center;gap:5px;padding:7px 12px;border:2px solid #3a2a1e;border-radius:20px;background:none;color:#3a2a1e;font:600 15px system-ui,sans-serif;cursor:pointer}
 #provando button.forte{background:#3a2a1e;color:#f3e6cc}#provando svg{width:16px;height:16px}
 @media(max-width:820px){#provando{bottom:calc(var(--faixa) + 16px);gap:8px;padding:8px 10px 8px 26px}#provando .t b{font-size:20px}#provando button{padding:6px 10px;font-size:14px}}
-body.na-loja #provando,body.na-loja #barra,body.na-loja #abas,body.na-loja #painel,body.na-loja #oficina,body.na-loja #menu{visibility:hidden}   /* a lojinha não tem mais fundo escuro por cima */
+body:not([data-lugar=quarto]) :is(#provando,#barra,#abas,#painel,#oficina,#menu){visibility:hidden}   /* v229: fora do quarto (lojinha, fliperama e os lugares novos) a interface do gerador sai de baixo */
 #lojinha{justify-items:start}
+/* v236/v237 (pedido do Gabriel): ambiente da casa. Computador: botão no topo (ao lado das moedas) e a escolha embaixo dele. Celular: botão
+   dentro do armário, do lado oposto ao dado, e a escolha no lugar da faixa (abas e painel). Cartões grandes com o nome em cima da foto. */
+#ambBtn[aria-expanded=true]{background:var(--claro);color:var(--escuro)}
+body:not([data-lugar=quarto]) #ambBtn,body.so-gato #ambBtn,#ambArm{display:none}
+#ambientes{position:fixed;z-index:12;top:74px;padding:12px;border-radius:var(--pedra);background:var(--vidro-forte)}
+#ambientes[hidden]{display:none}
+#ambientes .titulo-amb{margin:0 4px 10px;font:400 24px/1 Bristol,serif;color:var(--claro)}
+#ambientes .cartoes{display:flex;gap:12px;max-width:min(560px,calc(100vw - 48px));overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+#ambientes .cartoes::-webkit-scrollbar{display:none}
+#ambientes .amb{position:relative;flex:none;padding:0;border:0;background:none;color:var(--claro);cursor:pointer}
+#ambientes .mini{position:relative;display:block;width:150px;height:94px;overflow:hidden;border-radius:16px 18px 15px 17px;border:3px solid transparent;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+#ambientes .mini img{display:block;width:100%;height:100%;object-fit:cover}
+#ambientes .rot{position:absolute;left:12px;bottom:9px;font:400 24px/1 Bristol,serif;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000}
+#ambientes [aria-selected=true] .mini{border-color:var(--claro)}
+#ambientes [aria-selected=true]::after{content:'';position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:var(--claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2321160f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#ambientes .amb:active .mini{transform:scale(.97)}
+#ambientes .fechado img{filter:grayscale(.85) brightness(.55)}
+#ambientes .trava{position:absolute;top:8px;right:10px;display:flex;align-items:center;gap:3px;font:600 15px/1 system-ui,sans-serif;color:var(--claro)}
+#ambientes .trava svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(max-width:820px){
+  #barra>#ambBtn{display:none}
+  body.armario:not(.so-gato)[data-lugar=quarto] #ambArm{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  #ambArm svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  body.armario:not(.so-gato)[data-lugar=quarto] #ambArm[aria-expanded=true]{background:var(--escuro);color:var(--claro);box-shadow:0 0 0 2px var(--claro),0 3px 10px rgba(0,0,0,.35)}
+  body.ambiente :is(#abas,#painel){visibility:hidden}
+  #ambientes{left:0;right:0;top:auto;bottom:0;height:var(--faixa);padding:16px 0 calc(10px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:0;border-top:1px solid var(--linha)}
+  #ambientes .titulo-amb{margin:0 18px 12px}
+  #ambientes .cartoes{max-width:none;padding:0 18px 6px}
+  #ambientes .mini{width:178px;height:112px}
+  #ambientes .rot{font-size:27px}
+}
 /* v205: pedido pelo WhatsApp: botão "pedir" (vidro, como a barra) e a comanda (bloquinho de pedido de papel branco com picote) */
 #pedirBtn{position:fixed;right:22px;bottom:22px;z-index:4;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:var(--pedra);background:var(--vidro-forte);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--linha);color:var(--claro);font:400 25px/1 Bristol,serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #pedirBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -381,7 +443,7 @@ body.na-loja #provando,body.na-loja #barra,body.na-loja #abas,body.na-loja #pain
 #pedirBtn .caixa{display:none}
 /* v220 (pedido do Gabriel): no celular o pedir é a caixinha de papelão do tosco, redonda; v221: embaixo, à direita do armário */
 @media(max-width:820px){#pedirBtn{right:16px;bottom:calc(22px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#c9a273;color:#2c1d10;border:0;box-shadow:0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}#pedirBtn:hover{background:#c9a273}#pedirBtn .zap,#pedirBtn .pal{display:none}#pedirBtn .caixa{display:block;width:28px;height:28px}}
-body.so-gato #pedirBtn,body.na-loja #pedirBtn,body.no-fliper #pedirBtn,body:has(#caderno:not([hidden]),#lojinha:not([hidden]),#fliperama:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden])) #pedirBtn{display:none}
+body.so-gato #pedirBtn,body:not([data-lugar=quarto]) #pedirBtn,body:has(#caderno:not([hidden]),#lojinha:not([hidden]),#fliperama:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden])) #pedirBtn{display:none}
 #comanda,#pedidoAviso{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(28,18,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#2a1d14;animation:cadAbre .22s ease-out}
 #comanda[hidden],#pedidoAviso[hidden]{display:none}
 #comanda .bloco,#pedidoAviso .bloco{position:relative;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:30px 24px 20px;background:#fbf8f1;border-radius:2px 2px 10px 12px;box-shadow:0 18px 50px rgba(0,0,0,.4);transform:rotate(-.6deg);
@@ -474,7 +536,6 @@ body.so-gato #pedirBtn,body.na-loja #pedirBtn,body.no-fliper #pedirBtn,body:has(
 #fliperama .moco-balao.lado .rabo{right:-22px;bottom:14px}
 #fliperama .moco-balao.pula{animation:balao .28s ease-out}
 #fliperama .estrela{position:fixed;z-index:2;width:16px;height:16px;pointer-events:none;image-rendering:pixelated;animation:cora 1.1s ease-out forwards}
-body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-fliper #painel,body.no-fliper #oficina,body.no-fliper #menu{visibility:hidden}   /* o fliperama é transparente: a interface do gerador sai de baixo */
 @media(prefers-reduced-motion:reduce){#fliperama .moco-balao.pula{animation:none}#fliperama .estrela{display:none}}
 @media(max-width:820px){
   #fliperama{align-content:end}
@@ -490,7 +551,7 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
-<body>
+<body data-lugar="quarto">
 <div id="acorda" aria-label="Acordando o gato">
   <p class="marca" aria-hidden="true">tosc<span class="o">o<i class="base"></i><svg class="rosto" viewBox="-88.5 -88.5 177 177"><g class="fechado"><path d="M-60 -12q13 12 26 0"/><path d="M2 -14q13 12 26 0"/></g><g class="aberto"><g class="olho"><ellipse cx="-47" cy="-9" rx="13" ry="19" transform="rotate(-4 -47 -9)"/></g><g class="olho"><ellipse cx="15" cy="-11" rx="13" ry="19" transform="rotate(6 15 -11)"/></g></g><path class="nariz" d="M-27 18.5Q-17 15.5-7 18.5Q-15 30.5-17 30Q-19 30.5-27 18.5Z"/></svg><i class="z">z</i><i class="z">z</i><i class="z">z</i><i class="q">?</i></span></p>
   <p class="frase" aria-hidden="true">o gato está dormindo…</p>
@@ -551,6 +612,7 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
     <button id="original" class="redondo vidro" title="Voltar ao original (como na foto)" aria-label="Voltar ao original (como na foto)" disabled><svg viewBox="0 0 24 24"><path d="M3.8 4.5v5h5"/><path d="M4.5 14.5a8 8 0 1 0 2-8.2L3.8 9.5"/></svg></button>
     <button id="jogoBtn" class="redondo vidro" title="Jogar: tosco no espaço" aria-label="Jogar: tosco no espaço"><svg class="alav" viewBox="0 0 24 24"><rect x="4" y="16.5" width="16" height="4.5" rx="2"/><path d="M12 16.5V9.5"/><circle cx="12" cy="7" r="3.2" fill="currentColor"/><circle cx="17" cy="18.8" r="1" fill="currentColor" stroke="none"/></svg><svg class="ctrl" viewBox="0 0 24 24"><path d="M7.2 7.5h9.6a4.6 4.6 0 0 1 4.4 3.3l1 3.6a2.9 2.9 0 0 1-5 2.6l-1.6-1.8H8.4l-1.6 1.8a2.9 2.9 0 0 1-5-2.6l1-3.6a4.6 4.6 0 0 1 4.4-3.3z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="15.6" cy="10.6" r=".9" fill="currentColor"/><circle cx="17.6" cy="12.6" r=".9" fill="currentColor"/></svg></button>
     <button id="cadernoBtn" class="redondo vidro" title="Caderno de adesivos" aria-label="Caderno de adesivos"><svg viewBox="0 0 24 24"><path d="M7.5 3.8h10a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2h-10z"/><path d="M4.6 7.4h4.8M4.6 12h4.8M4.6 16.6h4.8"/><path d="M12.6 8.6h4"/></svg><span class="num" hidden></span></button>
+    <button id="ambBtn" class="redondo vidro" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.8" width="15" height="16.4" rx="2"/><path d="M12 3.8v16.4M4.5 12h15"/></svg></button>
     <button id="cofrinho" class="vidro" title="Cofrinho: abrir a lojinha" aria-label="Cofrinho: 0 moedas. Abrir a lojinha"><svg class="moeda" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#e8b84a" stroke="#8a6416" stroke-width="1.5"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#a87c22" stroke-width="1.2"/></svg><span>0</span></button>
     <button id="sortear" class="redondo vidro" title="Sortear tudo (menos o gato)" aria-label="Sortear tudo (menos o gato)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg></button>
     <button id="oficinaBtn" class="redondo vidro" aria-pressed="false" aria-controls="oficina" title="Código do gato" aria-label="Oficina: código do gato"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg></button>
@@ -559,6 +621,7 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
     <button id="sogato" class="redondo vidro" aria-pressed="false" title="Esconder tudo e deixar só o gato (Esc volta)" aria-label="Só o gato"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
   </header>
   <p id="recado" class="recado" role="status"></p>
+  <div id="ambientes" class="vidro" role="listbox" aria-label="Ambientes da casa" hidden></div>
   <div id="provando" role="group" aria-label="Provando acessório" hidden><i class="furo"></i><span class="t">provando<b></b></span><button class="forte" data-p="compra">comprar <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#e8b84a" stroke="#8a6416" stroke-width="1.5"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="#a87c22" stroke-width="1.2"/></svg> <span class="p"></span></button><button data-p="tira">tirar</button></div>
   <button id="pedirBtn" title="Pedir o gato impresso e pintado" aria-label="Pedir o gato impresso e pintado, pelo WhatsApp"><svg class="caixa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 4l8.5 4v8.8L12 21l-8.5-4.2z"/><path d="M3.5 8 12 12.2 20.5 8M12 12.2V21"/><path d="M7.6 6 16.2 10.2v3.2"/></svg><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.3 16A8.2 8.2 0 1 1 8.4 19z"/><path d="M9 8.6c.2-.5.6-.6 1-.6.3 0 .5.4.7 1l.3.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6.8.3c.6.2 1 .4 1 .7 0 .5-.2.9-.7 1.1-1.6.7-5.6-2.3-5.5-5.7z"/></svg><span class="pal">pedir</span></button>
   <section id="comanda" hidden><div class="bloco" role="dialog" aria-modal="true" aria-labelledby="comandaTit">
@@ -589,9 +652,7 @@ body.no-fliper #provando,body.no-fliper #barra,body.no-fliper #abas,body.no-flip
     <div id="ops"></div>
   </aside>
   <button id="armarioBtn" class="redondo" aria-expanded="false" title="Armário: montar o gato" aria-label="Armário: montar o gato"><svg viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="16.6" rx="2"/><path d="M12 2.8v16.6M7 19.4v1.8M17 19.4v1.8"/><circle cx="10.1" cy="11.2" r=".9" fill="currentColor"/><circle cx="13.9" cy="11.2" r=".9" fill="currentColor"/></svg></button>
-  <button id="lugarE" class="lugar" data-l="fliper" title="Fliperama" aria-label="Ir para o fliperama"><svg viewBox="0 0 24 24"><rect x="4" y="16.5" width="16" height="4.5" rx="2"/><path d="M12 16.5V9.5"/><circle cx="12" cy="7" r="3.2" fill="currentColor"/></svg></button>
-  <button id="lugarC" class="lugar" data-l="quarto" title="Quarto" aria-label="Voltar ao quarto"><svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M4.2 9.2 5 2.8l4.6 3.6c1.5-.4 3.3-.4 4.8 0L19 2.8l.8 6.4c.8 1.3 1.2 2.8 1.2 4.4 0 4.4-4 7.6-9 7.6s-9-3.2-9-7.6c0-1.6.4-3.1 1.2-4.4z"/></g></svg></button>
-  <button id="lugarD" class="lugar" data-l="loja" title="Lojinha" aria-label="Ir para a lojinha"><svg viewBox="0 0 24 24"><path d="M3.5 9.5 5.2 4h13.6l1.7 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v8h14v-8M10 20v-4.5h4V20"/></svg></button>
+  <button id="ambArm" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.8" width="15" height="16.4" rx="2"/><path d="M12 3.8v16.4M4.5 12h15"/></svg></button>
   <button id="fechaArm" title="Fechar o armário" aria-label="Fechar o armário"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
   <section id="oficina" class="vidro" hidden>
     <h2>Oficina</h2>
@@ -2643,7 +2704,15 @@ const CASAS = {
   noite: { foto: FOTO_NOITE, cam: { W: 1672, H: 941, fov: 34, horiz: .66, pe: [.57, .81], alto: .42 },   // no tapete, à direita da mesinha (sem cobrir o abajur)
     CH: 700, cama: [[-500, -500], [163, -500], [163, 0], [218, 38], [293, 98], [363, 148], [423, 198], [473, 248], [508, 298], [531, 348], [545, 398], [555, 448], [561, 498], [565, 548], [563, 592], [543, 618], [503, 623], [500, 706], [380, 706], [377, 600], [-500, 600]], kCama: .9,
     cadeira: [[1316, 346], [1403, 343], [1403, 213], [1477, 213], [1482, 243], [1583, 243], [1586, 148], [2172, 148], [2172, 706], [1345, 706], [1345, 460], [1316, 460]], kCadeira: .92,   // mesa, cadeira e tela
-    luz: { key: [0xff8a3a, 3.4], dir: [-.8, .35, -.5], frente: [0x7d96ff, .55], fPos: [1, .5, .1], hemi: [0x6b4a86, 0x2a120c, .55], env: .12, sombraLonga: 2.4, sombra: 0x1c0a04, contato: 0x1c0a04, rim: [[1, .55, .2], 5.5] } },   // abajur quente da esquerda-fundo, janela fria e fraca da direita
+    luz: { key: [0xff8a3a, 3.6], dir: [-.8, .35, -.5], frente: [0xffb98a, .95], fPos: [-.7, .55, 1], hemi: [0x7f78b0, 0x4a2414, .9], env: .2, sombraLonga: 2.4, sombra: 0x1c0a04, contato: 0x1c0a04, rim: [[1, .55, .2], 5.5] } },   // abajur quente da esquerda-fundo; v238 (pedido do Gabriel: gato escuro demais): a luz do abajur rebatida no quarto clareia a frente (quente, da esquerda) e o ambiente sobe um pouco
+  // v235 (fase A, pedido do Daniel): a cozinha de manhã (referencias/fundo-cozinha.webp, ChatGPT). Câmera quase no chão olhando um pouco para cima
+  // (horizonte medido pelas linhas da bancada e do rodapé, ~73%); o chão é uma faixa baixa, então o pé do gato desce para 88% (no ladrilho, na frente
+  // do armário verde). cama = batente da porta com o pano xadrez (esquerda); cadeira = encosto de palhinha (direita, desfocado). Luz: sol da manhã
+  // pela janela atrás à esquerda, mais branco que o pôr do sol do quarto; sombra fria no ladrilho.
+  cozinha: { foto: 'img/cozinha-1e61d541.webp', cam: { W: 1672, H: 941, fov: 34, horiz: .73, pe: [.48, .88], alto: .38 },
+    CH: 735, cama: [[-500, -500], [238, -500], [238, 0], [265, 100], [291, 200], [305, 300], [321, 400], [333, 500], [343, 600], [349, 640], [338, 668], [292, 693], [246, 724], [226, 716], [215, 702], [215, 1441], [-500, 1441]], kCama: .45,
+    cadeira: [[1425, 1441], [1419, 941], [1417, 790], [1422, 640], [1433, 568], [1453, 507], [1484, 455], [1524, 420], [1576, 397], [1628, 385], [1672, 380], [2172, 377], [2172, 1441]], kCadeira: .4,
+    luz: { key: [0xffe2b0, 3.4], dir: [-.5, .55, -.7], frente: [0xfff2dc, 1.3], fPos: [.4, .5, 1], hemi: [0xd6e6ff, 0x7a5a3c, .9], env: .3, sombraLonga: 1.4, sombra: 0x26303e, contato: 0x241e1a, rim: [[1, .93, .72], 4] } },
 };
 // v185 (pedido do Gabriel): a loja da vovó, fundo da lojinha. Mesma ideia do quarto, com câmera própria (sem gato): altura 1, 34°, horizonte a 60%.
 // cama = balcão com a vovó, a planta, a caixa registradora, o gatinho da sorte e a almofada; cadeira = caixote de novelos e estante vermelha da frente.
@@ -2821,6 +2890,7 @@ function modo() {
 function livre() {   // [esquerda, direita, em cima, embaixo], em px do palco
   if (tela) return [0, 0, tela.cima, tela.baixo];   // v129: quadro de stories (imagem de compartilhar)
   if (document.body.classList.contains('so-gato')) return [0, 0, 0, 0];
+  if (document.body.dataset.lugar && document.body.dataset.lugar !== 'quarto') return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 86 : 0];   // v235: num lugar com o gato fora do quarto (cozinha) não há abas nem painel; no celular só os botões dos lugares embaixo
   const a = document.getElementById('abas').getBoundingClientRect(), p = document.getElementById('painel').getBoundingClientRect();
   if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById(document.body.classList.contains('armario') ? 'fechaArm' : 'armarioBtn').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v221: acima da alça do armário aberto, ou dos três botões de baixo (fechado); v220: dado (a fileira e os botões de baixo)
   return [a.right, Math.max(0, innerWidth - p.left), 0, 0];
@@ -2961,6 +3031,127 @@ if (window.DeviceOrientationEvent) {
 }
 canvas.addEventListener('wheel', e => { if (!emCasa()) return; e.preventDefault(); alvo.zoom = null; setZoom(zoom * Math.exp(-e.deltaY * .0015)); }, { passive: false });
 let cat = new THREE.Group(); scene.add(cat);
+/* ---------- v228 (fase 4, pedido do Daniel): telas por cima numa pilha, com um Esc só ---------- */
+const TELAS = [];
+let telaOrdem = 0;
+const telaVis = t => !t.el.hidden;
+const telas = {
+  nova(t) {
+    t.vez = 0; TELAS.push(t);
+    new MutationObserver(() => { if (telaVis(t) && !t.vez) t.vez = ++telaOrdem; else if (!telaVis(t)) t.vez = 0; }).observe(t.el, { attributes: true, attributeFilter: ['hidden'] });
+    if (telaVis(t)) t.vez = ++telaOrdem;
+    return t;
+  },
+  aberta: id => TELAS.some(t => t.id === id && telaVis(t)),
+  alguma: () => TELAS.some(telaVis),
+  cobre: () => TELAS.some(t => t.cobre && telaVis(t)),
+  topo() {   // a aberta mais recente (a que apareceu por último); a vez ainda zerada (o observador não rodou) conta como a mais nova
+    let m = null; for (const t of TELAS) if (telaVis(t) && (!m || (t.vez || Infinity) >= (m.vez || Infinity))) m = t;
+    return m?.id ?? null;
+  },
+  fechaTodas() { for (let i = 0, id; i < 9 && (id = telas.topo()); i++) TELAS.find(t => t.id === id).fecha(); },
+};
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const id = telas.topo(); if (!id) return;
+  const t = TELAS.find(x => x.id === id);
+  if (!t.esc?.()) t.fecha();
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+
+/* ---------- v229 (fase 4): lugares. O quarto, a lojinha e o fliperama são registros; cozinha, banheiro e quintal entram do mesmo jeito ---------- */
+const LUGARES = [];
+function poeCasa(nome) {   // v182: troca foto, câmera, paralaxe e luzes sem recarregar (era o trocaCasa da lojinha)
+  if (nome === casaNome) return;
+  casaNome = nome; casa = CASAS[nome].cam; sala.trocar(CASAS[nome]);
+  const L = CASAS[nome].luz; brilho.cfg.rim = L.rim[1]; rimU.rimCol.value.setRGB(...L.rim[0]);
+  modo();
+}
+const lugares = {
+  atual: null,
+  vai(id, op = {}) {   // fecha as telas por cima, sai do lugar de agora e entra no outro (no mesmo lugar, só roda o aoAbrir de novo)
+    const L = LUGARES.find(l => l.id === id); if (!L) return;
+    telas.fechaTodas();
+    if (lugares.atual !== L) {
+      lugares.atual?.aoFechar?.();
+      lugares.atual = L; document.body.dataset.lugar = id;
+      musica.lugar(L.musica || null); lugares.recasa();
+    }
+    L.aoAbrir?.(op); poeSetas(); dirty = true;
+  },
+  recasa() {   // também a cada compra (evento carteira, 71)
+    const nome = L => typeof L.casa === 'function' ? L.casa() : L.casa, q = LUGARES[0];
+    if (lugares.atual?.casa) poeCasa(nome(lugares.atual));
+    else texCasa(CASAS[nome(q)]);   // v232: comprou um quarto novo fora dele (na lojinha): a foto já começa a baixar, e na volta o quarto não pisca escuro
+  },
+};
+function lugar(L) {
+  LUGARES.push(L);
+  if (!lugares.atual) { lugares.atual = L; document.body.dataset.lugar = L.id; }   // o primeiro (o quarto) é onde a página abre; nada roda ao carregar
+  poeSetas();
+  if (L.botao === false) return L;
+  const b = document.createElement('button'); b.id = 'vai-' + L.id; b.className = 'vai-lugar'; b.dataset.l = L.id; b.title = L.nome; b.setAttribute('aria-label', L.rotulo); b.innerHTML = L.icone;
+  b.addEventListener('click', () => { if (lugares.atual !== L) lugares.vai(L.id); });
+  const depois = [...document.querySelectorAll('.vai-lugar')].find(x => LUGARES.find(l => l.id === x.dataset.l).ordem > L.ordem);
+  (depois || document.getElementById('fechaArm')).before(b);
+  return L;
+}
+// v235 (pedido do Daniel): setas nas laterais, no meio da altura da tela, levam ao cômodo vizinho (quarto · cozinha · banheiro…), sem dar a volta
+const comodos = () => LUGARES.filter(l => l.casa).sort((a, b) => a.ordem - b.ordem);
+const vizinho = d => { const c = comodos(), i = c.indexOf(lugares.atual); return i < 0 ? null : c[i + d] || null; };
+const setas = [-1, 1].map(d => {
+  const b = document.createElement('button'); b.className = 'seta-comodo'; b.id = d < 0 ? 'setaEsq' : 'setaDir'; b.hidden = true;
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (d < 0 ? 'M14.5 5 7.5 12l7 7' : 'M9.5 5l7 7-7 7') + '"/></svg>';
+  b.addEventListener('click', () => { const v = vizinho(d); if (v) lugares.vai(v.id); });
+  document.body.append(b); return b;
+});
+function poeSetas() { setas.forEach((b, k) => { const v = vizinho(k ? 1 : -1); b.hidden = !v; if (v) { b.title = v.nome; b.setAttribute('aria-label', v.rotulo); } }); }
+lugar({ id: 'quarto', nome: 'Quarto', rotulo: 'Voltar ao quarto', ordem: 2, casa: () => ambienteCasa(),   // v236: o ambiente escolhido no botão do topo (63-ambiente)
+ 
+  icone: '<svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M4.2 9.2 5 2.8l4.6 3.6c1.5-.4 3.3-.4 4.8 0L19 2.8l.8 6.4c.8 1.3 1.2 2.8 1.2 4.4 0 4.4-4 7.6-9 7.6s-9-3.2-9-7.6c0-1.6.4-3.1 1.2-4.4z"/></g></svg>' });
+addEventListener('keydown', e => {   // sem tela por cima, o Esc fora do quarto volta ao quarto (no quarto segue para a oficina e o só o gato, 52-painel)
+  if (e.key !== 'Escape' || e.defaultPrevented || telas.alguma() || lugares.atual.id === 'quarto') return;
+  lugares.vai('quarto'); e.stopImmediatePropagation();
+});
+
+/* ---------- v230 (fase 4): personagem de lugar (a vovó da lojinha, o moço do fliperama; o dono de um lugar novo) ---------- */
+function fazPersonagem(P) {
+  const bt = P.caixa.querySelector('.' + P.classe), balao = P.caixa.querySelector('.' + P.classe + '-balao'), aqui = () => lugares.atual.fundo === P.fundo;
+  const pos = () => {   // balão e toque seguem o personagem na tela (a paralaxe mexe a foto)
+    const cel = matchMedia('(max-width: 820px)').matches, [[u0, v0], [u1, v1]] = P.onde.toque, a = P.fundo.tela(u0, v0), z = P.fundo.tela(u1, v1);
+    Object.assign(bt.style, { left: a[0] + 'px', top: a[1] + 'px', width: z[0] - a[0] + 'px', height: z[1] - a[1] + 'px' });
+    balao.classList.toggle('baixo', !cel); balao.classList.toggle('lado', cel);
+    const [x, y] = P.fundo.tela(...(cel ? P.onde.lado : P.onde.fala)), w = balao.offsetWidth, h = balao.offsetHeight;
+    balao.style.left = Math.max(8, Math.min(innerWidth - w - 8, cel ? x - w - 24 : x - 44)) + 'px';
+    balao.style.top = Math.max(8, cel ? y - h + 30 : y - h - 24) + 'px';
+  };
+  const fala = t => { balao.firstChild.textContent = t; pos(); balao.classList.remove('pula'); void balao.offsetWidth; balao.classList.add('pula'); };
+  P.fundo.aoMudar = () => { if (aqui()) pos(); };
+  new ResizeObserver(() => { if (aqui()) pos(); }).observe(balao);   // o balão muda de tamanho (frase nova, a letra Bristol chegando): reposiciona
+  let n = 0, card = null, tm = 0;
+  bt.addEventListener('click', () => {
+    fala(P.toque[n++ % P.toque.length]);
+    if (calmo.matches) return;
+    const r = bt.getBoundingClientRect();
+    for (let i = 0; i < 3; i++) {
+      const c = document.createElement('i'); c.className = P.particula.classe; c.innerHTML = P.particula.svg;
+      c.style.left = r.left + r.width * (.3 + .2 * i) + 'px'; c.style.top = r.top + r.height * P.particula.alto + 'px'; c.style.animationDelay = i * .12 + 's';
+      P.caixa.append(c); setTimeout(() => c.remove(), 1500);
+    }
+  });
+  P.lista.addEventListener('mouseover', e => {
+    const c = e.target.closest(P.alvo); if (!c || c === card) return;
+    card = c; clearTimeout(tm); tm = setTimeout(() => P.comenta(c), 250);
+  });
+  P.lista.addEventListener('mouseleave', () => { card = null; clearTimeout(tm); });
+  P.caixa.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mira(um(e.clientX / innerWidth * 2 - 1), um(1 - e.clientY / innerHeight * 2)); });
+  P.caixa.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mira(0, 0); });
+  return { fala };
+}
+
+/* ---------- v231 (fase 4): jogos do fliperama ---------- */
+const JOGOS = [];
+const jogo = j => { JOGOS.push(j); return j; };
 /* ---------- v138 (pedido do Gabriel): trilha sonora feita no próprio site (sem arquivo de música: o navegador toca as notas na hora).
    v139: só lo-fi (o Gabriel gostou muito da lo-fi): a de casa (piano elétrico, batida lenta e chiado de vinil) e mais versões,
    que se revezam. Começa baixinho no primeiro toque na página (o navegador não deixa antes); o botão de som no topo
@@ -4116,7 +4307,7 @@ document.getElementById('original').addEventListener('click', () => { document.g
 document.getElementById('avisoNao').addEventListener('click', () => aviso.close());
 document.getElementById('avisoSim').addEventListener('click', () => { aviso.close(); Object.assign(S, CATS[S.gato].def); build(); });
 aviso.addEventListener('click', e => { if (e.target === aviso) aviso.close(); });   // clique fora da caixa cancela
-addEventListener('keydown', e => { if (e.key !== 'Escape' || aviso.open || window.cadernoAberto || window.lojinhaAberta || window.fliperamaAberto || window.comandaAberta || !document.getElementById('pedidoAviso').hidden) return; if (!oficina.hidden) abreOficina(false); else if (document.body.classList.contains('so-gato')) soGato(false); });
+addEventListener('keydown', e => { if (e.key !== 'Escape' || aviso.open || telas.alguma() || lugares.atual.id !== 'quarto') return; if (!oficina.hidden) abreOficina(false); else if (document.body.classList.contains('so-gato')) soGato(false); });
 // v75: sorteia todos os campos do código, menos o gato (a escultura fica); acessórios só entre os de cima e os de baixo
 const pick = n => Math.floor(Math.random() * n), pickOf = L => ACC.indexOf(L[pick(L.length)]);
 // v93: sorteio bonito (pedido do Daniel). Cores pelo círculo do pintor (vermelho, amarelo e azul primárias: é tinta),
@@ -4193,7 +4384,7 @@ document.getElementById('sortear').addEventListener('click', () => { Object.assi
 function resize() {
   if (tela) return;   // v210: quadro emprestado (desenhaNoQuadro): ele mesmo volta ao tamanho da tela
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); brilho.resize(canvas.width, canvas.height); refit = true; if (lastSize) fit(); dirty = true; if (window.lojinhaAberta) lojaFundo.desenha(); else if (window.fliperamaAberto) fliperFundo.desenha(); else if (window.cadernoAberto) desenha(); }   // v174: com o caderno aberto a cena não roda, mas o fundo atrás dele não pode ficar preto
+  if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); brilho.resize(canvas.width, canvas.height); refit = true; if (lastSize) fit(); dirty = true; if (lugares.atual.fundo) lugares.atual.fundo.desenha(); else if (telas.aberta('caderno')) desenha(); }   // v174: com o caderno aberto a cena não roda, mas o fundo atrás dele não pode ficar preto
 }
 new ResizeObserver(resize).observe(canvas);
 stageColor(); resize(); modo();
@@ -4204,9 +4395,8 @@ let parT = 0;   // v168: quando o fundo deu o último passo
 renderer.setAnimationLoop(() => {
   if (MED) MED.laco++;
   if (tela) return;   // v210: com o quadro emprestado (o vídeo do app local grava por alguns segundos), quem desenha é quem pegou o quadro
-  if (window.lojinhaAberta) { lojaFundo.passo(); return; }   // v185: com a lojinha aberta, só o fundo da loja da vovó (paralaxe)
-  if (window.fliperamaAberto && !window.navinhaAberta) { fliperFundo.passo(); return; }   // v203: o fliperama também (com o jogo aberto em cima, nada)
-  if (window.navinhaAberta || window.cadernoAberto) return;   // v179: a lojinha também (v185: ela tem o próprio fundo); v174: o caderno aberto também para a cena 3D   // v147: com a navinha aberta a cena 3D fica parada (ela cobre a tela)
+  if (lugares.atual.fundo) { if (!telas.cobre()) lugares.atual.fundo.passo(); return; }   // v185/v203: num lugar sem o gato (lojinha, fliperama), só o fundo dele (paralaxe); com o jogo por cima, nada
+  if (telas.cobre()) return;   // v179: a lojinha também (v185: ela tem o próprio fundo); v174: o caderno aberto também para a cena 3D   // v147: com a navinha aberta a cena 3D fica parada (ela cobre a tela)
   if (emCasa()) {
     vivo.passo(performance.now());   // v135
     if (!toques.size && Math.abs(giroV) > 1e-4) { giro += giroV; giroV *= .93; dirty = true; }
@@ -4297,6 +4487,7 @@ const avisaCom = (t, rotulo, acao) => {   // v176: recado com um botão, por 5 s
 var armarioEl = document.getElementById('armarioBtn');
 var celular = () => matchMedia('(max-width: 820px)').matches;
 function armario(abre) {
+  if (!abre) abreAmbientes(false);   // v237: fechar o armário fecha a escolha de ambiente (63-ambiente)
   document.body.classList.toggle('armario', abre);
   armarioEl.setAttribute('aria-expanded', abre);
   focar(abre ? focoAtual() : 'todo');   // aberto: a câmera vai à parte da aba (rosto, costas); fechado: o gato inteiro
@@ -4306,13 +4497,8 @@ function armario(abre) {
 armarioEl.addEventListener('click', () => armario(true));
 document.getElementById('fechaArm').addEventListener('click', () => armario(false));
 // v223/v224 (pedido do Gabriel): os três lugares sempre à vista embaixo: fliperama, quarto (o armário; fora do quarto, o gatinho) e lojinha.
-// Tocar num deles vai direto; o lugar de agora fica aceso (CSS pelas classes no-fliper / na-loja). Na lojinha e no fliperama o menu é o pé da caixa.
-function vaiPara(l) {
-  if (l !== 'loja' && window.lojinhaAberta) abreLojinha(false);
-  if (l !== 'fliper' && window.fliperamaAberto) abreFliperama(false);
-  if (l === 'loja' && !window.lojinhaAberta) abreLojinha(true); else if (l === 'fliper' && !window.fliperamaAberto) abreFliperama(true);
-}
-document.querySelectorAll('.lugar').forEach(b => b.addEventListener('click', () => vaiPara(b.dataset.l)));
+// Tocar num deles vai direto; o lugar de agora fica aceso (CSS por body[data-lugar]). Na lojinha e no fliperama o menu é o pé da caixa.
+// v229: os botões saem do registro de lugares (34-lugares: lugar)
 // chamado no fim do sync (52-painel); antes desta seção rodar, armarioEl ainda é undefined e não faz nada
 function aposSync() { if (!armarioEl) return; numCaderno(); esperaColar(); }
 // caderninho no quarto: o número de adesivos (o 61-caderno chama de novo quando o caderno muda)
@@ -4328,7 +4514,7 @@ function esperaColar() {
   if (!celular() || !editado()) return;
   colarT = setTimeout(() => {
     const chave = encode(S) + '/' + (S.nome || '');
-    if (colarOferecidos.has(chave) || !cadMem || noCaderno() || document.body.classList.contains('so-gato') || window.cadernoAberto || window.lojinhaAberta || window.fliperamaAberto || window.comandaAberta) return;
+    if (colarOferecidos.has(chave) || !cadMem || noCaderno() || document.body.classList.contains('so-gato') || telas.alguma() || lugares.atual.id !== 'quarto') return;
     colarOferecidos.add(chave); avisaCom('gostou desse?', 'colar no caderno', () => colaNoCaderno());
   }, 6000);
 }
@@ -4380,7 +4566,7 @@ const pedido = {
   };
   const figDaTela = async () => {
     const ch = chave(daTela()); if (figTela?.chave === ch) return;
-    try { const { fig } = await figurinhaDoGato(); if (chave(daTela()) === ch) { figTela = { chave: ch, fig }; if (window.comandaAberta) desenha(); } } catch { }
+    try { const { fig } = await figurinhaDoGato(); if (chave(daTela()) === ch) { figTela = { chave: ch, fig }; if (telas.aberta('comanda')) desenha(); } } catch { }
   };
   pedido.abreComanda = (primeiro, lista) => {
     if (lista) { est.n = lista.length; est.gatos = lista.slice(); }   // v207: os gatos escolhidos no caderno
@@ -4392,9 +4578,9 @@ const pedido = {
       else if (!est.gatos.some(g => g && chave(g) === chave(t))) { const i = est.gatos.findIndex(g => !g); if (i >= 0) est.gatos[i] = t; else if (!est.gatos.length) est.gatos = [t]; }
       figDaTela();
     }
-    comanda.hidden = false; window.comandaAberta = true; desenha(); comanda.querySelector('.manda').focus({ preventScroll: true });
+    comanda.hidden = false; desenha(); comanda.querySelector('.manda').focus({ preventScroll: true });
   };
-  pedido.fechaComanda = () => { if (comanda.hidden) return; comanda.hidden = true; window.comandaAberta = false; dirty = true; };
+  pedido.fechaComanda = () => { if (comanda.hidden) return; comanda.hidden = true; dirty = true; };
   // revisão: no combo menor, o gato da tela fica na frente
   pedido.escolheCombo = n => { const g = est.gatos.filter(Boolean).sort((a, b) => !!b.tela - !!a.tela); est.gatos = [...g, ...Array(Math.max(0, n - g.length)).fill(null)].slice(0, n); est.n = n; desenha(); };
   pedido.tiraGato = i => { est.gatos[i] = null; desenha(); };
@@ -4422,7 +4608,7 @@ const pedido = {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
     fechaAviso();
     if (a === 'tira') { if (!livreAcc(ACC[S.acc])) S.acc = 0; if (!livreAcc(ACC[S.accB])) S.accB = 0; build(); pedido.abreComanda(); }
-    else if (a === 'loja') { if (window.cadernoAberto) abreCaderno(false); abreLojinha(true); }
+    else if (a === 'loja') { if (telas.aberta('caderno')) abreCaderno(false); abreLojinha(true); }
   });
   document.getElementById('pedirBtn').addEventListener('click', () => { const tr = travado(S); if (tr.length) pedido.avisoLojinha(tr[0], true); else pedido.abreComanda(); });
   // v205: faltam gatos no caderno: "colar este e montar outro" (a comanda lembra o combo enquanto a página está aberta)
@@ -4440,7 +4626,7 @@ const pedido = {
     if (!cola) return volta();
     // v206 (pedido do Daniel): abre o caderno com a animação do adesivo sendo colado e depois volta ao gerador para montar outro
     const cad = document.getElementById('caderno'); cad.classList.add('devagar');   // v207: colagem mais lenta, e o caderno fica aberto mais tempo
-    colaNoCaderno().then(id => { if (id == null) return cad.classList.remove('devagar'); setTimeout(() => { cad.classList.remove('devagar'); if (window.cadernoAberto && document.querySelector('#caderno .grande').hidden) { abreCaderno(false); volta(); } }, 2800); });
+    colaNoCaderno().then(id => { if (id == null) return cad.classList.remove('devagar'); setTimeout(() => { cad.classList.remove('devagar'); if (telas.aberta('caderno') && document.querySelector('#caderno .grande').hidden) { abreCaderno(false); volta(); } }, 2800); });
   };
   comanda.addEventListener('click', e => {
     if (e.target === comanda) return pedido.fechaComanda();   // toque fora
@@ -4450,10 +4636,8 @@ const pedido = {
     if (e.target.closest('.fecha')) return pedido.fechaComanda();
     if (e.target.closest('.manda')) pedido.manda();
   });
-  addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (!aviso2.hidden) { e.stopImmediatePropagation(); fechaAviso(); } else if (window.comandaAberta && !window.cadernoAberto) pedido.fechaComanda();
-  }, true);
+  telas.nova({ id: 'comanda', el: comanda, fecha: pedido.fechaComanda });   // v228: o Esc é da pilha de telas (34-lugares)
+  telas.nova({ id: 'aviso', el: aviso2, fecha: fechaAviso });
 }
 document.getElementById('compartilhar').addEventListener('click', async () => {
   const blob = imagemDoGato();   // a promessa vai direto para a área de transferência (o Safari exige isso dentro do toque)
@@ -4612,7 +4796,7 @@ function mostraPagina(p, novo) {
     if (a.brilho) { i.classList.add('brilho'); brilhoDe(a.fig, a.giro).then(u => { if (i.isConnected) { URL.revokeObjectURL(i.src); i.src = u; } else URL.revokeObjectURL(u); }, () => {}); }
   }
   const ult = cadPag === tot - 1, livre = espacoLivre(cadPag);
-  if (cadMem && ult && livre >= 0 && !noCaderno() && !escolha) {
+  if (cadMem && ult && livre >= 0 && !noCaderno() && !escolha) {   // v234: só o gato de agora (colar o código de um amigo saiu: a ideia é a pessoa montar o dela)
     const b = document.createElement('button'); b.className = 'vazio'; b.innerHTML = '+<br>colar o<br>gato de agora'; b.setAttribute('aria-label', 'Colar o gato de agora no caderno');
     b.style.left = ESPACOS[livre][0] + '%'; b.style.top = ESPACOS[livre][1] + '%'; b.disabled = !!colando; b.addEventListener('click', () => { b.disabled = true; colaNoCaderno(); }); folha.append(b);
   }
@@ -4623,11 +4807,11 @@ function mostraPagina(p, novo) {
     iPhone && navigator.standalone !== true ? 'adicione o tosco à tela de início para o iPhone não apagar os adesivos' : 'os adesivos ficam só neste aparelho';
 }
 async function abreCaderno(on, pagina) {
-  if (!on) { if (escolha) { const r = escolha.resolve; escolha = null; cad.classList.remove('escolher'); marcaEscolha(); r(null); } fechaGrande(); cad.hidden = true; window.cadernoAberto = false; folha.querySelectorAll('img.adesivo').forEach(i => { URL.revokeObjectURL(i.src); i.remove(); }); dirty = true; return; }
+  if (!on) { if (escolha) { const r = escolha.resolve; escolha = null; cad.classList.remove('escolher'); marcaEscolha(); r(null); } fechaGrande(); cad.hidden = true; folha.querySelectorAll('img.adesivo').forEach(i => { URL.revokeObjectURL(i.src); i.remove(); }); dirty = true; return; }
   await cadPronto;
   aplicaEnfeites();
   if (cad.hidden) {
-    cad.hidden = false; window.cadernoAberto = true; espiral.innerHTML = '<i></i>'.repeat(Math.max(8, Math.floor(folha.clientHeight / 38)));
+    cad.hidden = false; espiral.innerHTML = '<i></i>'.repeat(Math.max(8, Math.floor(folha.clientHeight / 38)));
     cad.querySelector('.fecha').focus({ preventScroll: true });
   }
   mostraPagina(pagina ?? cadPaginas() - 1);
@@ -4649,7 +4833,7 @@ async function colaAgora(quieto) {   // v205: quieto = sem abrir o caderno nem a
   const a = { codigo, nome, data: Date.now(), pagina, x: ESPACOS[e][0] + sorte(4), y: ESPACOS[e][1] + sorte(4), giro: sorte(8), fig };
   try { a.id = await cadernoDB.poe({ ...a, stories }); } catch { avisa('não deu para guardar neste navegador'); return null; }
   cadMem.push(a);
-  if (window.cadernoAberto) mostraPagina(pagina, a.id); else if (!quieto) { await abreCaderno(true); mostraPagina(pagina, a.id); }
+  if (telas.aberta('caderno')) mostraPagina(pagina, a.id); else if (!quieto) { await abreCaderno(true); mostraPagina(pagina, a.id); }
   return a.id;
 }
 cad.querySelector('.fecha').addEventListener('click', () => abreCaderno(false));
@@ -4657,37 +4841,50 @@ cad.querySelector('.volta').addEventListener('click', () => mostraPagina(cadPag 
 cad.querySelector('.vai').addEventListener('click', () => mostraPagina(cadPag + 1));
 cad.addEventListener('click', e => { if (e.target === cad) abreCaderno(false); });   // toque fora do caderno fecha
 document.getElementById('cadernoBtn').addEventListener('click', () => abreCaderno(true));
-addEventListener('keydown', e => {
-  if (!window.cadernoAberto || !lojaPergunta.hidden) return;   // a pergunta de compra por cima: o Esc é dela
-  if (!grande.hidden) { if (e.key === 'Escape') { if (responde) responde('cancelar'); else fechaGrande(); } return; }
-  if (e.key === 'Escape') abreCaderno(false);
-  else if (e.key === 'ArrowLeft') mostraPagina(cadPag - 1); else if (e.key === 'ArrowRight') mostraPagina(cadPag + 1);
+// v228: o Esc é da pilha de telas (34-lugares): com o adesivo grande aberto, fecha só ele
+telas.nova({ id: 'caderno', el: cad, cobre: true, fecha: () => abreCaderno(false), esc: () => { if (grande.hidden) return false; if (responde) responde('cancelar'); else fechaGrande(); return true; } });
+addEventListener('keydown', e => {   // as setas viram a página (com o caderno em cima e sem o adesivo grande)
+  if (telas.topo() !== 'caderno' || !grande.hidden) return;
+  if (e.key === 'ArrowLeft') mostraPagina(cadPag - 1); else if (e.key === 'ArrowRight') mostraPagina(cadPag + 1);
 });
 // v176: o adesivo grande (tocar num adesivo): nome, data e abrir no gerador / compartilhar a imagem / descolar
 const grande = document.createElement('div'); grande.className = 'grande'; grande.hidden = true; grande.setAttribute('role', 'dialog'); grande.setAttribute('aria-modal', 'true');
-grande.innerHTML = '<span class="gfig"><img class="gimg" alt=""><i class="gholo" hidden></i><i class="gholo luz" hidden></i></span><h3 class="gnome"></h3><p class="gdata"></p>' +
-  '<div class="gbotoes gacoes"><button data-g="abrir" class="forte">abrir no gerador</button><button data-g="pedir">pedir este</button><button data-g="comp">compartilhar a imagem</button><button data-g="brilho"></button><button data-g="descolar">descolar</button></div>' +
+const GSVG = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+// v233 (pedido do Daniel, versão 2 entre as maquetes v233-adesivo-*): nome (tocar edita, com o dado), data, código (tocar copia) e a fileira
+// editar · foto · pedir (maior, no meio) · brilho · descolar, com ícones e nomes curtos embaixo
+grande.innerHTML = `<button class="gx" aria-label="Fechar o adesivo">${GSVG('<path d="m6.5 6.5 11 11m0-11-11 11"/>')}</button>` +
+  '<span class="gfig"><img class="gimg" alt=""><i class="gholo" hidden></i><i class="gholo luz" hidden></i></span>' +
+  `<button class="gnome" aria-label="Mudar o nome"><span></span>${GSVG('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}</button>` +
+  `<div class="gedita" hidden><input maxlength="18" spellcheck="false" autocomplete="off" enterkeyhint="done" aria-label="Nome do gato" placeholder="dê um nome"><button class="gdado" aria-label="Sortear um nome">${GSVG('<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>')}</button><button class="gok" aria-label="Guardar o nome">${GSVG('<path d="m5.5 12.5 4.2 4.2 8.8-9.4"/>')}</button></div>` +
+  `<p class="gdata"></p><button class="gcod" aria-label="Copiar o código"><span></span>${GSVG('<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')}</button>` +
+  '<div class="gacoes">' + [
+    ['abrir', 'editar', '<path d="M14.5 4.5l5 5L11 18l-5-5z"/><path d="M6 13c-2 0-3 1.5-3 3.5S2 20 2 20s3 .5 4.5-1S8 16 6 13z"/>', 'Abrir no gerador'],
+    ['comp', 'foto', '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.7-2.5h6l1.7 2.5h2.8A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13" r="3.8"/>', 'Mandar a imagem'],
+    ['pedir', 'pedir', '<path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>', 'Pedir este gato impresso'],
+    ['brilho', 'brilho', '<path d="M10 3l1.5 4.5L16 9l-4.5 1.5L10 15l-1.5-4.5L4 9l4.5-1.5z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/>', 'Adesivo brilhante'],
+    ['descolar', 'descolar', '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', 'Descolar do caderno'],
+  ].map(([g, t, d, l]) => `<button data-g="${g}" title="${l}"><i>${GSVG(d)}</i>${t}</button>`).join('') + '</div>' +
   '<div class="gpergunta" hidden><p></p><div class="gbotoes"></div></div>';
 cad.append(grande);
 let grandeId = null, responde = null;
 function fechaGrande() {
   if (grande.hidden) return;
-  responde?.('cancelar'); grande.hidden = true; URL.revokeObjectURL(grande.querySelector('.gimg').src); grandeId = null;
+  responde?.('cancelar'); grande.fechaNome(); grande.hidden = true; URL.revokeObjectURL(grande.querySelector('.gimg').src); grandeId = null;
 }
 function abreAdesivo(id) {
   const a = cadMem?.find(x => x.id === id); if (!a) return;
   grandeId = id;
   const i = grande.querySelector('.gimg'); i.src = URL.createObjectURL(a.fig); grande.querySelector('.gfig').style.setProperty('--g', a.giro * .4 + 'deg');   // grande, só um pouquinho torto
   grande.querySelector('.gfig').style.setProperty('--m', `url(${i.src})`); mostraBrilho(a);
-  grande.querySelector('.gnome').textContent = a.nome || 'sem nome';
+  mostraNome(a); grande.fechaNome();
   grande.querySelector('.gdata').textContent = new Date(a.data).toLocaleDateString('pt-BR');
-  grande.setAttribute('aria-label', 'Adesivo ' + (a.nome || 'sem nome'));
+  grande.querySelector('.gcod span').textContent = a.codigo; grande.querySelector('.gcod').classList.remove('ok');
   grande.querySelector('.gacoes').hidden = false; grande.querySelector('.gpergunta').hidden = true;
   grande.hidden = false; grande.abriu = performance.now(); grande.querySelector('[data-g=abrir]').focus({ preventScroll: true });
 }
 function mostraBrilho(a) {
   for (const h of grande.querySelectorAll('.gholo')) { h.hidden = !a.brilho; h.classList.remove('segue'); }
-  grande.querySelector('[data-g=brilho]').textContent = a.brilho ? 'tirar brilho' : 'deixar brilhante';
+  grande.querySelector('[data-g=brilho]').setAttribute('aria-pressed', !!a.brilho);
 }
 const reflexo = x => { const hs = grande.querySelectorAll('.gholo'); if (grande.hidden || hs[0].hidden) return; for (const h of hs) h.classList.add('segue'); grande.querySelector('.gfig').style.setProperty('--hx', Math.max(0, Math.min(100, x)) + '%'); };
 grande.addEventListener('pointermove', e => reflexo(e.clientX / innerWidth * 100));
@@ -4766,7 +4963,34 @@ pedido.aoDesenhar = comanda => {   // faltam gatos no caderno para o combo
   pedido.aoFalta?.(p);
 };
 pedido.falta = f => { if (f === 'ver') pedido.escolheLugar(); else pedido.aoFaltaBotao?.(f); };
-if (cadMem === undefined) cadPronto.then(() => window.comandaAberta && pedido.desenha());
+if (cadMem === undefined) cadPronto.then(() => telas.aberta('comanda') && pedido.desenha());
+grande.querySelector('.gx').addEventListener('click', () => { if (responde) responde('cancelar'); else fechaGrande(); });
+function mostraNome(a) { grande.querySelector('.gnome span').textContent = a.nome || 'sem nome'; grande.setAttribute('aria-label', 'Adesivo ' + (a.nome || 'sem nome')); }
+{ // v233: mudar o nome do adesivo, com o dado da barra (o código copiado leva o nome novo; a imagem da foto, tirada ao colar, fica com o de antes)
+  const ed = grande.querySelector('.gedita'), inp = ed.querySelector('input'), nm = grande.querySelector('.gnome');
+  const abre = on => { ed.hidden = !on; nm.hidden = on; grande.classList.toggle('editando', on); };
+  nm.addEventListener('click', () => { const a = cadMem?.find(x => x.id === grandeId); if (!a) return; inp.value = a.nome; abre(true); inp.focus(); inp.select(); });
+  inp.addEventListener('input', () => { const v = limpaNome(inp.value); if (v !== inp.value) inp.value = v; });
+  ed.querySelector('.gdado').addEventListener('pointerdown', e => e.preventDefault());   // o teclado do celular não fecha
+  ed.querySelector('.gdado').addEventListener('click', () => { const L = NOMES.filter(n => n !== inp.value.trim()); inp.value = L[Math.floor(Math.random() * L.length)]; });
+  const guarda = async () => {
+    const id = grandeId, a = cadMem?.find(x => x.id === id); if (!a) return abre(false);
+    const nome = inp.value.trim();
+    if (nome === a.nome) return abre(false);
+    if (cadMem.some(x => x !== a && x.codigo === a.codigo && x.nome === nome)) { avisa('esse já está no caderno'); return; }
+    try { await cadernoDB.muda(id, { nome }); } catch { avisa('não deu para guardar neste navegador'); return; }
+    a.nome = nome; if (grandeId === id) mostraNome(a); abre(false); mostraPagina(cadPag);
+  };
+  ed.querySelector('.gok').addEventListener('click', guarda);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') guarda(); });
+  grande.fechaNome = () => abre(false);
+}
+grande.querySelector('.gcod').addEventListener('click', async () => {   // v233: copia o código com o nome
+  const a = cadMem?.find(x => x.id === grandeId), b = grande.querySelector('.gcod'); if (!a) return;
+  try { await navigator.clipboard.writeText(a.codigo + (a.nome ? '/' + a.nome : '')); } catch { avisa('não deu para copiar'); return; }
+  b.querySelector('span').textContent = 'código copiado'; b.classList.add('ok');
+  clearTimeout(b.t); b.t = setTimeout(() => { if (grandeId === a.id) { b.querySelector('span').textContent = a.codigo; b.classList.remove('ok'); } }, 2000);
+});
 grande.addEventListener('click', e => { if (e.target === grande && performance.now() - grande.abriu > 400) { if (responde) responde('cancelar'); else fechaGrande(); } });   // toque fora: cancela a pergunta ou fecha
 grande.querySelector('[data-g=abrir]').addEventListener('click', async () => {
   const a = cadMem.find(x => x.id === grandeId); if (!a) return;
@@ -4884,7 +5108,8 @@ grande.querySelector('[data-g=descolar]').addEventListener('click', async () => 
 /* ---------- v178: carteira de moedas (pedido do Gabriel; desenho em docs/superpowers/specs/2026-12-08-moedas-cartoes-design.md) ----------
    Moedas, itens comprados e itens em uso ficam no aparelho (localStorage), como o recorde e o som. Só itens novos são pagos:
    os acessórios de hoje não estão no catálogo. Muda → evento 'carteira' na janela (também quando outra aba muda). */
-const ITENS = [   // tipo: nave | rastro | moldura | folha | brilho | fundo | acc
+const ITENS = [   // tipo: nave | rastro | moldura | folha | brilho | fundo | acc. fora: true = saiu da lojinha (nunca apagar: o número é a posição)
+  // fundo (v236): ambiente da casa pago; aparece no botão de ambiente com cadeado até comprar ({ casa: nome em CASAS })
   // v180: naves e rastros da navinha (escolhas do Gabriel entre 4 cascos e 5 rastros, print v180-naves-opcoes)
   { id: 'nave-disco', tipo: 'nave', nome: 'nave disco', preco: 60, desenho: () => desenhoNavinha('nave-disco') },
   { id: 'nave-caixa', tipo: 'nave', nome: 'nave caixa', preco: 60, desenho: () => desenhoNavinha('nave-caixa') },
@@ -4901,7 +5126,8 @@ const ITENS = [   // tipo: nave | rastro | moldura | folha | brilho | fundo | ac
   // v182: fundo da casa (imagem do Gabriel)
   // v183: acessórios pagos (escolhas do Gabriel no print v183-acessorios-ideias)
   ...ACC.filter(id => ACESSORIOS[id].pago).map(id => ({ id: PAGOS[id], tipo: 'acc', nome: ACESSORIOS[id].nome, preco: ACESSORIOS[id].pago.preco, acc: id, desenho: () => svgIc(ACESSORIOS[id].pago.icone()) })),   // v183; v211: do registro (12-acessorios.js), na cor da pintura
-  { id: 'fundo-noite', tipo: 'fundo', nome: 'quarto à noite', preco: 80, casa: 'noite', desenho: () => `<img class="foto" alt="" src="${FOTO_NOITE}">` },
+  { id: 'fundo-noite', tipo: 'fundo', nome: 'quarto à noite', preco: 80, casa: 'noite', fora: true,   // v236: a noite é de graça (botão de ambiente, 63-ambiente); fica aqui para quem comprou
+    desenho: () => `<img class="foto" alt="" src="${FOTO_NOITE}">` },
 ];
 const carteira = (() => {
   const K = { moedas: 'tosco-moedas', itens: 'tosco-itens', usando: 'tosco-usando' };
@@ -4939,6 +5165,58 @@ const carteira = (() => {
   };
 })();
 
+/* ---------- v236 (pedido do Gabriel; escolhas dele entre opções): ambiente da casa. No computador, um botão no topo, ao lado das moedas,
+   abre a fileira; no celular (v237), o botão fica dentro do armário, do lado oposto ao dado, e os cartões ocupam o lugar da faixa (abas e
+   painel), com o gato à vista em cima. Cartões grandes com o nome na foto (v237, escolha do Gabriel); tocar troca na hora. Tarde e noite são de graça (a noite era da lojinha: quem comprou
+   recebe as 80 moedas de volta, uma vez); ambientes novos podem ser pagos (ITENS tipo fundo, com cadeado e preço até comprar).
+   Ambiente novo: um item em CASAS (31-casas) e uma linha aqui em AMB_GRATIS (de graça) ou um item tipo fundo em ITENS (pago). ---------- */
+var AMB_GRATIS = [{ id: 'tarde', nome: 'tarde', casa: 'tarde' }, { id: 'noite', nome: 'noite', casa: 'noite' }];
+const ambientes = () => [...AMB_GRATIS, ...ITENS.filter(i => i.tipo === 'fundo' && !i.fora).map(i => ({ id: i.id, nome: i.nome, casa: i.casa, item: i.id }))];
+const ambLivre = a => !a.item || carteira.tem(a.item);
+const AMB_K = 'tosco-ambiente';
+function ambienteCasa() {   // o quarto pergunta (34-lugares): a casa do ambiente guardado, se ainda vale; senão a tarde
+  let id = null; try { id = localStorage.getItem(AMB_K); } catch {}
+  const a = ambientes().find(x => x.id === id); return a && ambLivre(a) && CASAS[a.casa] ? a.casa : 'tarde';
+}
+// quem usava o quarto à noite da lojinha continua de noite; quem comprou recebe as moedas de volta (uma vez)
+try {
+  if (carteira.usando('fundo') === 'fundo-noite' && !localStorage.getItem(AMB_K)) localStorage.setItem(AMB_K, 'noite');
+  if (carteira.tem('fundo-noite') && !localStorage.getItem('tosco-noite-devolvida')) {
+    localStorage.setItem('tosco-noite-devolvida', '1'); carteira.ganha(ITENS.find(i => i.id === 'fundo-noite').preco);
+    setTimeout(() => avisa('a noite agora é de graça: suas 80 moedas voltaram pro cofrinho'), 1500);
+  }
+} catch {}
+const ambBtn = document.getElementById('ambBtn'), ambArm = document.getElementById('ambArm'), ambEl = document.getElementById('ambientes');
+const CADEADO = '<svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+function desenhaAmbientes() {
+  const agora = ambienteCasa();
+  ambEl.innerHTML = '<p class="titulo-amb">ambiente</p><div class="cartoes">' + ambientes().map(a => {
+    const livre = ambLivre(a), it = a.item && ITENS.find(i => i.id === a.item);
+    return `<button class="amb${livre ? '' : ' fechado'}" role="option" data-amb="${a.id}" aria-selected="${livre && a.casa === agora}" aria-label="${a.nome}${livre ? '' : ', ' + it.preco + ' moedas'}">` +
+      `<span class="mini"><img alt="" src="${CASAS[a.casa].foto}">${livre ? '' : `<span class="trava">${CADEADO}${it.preco}</span>`}</span><span class="rot">${a.nome}</span></button>`;
+  }).join('') + '</div>';
+}
+function abreAmbientes(abre) {
+  if (abre) desenhaAmbientes();
+  ambEl.hidden = !abre; ambBtn.setAttribute('aria-expanded', abre); ambArm.setAttribute('aria-expanded', abre); document.body.classList.toggle('ambiente', abre);
+  if (abre) ambEl.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (abre && !matchMedia('(max-width: 820px)').matches) {   // no computador, embaixo do botão (o painel fica à direita)
+    const r = ambBtn.getBoundingClientRect(), w = ambEl.offsetWidth; ambEl.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px'; ambEl.style.top = r.bottom + 10 + 'px';
+  } else ambEl.style.left = ambEl.style.top = '';
+}
+ambBtn.addEventListener('click', () => abreAmbientes(ambEl.hidden));
+ambArm.addEventListener('click', () => abreAmbientes(ambEl.hidden));
+ambEl.addEventListener('click', async e => {
+  const b = e.target.closest('[data-amb]'); if (!b) return;
+  const a = ambientes().find(x => x.id === b.dataset.amb);
+  if (!ambLivre(a) && !(await pedeCompra(a.item))) return;
+  try { localStorage.setItem(AMB_K, a.id); } catch {}
+  lugares.recasa(); desenhaAmbientes(); dirty = true;
+});
+// no computador, tocar fora fecha; no celular a escolha fica aberta (fecha no mesmo botão, na alça do armário ou no Esc) para girar o gato e comparar
+addEventListener('pointerdown', e => { if (!ambEl.hidden && !matchMedia('(max-width: 820px)').matches && !e.target.closest('#ambientes,#ambBtn,#lojaPergunta')) abreAmbientes(false); }, true);
+addEventListener('carteira', () => { if (!ambEl.hidden) desenhaAmbientes(); });
+telas.nova({ id: 'ambientes', el: ambEl, fecha: () => abreAmbientes(false) });
 /* ---------- v147: navinha (pedido do Gabriel; escolhas dele entre opções): "tosco no espaço", mini videogame de navinha em pixel ----------
    Escondido: 3 toques no logo "tosco". O gato da pessoa (cor do corpo, das manchas e do acessório de cima) pilota uma navinha que atira sozinha.
    Ondas de alienígenas cada vez mais rápidas e um chefe a cada 5 ondas; poderes: peixe (tiro triplo), novelo (escudo de 1 batida), sachê (vida).
@@ -5413,8 +5691,7 @@ const navinha = (() => {
   const TECLAS = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b', A: 'e', D: 'd', W: 'c', S: 'b' };
   addEventListener('keydown', e => {
     if (caixa.hidden) return;
-    if (e.key === 'Escape') fecha();
-    else if (TECLAS[e.key]) { teclas.add(TECLAS[e.key]); if (modo !== 'jogo' || pausado) acao(); }
+    if (TECLAS[e.key]) { teclas.add(TECLAS[e.key]); if (modo !== 'jogo' || pausado) acao(); }
     else if (e.key === ' ' || e.key === 'Enter') acao();
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -5442,18 +5719,19 @@ const navinha = (() => {
     try { recorde = +localStorage.getItem(CHAVE) || 0; } catch {}
     recAntes = recorde; jogou = false;
     montaNave(); medida(); modo = 'titulo'; pausado = false; relogio = 0; aviso = null; faiscas = []; nave = null; teclas.clear();
-    caixa.hidden = false; window.navinhaAberta = true; tela.focus({ preventScroll: true });
+    caixa.hidden = false; tela.focus({ preventScroll: true });
     musica.jogo(true); som.musica(true);
     if (!SPR_TITULO) montaTitulo();
     antes = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
   };
   const fecha = () => {
     if (caixa.hidden) return;
-    caixa.hidden = true; window.navinhaAberta = false; cancelAnimationFrame(raf); som.musica(false); musica.jogo(false); teclas.clear(); dedo = null; alvo = null;
+    caixa.hidden = true; cancelAnimationFrame(raf); som.musica(false); musica.jogo(false); teclas.clear(); dedo = null; alvo = null;
     dirty = true;   // a cena 3D volta a ser desenhada
-    dispatchEvent(new CustomEvent('navinha-fechou', { detail: { pontos: jogou ? pontos : null, recorde, recordeAntes: recAntes } }));   // v203: o fliperama ouve (o moço comenta)
+    dispatchEvent(new CustomEvent('jogo-fechou', { detail: { id: 'espaco', pontos: jogou ? pontos : null, recorde, recordeAntes: recAntes } }));   // v203: o fliperama ouve (o moço comenta); v231: aviso de todo jogo
   };
   caixa.querySelector('#jogoFecha').addEventListener('click', fecha);
+  telas.nova({ id: 'navinha', el: caixa, cobre: true, fecha });   // v228: o Esc é da pilha de telas (34-lugares)
   document.getElementById('jogoBtn').addEventListener('click', () => abreFliperama(true));   // v149: botão no topo (o segredo do logo continua); v203: abre o fliperama
   // o segredo: 3 toques (ou cliques) no logo em até 1,2 s
   let toquesLogo = [];
@@ -5522,6 +5800,19 @@ const navinha = (() => {
 })();
 const PRESETS = CATS.map((c, i) => ({ gato: i, ...c.def }));
 const desenhoNavinha = id => `<div class="tjogo"><img alt="" src="${navinha.desenho(id)}"></div>`;   // v180
+// v231: a navinha no fliperama (34-lugares: jogo). As falas do moço sobre ela moram aqui.
+jogo({ id: 'espaco', nome: 'tosco no espaço', abre: () => navinha.abre(),
+  recorde: () => { try { return +localStorage.getItem('tosco-recorde') || 0; } catch { return 0; } },
+  capa(w, h) { return navinha.capa(w, h, this.recorde()); },
+  fala: 'tosco no espaço: desvia dos ETs e pega as moedas.',
+  volta({ pontos: p, recorde: rec, recordeAntes: antes }) {   // p: pontos da última rodada; rec: recorde gravado (só grava no fim da rodada); antes: o de quando abriu o jogo
+    if (p == null) return 'nem começou? tudo bem, a ficha é por conta da casa.';
+    if (rec > antes) return antes ? `recorde novo! ${rec}! vou ter que treinar.` : `${rec} pontos de primeira! começou bem.`;
+    if (!p) return 'zero? acontece. a primeira onda é traiçoeira.';
+    if (p > rec) return `${p} e largou no meio? recorde só vale até o fim da rodada.`;
+    if (p >= rec * .7) return `${p}... quase! faltaram ${rec - p + 1} pro recorde.`;
+    return `${p} pontos. mais uma?`;
+  } });
 /* ---------- v179: cofrinho e lojinha (versão C, papelão). Seções na ordem: navinha, caderno, casa, acessórios; seção sem item não aparece.
    Cada item: desenho (item.desenho() ou a moeda), nome e um botão: preço / faltam N (apagado) / usar / em uso (toque tira). ---------- */
 const MOEDA_SVG = "<svg class=\"moeda\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8.5\" fill=\"#e8b84a\" stroke=\"#8a6416\" stroke-width=\"1.5\"/><circle cx=\"10\" cy=\"10\" r=\"5.2\" fill=\"none\" stroke=\"#a87c22\" stroke-width=\"1.2\"/></svg>";
@@ -5548,7 +5839,7 @@ const desenhaLojinha = () => {
   lojaSaldo.innerHTML = MOEDA_SVG + carteira.moedas;
   const topo = lojaLista.scrollTop;
   lojaLista.innerHTML = SECOES_LOJA.map(([s, tipos]) => {
-    const l = ITENS.filter(i => tipos.includes(i.tipo)); if (!l.length) return '';
+    const l = ITENS.filter(i => tipos.includes(i.tipo) && !i.fora); if (!l.length) return '';
     return `<h3 id="loja-${s}">${SECAO_NOME[s]}</h3><div class="grade">` + l.map(it => `<div class="item${carteira.usando(it.tipo) === it.id ? ' usando' : ''}" data-item="${it.id}"><div class="desenho">${it.desenho ? it.desenho() : MOEDA_SVG}</div><p>${it.nome}</p>${botaoItem(it)}</div>`).join('') + '</div>';
   }).join('') + (iPhone ? '<p class="dica">adicione o tosco à tela de início para o iPhone não apagar as moedas</p>' : '');
   lojaLista.scrollTop = topo;
@@ -5559,15 +5850,9 @@ const mostraCofre = () => {
   if (!lojinha.hidden) desenhaLojinha();
 };
 addEventListener('carteira', mostraCofre); mostraCofre();
-addEventListener('carteira', () => { if (window.cadernoAberto) aplicaEnfeites(); });
-function trocaCasa() {   // v182: o fundo em uso (lojinha) escolhe o quarto; troca foto, câmera, paralaxe e luzes sem recarregar
-  const nome = ITENS.find(i => i.id === carteira.usando('fundo'))?.casa || 'tarde';
-  if (nome === casaNome) return;
-  casaNome = nome; casa = CASAS[nome].cam; sala.trocar(CASAS[nome]);
-  const L = CASAS[nome].luz; brilho.cfg.rim = L.rim[1]; rimU.rimCol.value.setRGB(...L.rim[0]);
-  modo();
-}
-addEventListener('carteira', trocaCasa); trocaCasa();
+addEventListener('carteira', () => { if (telas.aberta('caderno')) aplicaEnfeites(); });
+// v182: o fundo em uso escolhe o quarto (v229: a regra é a casa do quarto, em 34-lugares; v236: o ambiente, 63-ambiente)
+addEventListener('carteira', lugares.recasa); lugares.recasa();
 // v185: etiqueta "provando": o primeiro acessório travado no gato; comprar (pergunta) ou tirar (só os travados)
 mostraProvando = tr => {
   const e = document.getElementById('provando'); e.hidden = !tr.length; if (!tr.length) return;
@@ -5582,7 +5867,7 @@ temItem = id => carteira.tem(id); precoItem = id => ITENS.find(i => i.id === id)
 // v185: a vovó (dona da lojinha) fala por balão: ao abrir (hora e saldo), nas compras, na falta de moedas, ao passar o mouse ou tocar num item e ao tocar nela
 const VOVO = {
   oi(n) {
-    const h = new Date().getHours(), s = h < 12 ? 'bom dia' : h < 18 ? 'boa tarde' : 'boa noite', resta = ITENS.filter(i => !carteira.tem(i.id));
+    const h = new Date().getHours(), s = h < 12 ? 'bom dia' : h < 18 ? 'boa tarde' : 'boa noite', resta = ITENS.filter(i => !carteira.tem(i.id) && !i.fora);
     if (!resta.length) return `${s}, querido! você já levou tudo. volta quando chegar coisa nova.`;
     if (!n) return `${s}, querido! sem moedinha hoje? a navinha tá cheia delas.`;
     if (n < Math.min(...resta.map(i => i.preco))) return `${s}! ${n} moedinhas... junta mais um pouco, que tem coisa boa.`;
@@ -5598,48 +5883,22 @@ const VOVO = {
     brilho: 'brilha quando você mexe, olha!', ...Object.fromEntries(Object.entries(PAGOS).map(([id, item]) => [item, ACESSORIOS[id].pago.fala])), 'fundo-noite': 'o quarto à noite é bem quentinho.' },
   toque: ['hihi, faz cócegas!', 'quer um biscoitinho? ah, é de gato...', 'na minha época as moedas eram de chocolate.', 'esse gatinho da sorte nunca falha.', 'já tomou água hoje?'],
 };
-const vovoBalao = lojinha.querySelector('.vovo-balao'), vovoBt = lojinha.querySelector('.vovo'), umDe = l => l[Math.floor(Math.random() * l.length)];
-function vovoPos() {   // balão e toque seguem a vovó na tela (a paralaxe mexe a foto)
-  const cel = matchMedia('(max-width: 820px)').matches, [[u0, v0], [u1, v1]] = LOJA.vovo.toque, a = lojaFundo.tela(u0, v0), z = lojaFundo.tela(u1, v1);
-  Object.assign(vovoBt.style, { left: a[0] + 'px', top: a[1] + 'px', width: z[0] - a[0] + 'px', height: z[1] - a[1] + 'px' });
-  vovoBalao.classList.toggle('baixo', !cel); vovoBalao.classList.toggle('lado', cel);
-  const [x, y] = lojaFundo.tela(...(cel ? LOJA.vovo.lado : LOJA.vovo.fala)), w = vovoBalao.offsetWidth, h = vovoBalao.offsetHeight;
-  vovoBalao.style.left = Math.max(8, Math.min(innerWidth - w - 8, cel ? x - w - 24 : x - 44)) + 'px';
-  vovoBalao.style.top = Math.max(8, cel ? y - h + 30 : y - h - 24) + 'px';
-}
-function vovoFala(t) {
-  vovoBalao.firstChild.textContent = t; vovoPos();
-  vovoBalao.classList.remove('pula'); void vovoBalao.offsetWidth; vovoBalao.classList.add('pula');
-}
-lojaFundo.aoMudar = () => { if (window.lojinhaAberta) vovoPos(); };
-new ResizeObserver(() => { if (window.lojinhaAberta) vovoPos(); }).observe(vovoBalao);   // o balão muda de tamanho (frase nova, a letra Bristol chegando): reposiciona
-let vovoToque = 0, vovoCard = null, vovoT = 0;
+const umDe = l => l[Math.floor(Math.random() * l.length)];
 const vovoComenta = id => { const it = ITENS.find(i => i.id === id); if (it) vovoFala(carteira.tem(id) ? VOVO.meu : VOVO.item[id] || it.nome + '... coisa boa.'); };
-vovoBt.addEventListener('click', () => {
-  vovoFala(VOVO.toque[vovoToque++ % VOVO.toque.length]);
-  if (calmo.matches) return;
-  const r = vovoBt.getBoundingClientRect();
-  for (let i = 0; i < 3; i++) {   // coraçõezinhos subindo da vovó
-    const c = document.createElement('i'); c.className = 'cora'; c.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 17 3.5 10.6a4 4 0 0 1 6.5-4.6 4 4 0 0 1 6.5 4.6z" fill="#e5707a"/></svg>';
-    c.style.left = r.left + r.width * (.3 + .2 * i) + 'px'; c.style.top = r.top + r.height * .25 + 'px'; c.style.animationDelay = i * .12 + 's';
-    lojinha.append(c); setTimeout(() => c.remove(), 1500);
-  }
-});
-lojaLista.addEventListener('mouseover', e => {
-  const c = e.target.closest('[data-item]'); if (!c || c === vovoCard) return;
-  vovoCard = c; clearTimeout(vovoT); vovoT = setTimeout(() => vovoComenta(c.dataset.item), 250);
-});
-lojaLista.addEventListener('mouseleave', () => { vovoCard = null; clearTimeout(vovoT); });
-lojinha.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mira(um(e.clientX / innerWidth * 2 - 1), um(1 - e.clientY / innerHeight * 2)); });
-lojinha.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mira(0, 0); });
-function abreLojinha(on, secao) {
-  document.body.classList.toggle('na-loja', !!on); musica.lugar(on ? 'loja' : null);   // v202: valsinha de vitrola na loja
-  if (!on) { lojinha.hidden = true; window.lojinhaAberta = false; dirty = true; return; }
-  desenhaLojinha(); lojinha.hidden = false; window.lojinhaAberta = true;
-  lojaFundo.abre(); vovoFala(VOVO.oi(carteira.moedas));
-  const h = secao && lojaLista.querySelector('#loja-' + secao); lojaLista.scrollTop = h ? h.offsetTop - lojaLista.offsetTop - 4 : 0;
-  lojinha.querySelector('.fecha').focus({ preventScroll: true });
-}
+const vovo = fazPersonagem({ caixa: lojinha, fundo: lojaFundo, onde: LOJA.vovo, classe: 'vovo', toque: VOVO.toque, lista: lojaLista, alvo: '[data-item]', comenta: c => vovoComenta(c.dataset.item),
+  particula: { classe: 'cora', alto: .25, svg: '<svg viewBox="0 0 20 20"><path d="M10 17 3.5 10.6a4 4 0 0 1 6.5-4.6 4 4 0 0 1 6.5 4.6z" fill="#e5707a"/></svg>' } });   // coraçõezinhos subindo da vovó
+const vovoFala = vovo.fala;
+// v229: a lojinha é um lugar (34-lugares); a valsinha de vitrola toca nela (v202)
+lugar({ id: 'loja', nome: 'Lojinha', rotulo: 'Ir para a lojinha', ordem: 3, fundo: lojaFundo, musica: 'loja',
+  icone: '<svg viewBox="0 0 24 24"><path d="M3.5 9.5 5.2 4h13.6l1.7 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v8h14v-8M10 20v-4.5h4V20"/></svg>',
+  aoAbrir({ secao }) {
+    desenhaLojinha(); lojinha.hidden = false;
+    lojaFundo.abre(); vovoFala(VOVO.oi(carteira.moedas));
+    const h = secao && lojaLista.querySelector('#loja-' + secao); lojaLista.scrollTop = h ? h.offsetTop - lojaLista.offsetTop - 4 : 0;
+    lojinha.querySelector('.fecha').focus({ preventScroll: true });
+  },
+  aoFechar() { lojinha.hidden = true; } });
+const abreLojinha = (on, secao) => lugares.vai(on ? 'loja' : 'quarto', { secao });
 lojaLista.addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'), card = e.target.closest('[data-item]'), id = card?.dataset.item, it = id && ITENS.find(i => i.id === id); if (!it) return;
   if (!b) { vovoComenta(id); return; }   // v185: tocar no cartão (celular): a vovó comenta
@@ -5671,112 +5930,72 @@ lojaPergunta.addEventListener('click', e => {
   const r = e.target.closest('button')?.dataset.r;
   if (r || e.target === lojaPergunta) lojaResponde(r === 'sim');
 });
-addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (lojaResponde) { lojaResponde(false); return; }
-  if (window.lojinhaAberta) abreLojinha(false);
-});
+telas.nova({ id: 'pergunta', el: lojaPergunta, fecha: () => lojaResponde?.(false) });   // v228: o Esc da pergunta é da pilha de telas (34-lugares)
 /* ---------- v203 (pedido do Gabriel; escolhas dele entre opções): fliperama, a porta dos jogos. O botão de controle do topo abre esta página
    (o segredo do logo continua abrindo o jogo direto): a foto do fliperama à noite com a paralaxe da loja, um painel de vidro com um cartão
    por jogo (desenho, nome, recorde, jogar) e o moço, dono do fliperama, que fala por balão como a vovó: ao abrir (hora e recorde), ao apontar
    ou tocar num jogo, ao voltar de uma partida (a pontuação) e ao ser tocado (estrelinhas). O jogo abre por cima e, ao fechar, volta aqui. ---------- */
-const JOGOS = [{ id: 'espaco', nome: 'tosco no espaço', abre: () => navinha.abre() }, { id: 'breve', nome: 'em breve', breve: true }];
 const fliperama = document.createElement('section'); fliperama.id = 'fliperama'; fliperama.hidden = true; fliperama.setAttribute('role', 'dialog'); fliperama.setAttribute('aria-modal', 'true'); fliperama.setAttribute('aria-label', 'Fliperama');
 fliperama.innerHTML = '<div class="caixa"><h2>fliperama</h2><div class="lista"></div></div><button class="fecha" aria-label="Sair do fliperama"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
   '<button class="moco" aria-label="Falar com o dono do fliperama"></button><p class="moco-balao" aria-live="polite"><span></span><svg class="rabo" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 3 24 11 1 18" fill="#fbf4e4" stroke="#2c1d10" stroke-width="2.5" stroke-linejoin="round"/><rect x="-2" y="4.6" width="5" height="12" fill="#fbf4e4"/></svg></p>';
 document.body.append(fliperama);
-const fliperLista = fliperama.querySelector('.lista'), mocoBalao = fliperama.querySelector('.moco-balao'), mocoBt = fliperama.querySelector('.moco');
-const recordeNave = () => { try { return +localStorage.getItem('tosco-recorde') || 0; } catch { return 0; } };
+const fliperLista = fliperama.querySelector('.lista');
+// v231: os jogos vêm do registro (34-lugares: jogo); o "em breve" fica sempre por último. O moço fala do recorde do primeiro jogo que tiver um.
+jogo({ id: 'breve', nome: 'em breve', breve: true, capa: (w, h) => navinha.foraDoAr(w, h), fala: 'essa máquina tá no conserto. logo, logo tem jogo novo.' });
+const jogosFliper = () => [...JOGOS.filter(j => !j.breve), ...JOGOS.filter(j => j.breve)];
+const recordeFliper = () => JOGOS.find(j => j.recorde)?.recorde() || 0;
 const PLAY_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>';
 // v225 (pedido do Gabriel; escolheu a C entre opções): cada jogo é uma faixa inteira com a capa dele em pixel (o logo de verdade do jogo) e
 // tocar nela já entra; a máquina sem jogo está em obra (v226). A capa é desenhada pela própria navinha no tamanho da faixa (2×).
 const desenhaFliper = () => {
-  const r = recordeNave();
-  fliperLista.innerHTML = JOGOS.map(j => j.breve
+  fliperLista.innerHTML = jogosFliper().map(j => j.breve
     ? `<div class="jogo breve" data-jogo="${j.id}" aria-disabled="true" role="img" aria-label="${j.nome}: jogo novo chegando"><img class="capa" alt=""></div>`
-    : `<button class="jogo" data-jogo="${j.id}" aria-label="Jogar ${j.nome}${r ? ', recorde ' + r : ''}"><img class="capa" alt=""></button>`).join('');
+    : `<button class="jogo" data-jogo="${j.id}" aria-label="Jogar ${j.nome}${j.recorde?.() ? ', recorde ' + j.recorde() : ''}"><img class="capa" alt=""></button>`).join('');
   pintaCapas();
 };
 let capaVez = 0;
 async function pintaCapas() {
-  const vez = ++capaVez, r = recordeNave();
+  const vez = ++capaVez;
   await new Promise(requestAnimationFrame);
   for (const el of fliperLista.querySelectorAll('[data-jogo]')) {
     const w = Math.floor(el.clientWidth / 2), h = Math.floor(el.clientHeight / 2); if (w < 20 || h < 20) continue;
-    const src = el.dataset.jogo === 'espaco' ? await navinha.capa(w, h, r) : navinha.foraDoAr(w, h);
+    const src = await JOGOS.find(j => j.id === el.dataset.jogo).capa(w, h);
     if (vez !== capaVez) return;
     const img = el.querySelector('.capa'); img.src = src; img.style.width = w * 2 + 'px'; img.style.height = h * 2 + 'px';
   }
 }
-new ResizeObserver(() => { if (window.fliperamaAberto) pintaCapas(); }).observe(fliperLista);
+new ResizeObserver(() => { if (lugares.atual.id === 'fliper') pintaCapas(); }).observe(fliperLista);
 const MOCO = {
   oi(rec) {
     const h = new Date().getHours(), s = h < 12 ? 'bom dia' : h < 18 ? 'boa tarde' : 'boa noite';
     return rec ? `${s}! seu recorde tá em ${rec}. hoje sai mais?` : `${s}! senta aí, ninguém sai daqui sem jogar uma.`;
   },
-  jogo: { espaco: 'tosco no espaço: desvia dos ETs e pega as moedas.', breve: 'essa máquina tá no conserto. logo, logo tem jogo novo.' },
-  volta(p, rec, antes) {   // p: pontos da última rodada; rec: recorde gravado (só grava no fim da rodada); antes: o de quando abriu o jogo
-    if (p == null) return 'nem começou? tudo bem, a ficha é por conta da casa.';
-    if (rec > antes) return antes ? `recorde novo! ${rec}! vou ter que treinar.` : `${rec} pontos de primeira! começou bem.`;
-    if (!p) return 'zero? acontece. a primeira onda é traiçoeira.';
-    if (p > rec) return `${p} e largou no meio? recorde só vale até o fim da rodada.`;
-    if (p >= rec * .7) return `${p}... quase! faltaram ${rec - p + 1} pro recorde.`;
-    return `${p} pontos. mais uma?`;
-  },
   toque: ['ei! tô no meio de uma fase.', 'a ficha é por conta da casa.', 'dizem que tem um segredo no logo do tosco...', 'a vovó da lojinha é minha vizinha.', 'já tentou jogar de olho fechado? não tente.'],
 };
-function mocoPos() {   // balão e toque seguem o moço na tela (a paralaxe mexe a foto)
-  const cel = matchMedia('(max-width: 820px)').matches, [[u0, v0], [u1, v1]] = FLIPER.moco.toque, a = fliperFundo.tela(u0, v0), z = fliperFundo.tela(u1, v1);
-  Object.assign(mocoBt.style, { left: a[0] + 'px', top: a[1] + 'px', width: z[0] - a[0] + 'px', height: z[1] - a[1] + 'px' });
-  mocoBalao.classList.toggle('baixo', !cel); mocoBalao.classList.toggle('lado', cel);
-  const [x, y] = fliperFundo.tela(...(cel ? FLIPER.moco.lado : FLIPER.moco.fala)), w = mocoBalao.offsetWidth, h = mocoBalao.offsetHeight;
-  mocoBalao.style.left = Math.max(8, Math.min(innerWidth - w - 8, cel ? x - w - 24 : x - 44)) + 'px';
-  mocoBalao.style.top = Math.max(8, cel ? y - h + 30 : y - h - 24) + 'px';
-}
-function mocoFala(t) {
-  mocoBalao.firstChild.textContent = t; mocoPos();
-  mocoBalao.classList.remove('pula'); void mocoBalao.offsetWidth; mocoBalao.classList.add('pula');
-}
-fliperFundo.aoMudar = () => { if (window.fliperamaAberto) mocoPos(); };
-new ResizeObserver(() => { if (window.fliperamaAberto) mocoPos(); }).observe(mocoBalao);
-let mocoToque = 0, mocoCard = null, mocoT = 0;
-const mocoComenta = id => { if (MOCO.jogo[id]) mocoFala(MOCO.jogo[id]); };
-mocoBt.addEventListener('click', () => {
-  mocoFala(MOCO.toque[mocoToque++ % MOCO.toque.length]);
-  if (calmo.matches) return;
-  const r = mocoBt.getBoundingClientRect();
-  for (let i = 0; i < 3; i++) {   // estrelinhas de pixel subindo do moço
-    const c = document.createElement('i'); c.className = 'estrela'; c.innerHTML = '<svg viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2z" fill="#ffd84a"/></svg>';
-    c.style.left = r.left + r.width * (.3 + .2 * i) + 'px'; c.style.top = r.top + r.height * .15 + 'px'; c.style.animationDelay = i * .12 + 's';
-    fliperama.append(c); setTimeout(() => c.remove(), 1500);
-  }
-});
-fliperLista.addEventListener('mouseover', e => {
-  const c = e.target.closest('[data-jogo]'); if (!c || c === mocoCard) return;
-  mocoCard = c; clearTimeout(mocoT); mocoT = setTimeout(() => mocoComenta(c.dataset.jogo), 250);
-});
-fliperLista.addEventListener('mouseleave', () => { mocoCard = null; clearTimeout(mocoT); });
+const mocoComenta = id => { const j = JOGOS.find(x => x.id === id); if (j?.fala) mocoFala(j.fala); };
+const moco = fazPersonagem({ caixa: fliperama, fundo: fliperFundo, onde: FLIPER.moco, classe: 'moco', toque: MOCO.toque, lista: fliperLista, alvo: '[data-jogo]', comenta: c => mocoComenta(c.dataset.jogo),
+  particula: { classe: 'estrela', alto: .15, svg: '<svg viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2z" fill="#ffd84a"/></svg>' } });   // estrelinhas de pixel subindo do moço
+const mocoFala = moco.fala;
 fliperLista.addEventListener('click', e => {
   const card = e.target.closest('[data-jogo]'), j = card && JOGOS.find(x => x.id === card.dataset.jogo); if (!j) return;
   if (!j.breve) j.abre(); else mocoComenta(j.id);   // v225: tocar na faixa já entra no jogo; no "em breve" o moço comenta
 });
-fliperama.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mira(um(e.clientX / innerWidth * 2 - 1), um(1 - e.clientY / innerHeight * 2)); });
-fliperama.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mira(0, 0); });
-function abreFliperama(on) {
-  if (on && window.lojinhaAberta) abreLojinha(false);
-  document.body.classList.toggle('no-fliper', !!on); musica.lugar(on ? 'fliper' : null);   // v203: música de fliperama
-  if (!on) { fliperama.hidden = true; window.fliperamaAberto = false; dirty = true; return; }
-  desenhaFliper(); fliperama.hidden = false; window.fliperamaAberto = true;
-  fliperFundo.abre(); mocoFala(MOCO.oi(recordeNave()));
-  fliperama.querySelector('.fecha').focus({ preventScroll: true });
-}
+// v229: o fliperama é um lugar (34-lugares), com a música de fliperama (v203)
+lugar({ id: 'fliper', nome: 'Fliperama', rotulo: 'Ir para o fliperama', ordem: 1, fundo: fliperFundo, musica: 'fliper',
+  icone: '<svg viewBox="0 0 24 24"><rect x="4" y="16.5" width="16" height="4.5" rx="2"/><path d="M12 16.5V9.5"/><circle cx="12" cy="7" r="3.2" fill="currentColor"/></svg>',
+  aoAbrir() {
+    desenhaFliper(); fliperama.hidden = false;
+    fliperFundo.abre(); mocoFala(MOCO.oi(recordeFliper()));
+    fliperama.querySelector('.fecha').focus({ preventScroll: true });
+  },
+  aoFechar() { fliperama.hidden = true; } });
+const abreFliperama = on => lugares.vai(on ? 'fliper' : 'quarto');
 fliperama.querySelector('.fecha').addEventListener('click', () => abreFliperama(false));
-addEventListener('navinha-fechou', e => {   // voltou do jogo: recorde novo no cartão, o fundo volta a ser desenhado e o moço comenta
-  if (!window.fliperamaAberto) return;
-  desenhaFliper(); fliperFundo.abre(); mocoFala(MOCO.volta(e.detail.pontos, e.detail.recorde, e.detail.recordeAntes));
+addEventListener('jogo-fechou', e => {   // voltou do jogo: recorde novo no cartão, o fundo volta a ser desenhado e o moço comenta (a fala é do jogo)
+  if (lugares.atual.id !== 'fliper') return;
+  desenhaFliper(); fliperFundo.abre(); const t = JOGOS.find(j => j.id === e.detail.id)?.volta?.(e.detail); if (t) mocoFala(t);
   fliperLista.querySelector('button[data-jogo]')?.focus({ preventScroll: true });
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && window.fliperamaAberto && !window.navinhaAberta) abreFliperama(false); });
 </script>
 </body>
 </html>
