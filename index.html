@@ -2694,9 +2694,9 @@ const FOTO_FLIPER = 'img/fliperama-6dc70840.webp';   // v203: o fliperama à noi
 // cam: tamanho, abertura (graus), horizonte e pé do gato (fração da foto, de cima), altura do gato (fração da altura da foto).
 // CH: linha do chão com a parede (px). cama/cadeira: contornos (px; 500 de sobra além da borda) das peças da frente e a distância delas (k: 0 câmera, 1 parede).
 // luz: key = luz com sombra (cor, força) e dir (de onde vem); frente = luz sem sombra (cor, força) e fPos (em tamanhos do gato); hemi (céu, chão, força);
-// satura = cor da foto (1 = como veio; v240: a tarde um pouco mais viva, pedido do Gabriel). env = reflexo do ambiente; sombra e contato = cor da sombra no chão e da sombra embaixo do gato; rim = cor (r, g, b) e força do contorno de luz.
+// satura = cor da foto (1 = como veio; v240: a tarde um pouco mais viva, pedido do Gabriel; v242: 1,15 ficou forte demais, 1,07). env = reflexo do ambiente; sombra e contato = cor da sombra no chão e da sombra embaixo do gato; rim = cor (r, g, b) e força do contorno de luz.
 const CASAS = {
-  tarde: { foto: FOTO, satura: 1.15, cam: { W: 1672, H: 941, fov: 34, horiz: .64, pe: [.47, .79], alto: .42 },   // v110: mais para trás, perto da luz da janela
+  tarde: { foto: FOTO, satura: 1.07, cam: { W: 1672, H: 941, fov: 34, horiz: .64, pe: [.47, .79], alto: .42 },   // v110: mais para trás, perto da luz da janela
     // v114: contorno da cama refeito em cima da foto (o da v113 deixava fiapo da manta na parede), com ~3 px de folga para fora; v115: cama a 98% (a 70% parecia sair do chão)
     CH: 690, cama: [[-500, -500], [338, -500], [338, 0], [403, 50], [473, 100], [515, 150], [549, 200], [569, 240], [583, 270], [591, 320], [592, 400], [583, 450], [577, 500], [572, 550], [566, 600], [555, 615], [501, 615], [501, 689], [341, 689], [335, 577], [-500, 577]], kCama: .98,
     cadeira: [[1556, -500], [2172, -500], [2172, 705], [1535, 705], [1548, 455], [1497, 432], [1508, 300], [1540, 150], [1556, 0]], kCadeira: .85,
@@ -4507,7 +4507,7 @@ function aposSync() { if (!armarioEl) return; numCaderno(); esperaColar(); }
 function numCaderno() {
   let n = 0; try { n = cadMem?.length || 0; } catch { }   // o cadMem (61-caderno) ainda não existe na 1ª vez
   const el = document.querySelector('#cadernoBtn .num');
-  if (el) { el.hidden = !n; el.textContent = n; }
+  if (el) { el.hidden = true; el.textContent = n; }   // v242 (pedido do Gabriel): sem o número de toscos no botão
 }
 // "colar no caderno": a pessoa mexeu no gato e ficou ~6 s sem mexer; uma vez para cada gato (código e nome), e não se ele já está colado
 var colarOferecidos = new Set(), colarT = 0;
