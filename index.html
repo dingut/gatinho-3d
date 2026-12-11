@@ -200,13 +200,6 @@ body.so-gato #barra{justify-content:flex-end}
    embaixo do gato. O armário (claro e redondo, a pedra do dado da v220) esconde os três e abre a faixa da v219 (abas, partes, opções), com uma alça
    para fechar. No topo, à direita: fliperama (alavanca), moedas e ☰. O computador não muda. */
 #armarioBtn,#fechaArm,.vai-lugar,#jogoBtn .alav,#cadernoBtn .num{display:none}
-/* v235 (pedido do Daniel): setas dos cômodos nas laterais, no meio da altura da tela, perto das bordas. No quarto do computador ficam por dentro
-   das abas (esquerda) e do painel (direita). Somem no só o gato, com o armário aberto e com uma tela por cima. */
-.seta-comodo{position:fixed;top:50%;z-index:4;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;padding:0;border-radius:var(--seixo);background:var(--vidro);border:1px solid var(--linha);color:var(--claro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;zoom:var(--ui,1);-webkit-tap-highlight-color:transparent}
-.seta-comodo[hidden],body:is(.so-gato,.armario) .seta-comodo,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) .seta-comodo{display:none}
-.seta-comodo svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.seta-comodo:active{transform:scale(.9)}
-#setaEsq{left:12px}#setaDir{right:12px}
 @media(max-width:820px){
   #barra>#somBtn,#barra>#jogoBtn{display:none!important}   /* v223: o fliperama é a seta da esquerda */
   #jogoBtn .ctrl{display:none}#jogoBtn .alav{display:block}#jogoBtn .alav circle{stroke:none}
@@ -222,7 +215,7 @@ body.so-gato #barra{justify-content:flex-end}
   #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   body.armario :is(#armarioBtn,#barra>#cadernoBtn,#pedirBtn,.vai-lugar){display:none!important}
   body.armario #provando{bottom:calc(var(--faixa) + 48px)}
-  body:is(.so-gato,:not([data-lugar=quarto])) :is(#armarioBtn,#fechaArm,#barra>#cadernoBtn,#barra>#sortear){display:none!important}
+  body:is(.so-gato,:not(.comodo)) :is(#armarioBtn,#fechaArm,#barra>#cadernoBtn,#barra>#sortear){display:none!important}
   /* v222 (pedido do Gabriel): o dado só aparece com o armário aberto, em cima da faixa, à direita (sorteia tudo) */
   #barra>#sortear{display:none}
   body.armario #barra>#sortear{display:grid;position:fixed;right:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -231,10 +224,10 @@ body.so-gato #barra{justify-content:flex-end}
      na lojinha e no fliperama o meio vira o gatinho e o lugar de agora fica aceso. Lá o menu é o pé da caixa, na cor dela (papelão / vidro). */
   .vai-lugar{display:grid;place-items:center;position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));z-index:8;width:52px;height:52px;padding:0;zoom:var(--ui,1);border:0;border-radius:var(--seixo);background:none;color:var(--claro);-webkit-tap-highlight-color:transparent}
   .vai-lugar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  body[data-lugar=quarto] .vai-lugar{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+  body.comodo .vai-lugar{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
   #vai-fliper{right:calc(50% + 44px)}#vai-loja{left:calc(50% + 44px)}#vai-quarto{left:calc(50% - 26px)}
   body[data-lugar=cozinha] .vai-lugar{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}   /* v235: na cozinha o menu de baixo fica sobre a foto, como no quarto */
-  body[data-lugar=quarto] #vai-quarto{display:none}
+  body.comodo #vai-quarto{display:none}   /* v254: nos cômodos a volta ao quarto é a roda */
   .vai-lugar:active{transform:scale(.9)}
   body[data-lugar=fliper] #vai-fliper,body[data-lugar=fliper] #vai-quarto:active{background:var(--claro);color:var(--escuro)}
   body[data-lugar=loja] .vai-lugar{color:#3a2a1e}body[data-lugar=loja] #vai-loja{background:#3a2a1e;color:#f3e6cc}
@@ -254,27 +247,71 @@ body.so-gato #barra{justify-content:flex-end}
   body.armario #armarioBtn{display:none}
   body.armario #fechaArm{display:grid;place-items:center;position:fixed;left:calc(50% - 30px);bottom:24px;z-index:3;width:60px;height:30px;padding:0;color:var(--claro);background:var(--vidro-forte);border:1px solid var(--linha);border-radius:18px 20px 16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
   #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  body:is(.so-gato,:not([data-lugar=quarto])) :is(#armarioBtn,#fechaArm){display:none!important}
+  body:is(.so-gato,:not(.comodo)) :is(#armarioBtn,#fechaArm){display:none!important}
 }
-/* v249: a cozinha: botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
-#comer{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-#comer[hidden],body:is(.so-gato,.armario) #comer,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) #comer{display:none}
-#comer .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
-#comer .dar:active{transform:scale(.9)}
-#comer .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} #comer .dar svg .f{fill:currentColor;stroke:none}
-#comer .dar.cheia svg{opacity:.5}
-#comer .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
+/* v253 (pedido do Gabriel): a roda de cômodos (js/55-roda). O centro dela é o meio do armário (64 px, a 18 px do chão no celular e 24 no computador).
+   Ícones de traço, sem cor de destaque. Some no só o gato, com o armário aberto e com uma tela por cima.
+   v254: raio 70 (passa pelo fliperama e pela lojinha) e três desenhos em #roda[data-d]: pontos, telefone e vidro. */
+#roda{position:fixed;left:50%;bottom:calc(50px + env(safe-area-inset-bottom));z-index:2;width:0;height:0;zoom:var(--ui,1)}
+@media(min-width:821px){#roda{bottom:56px}}
+#roda[hidden],body:is(.so-gato,.armario) #roda,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) #roda{display:none}
+.roda-arco{position:absolute;left:-130px;top:-130px;width:260px;height:140px;overflow:visible;pointer-events:none;color:var(--claro)}
+.roda-trilho{fill:none;stroke:currentColor;stroke-opacity:.3;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1 7}
+.roda-pega{fill:none;stroke:transparent;stroke-width:46;pointer-events:stroke;cursor:grab;touch-action:none}
+.roda-item{position:absolute;left:0;top:0;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;color:var(--claro);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.roda-item svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.roda-item.agora::after{content:'';position:absolute;left:50%;bottom:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.roda-disco,.roda-trava,.roda-lua{display:none}
+/* telefone: disco claro de traço fino, furos que giram, a trava em cima do furo de agora */
+#roda[data-d=telefone] .roda-trilho{display:none}
+#roda[data-d=telefone] :is(.roda-disco,.roda-trava){display:inline}
+.roda-disco circle{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.3}
+.roda-disco .roda-anel{fill:currentColor;fill-opacity:.08;stroke-opacity:.5}
+.roda-disco .roda-miolo{fill:var(--escuro);fill-opacity:.25;stroke-opacity:.5}
+.roda-trava{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#roda[data-d=telefone] .roda-item{filter:none}
+#roda[data-d=telefone] .roda-item.agora::after{display:none}
+/* vidro: meia-lua de vidro atrás; o de agora num seixo claro com o ícone escuro */
+#roda[data-d=vidro] .roda-trilho{display:none}
+#roda[data-d=vidro] .roda-lua{display:block;position:absolute;left:-98px;top:-98px;width:196px;height:calc(148px + env(safe-area-inset-bottom));border-radius:98px 98px 0 0;background:var(--vidro);border:1px solid var(--linha);border-bottom:0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}
+#roda[data-d=vidro] .roda-item{filter:none}
+#roda[data-d=vidro] .roda-item.agora{background:var(--claro);color:var(--escuro)}
+#roda[data-d=vidro] .roda-item.agora::after{display:none}
+/* v249: a cozinha (v255: e a barra do banheiro, #banho): botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
+:is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:is(#comer,#banho)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho){display:none}
+:is(#comer,#banho) .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#comer,#banho) .dar:active{transform:scale(.9)}
+:is(#comer,#banho) .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho) .dar svg .f{fill:currentColor;stroke:none}
+:is(#comer,#banho) .dar.cheia svg{opacity:.5}
+:is(#comer,#banho) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
 @keyframes pede{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
-#comer .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-#comer .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
-#comer .dar.pede .nivel b{background:#e0866f}
+:is(#comer,#banho) .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+:is(#comer,#banho) .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
+:is(#comer,#banho) .dar.pede .nivel b{background:#e0866f}
 .balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 .balao-tigela[hidden]{display:none}
 .balao-tigela b{font-weight:400;font-size:26px}
 .balao-tigela small{display:block;margin-top:3px;font:13px system-ui,sans-serif;opacity:.7}
 .balao-tigela::after{content:'';position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-8px;background:#fbf4e4;border:solid #2c1d10;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);border-radius:0 0 4px 0}
 .balao-tigela.pula{animation:balao .28s ease-out}
-@media (max-width:820px){#comer{top:calc(12px + env(safe-area-inset-top));bottom:auto}}   /* celular: em cima (embaixo o gato e os botões dos lugares não deixam espaço) */
+/* v254 (pedido do Gabriel: nos cômodos o HUD fica todo): o armário e a roda ocupam o meio de baixo e o topo tem nome, moedas e ☰. No computador
+   os botões de comer (e os do banheiro, #banho) vão para o canto de baixo à esquerda; no celular, logo abaixo do nome. */
+@media (min-width:821px){:is(#comer,#banho){left:24px;bottom:24px;transform:none}}
+@media (max-width:820px){:is(#comer,#banho){top:calc(118px + env(safe-area-inset-top));bottom:auto;left:16px;transform:none}}
+/* v255: o banheiro: a esponja que segue o dedo, as bolhas de sabão e o +3 das bolinhas da caixinha (a barra #banho usa o estilo da cozinha) */
+.esponja{position:fixed;z-index:5;width:66px;height:52px;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.esponja[hidden]{display:none}
+.esponja svg{width:100%;height:100%}
+.esponja.esfrega{animation:esfrega .22s ease-in-out infinite alternate}
+@keyframes esfrega{from{transform:translate(-50%,-50%) rotate(-18deg) scale(.95)}to{transform:translate(-50%,-50%) rotate(-4deg) scale(1.02)}}
+body.com-esponja canvas{cursor:none}
+#banho .dar.ativa{background:rgba(255,255,255,.16)}
+.bolha{position:fixed;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.22) 28%,rgba(185,225,255,.16) 62%,rgba(255,255,255,.75) 100%);animation:bolha 1.2s ease-out forwards}
+@keyframes bolha{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{opacity:1}82%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% - 60px)) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 68px)) scale(1.4)}}
+.ganhou{position:fixed;z-index:5;transform:translate(-50%,-100%);font:400 34px Bristol,serif;color:#ffd84a;text-shadow:0 2px 0 #2c1d10,0 0 10px rgba(0,0,0,.4);pointer-events:none;animation:ganhou 1.2s ease-out forwards}
+@keyframes ganhou{from{opacity:1;transform:translate(-50%,-100%)}to{opacity:0;transform:translate(-50%,-260%)}}
+@media (prefers-reduced-motion:reduce){.esponja.esfrega{animation:none}}
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
 #jogo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(12,9,8,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
@@ -432,7 +469,7 @@ body.so-gato #barra{justify-content:flex-end}
 #provando button{display:flex;align-items:center;gap:5px;padding:7px 12px;border:2px solid #3a2a1e;border-radius:20px;background:none;color:#3a2a1e;font:600 15px system-ui,sans-serif;cursor:pointer}
 #provando button.forte{background:#3a2a1e;color:#f3e6cc}#provando svg{width:16px;height:16px}
 @media(max-width:820px){#provando{bottom:calc(var(--faixa) + 16px);gap:8px;padding:8px 10px 8px 26px}#provando .t b{font-size:20px}#provando button{padding:6px 10px;font-size:14px}}
-body:not([data-lugar=quarto]) :is(#provando,#barra,#abas,#painel,#oficina,#menu){visibility:hidden}   /* v229: fora do quarto (lojinha, fliperama e os lugares novos) a interface do gerador sai de baixo */
+body:not(.comodo) :is(#provando,#barra,#abas,#painel,#oficina,#menu){visibility:hidden}   /* v229: fora do quarto (lojinha, fliperama e os lugares novos) a interface do gerador sai de baixo; v254: os cômodos (cozinha...) ficam com ela */
 #lojinha{justify-items:start}
 /* v236/v237 (pedido do Gabriel): ambiente da casa. Computador: botão no topo (ao lado das moedas) e a escolha embaixo dele. Celular: botão
    dentro do armário, do lado oposto ao dado, e a escolha no lugar da faixa (abas e painel). Cartões grandes com o nome em cima da foto. */
@@ -472,7 +509,7 @@ body:not([data-lugar=quarto]) #ambBtn,body.so-gato #ambBtn,#ambArm{display:none}
 #pedirBtn .caixa{display:none}
 /* v220 (pedido do Gabriel): no celular o pedir é a caixinha de papelão do tosco, redonda; v221: embaixo, à direita do armário */
 @media(max-width:820px){#pedirBtn{right:16px;bottom:calc(22px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#c9a273;color:#2c1d10;border:0;box-shadow:0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}#pedirBtn:hover{background:#c9a273}#pedirBtn .zap,#pedirBtn .pal{display:none}#pedirBtn .caixa{display:block;width:28px;height:28px}}
-body.so-gato #pedirBtn,body:not([data-lugar=quarto]) #pedirBtn,body:has(#caderno:not([hidden]),#lojinha:not([hidden]),#fliperama:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden])) #pedirBtn{display:none}
+body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden]),#lojinha:not([hidden]),#fliperama:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden])) #pedirBtn{display:none}
 #comanda,#pedidoAviso{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(28,18,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#2a1d14;animation:cadAbre .22s ease-out}
 #comanda[hidden],#pedidoAviso[hidden]{display:none}
 #comanda .bloco,#pedidoAviso .bloco{position:relative;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:30px 24px 20px;background:#fbf8f1;border-radius:2px 2px 10px 12px;box-shadow:0 18px 50px rgba(0,0,0,.4);transform:rotate(-.6deg);
@@ -2721,7 +2758,7 @@ const FOTO_LOJA = 'img/loja-vovo-82b8d72c.webp';   // v185: a loja da vovó (loj
 const FOTO_FLIPER = 'img/fliperama-6dc70840.webp';   // v203: o fliperama à noite (foto do Gabriel, referencias/fundo-fliperama.webp, 1672 × 941)
 // v182: dois quartos, a tarde de sempre e o quarto à noite (lojinha); cada um com foto, câmera, contornos da paralaxe e luzes.
 // cam: tamanho, abertura (graus), horizonte e pé do gato (fração da foto, de cima), altura do gato (fração da altura da foto).
-// CH: linha do chão com a parede (px). cama/cadeira: contornos (px; 500 de sobra além da borda) das peças da frente e a distância delas (k: 0 câmera, 1 parede).
+// CH: linha do chão com a parede (px). cama/cadeira: contornos (px; 500 de sobra além da borda; até 24 pontos, o limite da parede em 32-paralaxe) das peças da frente e a distância delas (k: 0 câmera, 1 parede).
 // luz: key = luz com sombra (cor, força) e dir (de onde vem); frente = luz sem sombra (cor, força) e fPos (em tamanhos do gato); hemi (céu, chão, força);
 // satura = cor da foto (1 = como veio; v240: a tarde um pouco mais viva, pedido do Gabriel; v242: 1,15 ficou forte demais, 1,07). env = reflexo do ambiente; sombra e contato = cor da sombra no chão e da sombra embaixo do gato; rim = cor (r, g, b) e força do contorno de luz.
 const CASAS = {
@@ -2742,6 +2779,13 @@ const CASAS = {
     CH: 735, cama: [[-500, -500], [238, -500], [238, 0], [265, 100], [291, 200], [305, 300], [321, 400], [333, 500], [343, 600], [349, 640], [338, 668], [292, 693], [246, 724], [226, 716], [215, 702], [215, 1441], [-500, 1441]], kCama: .45,
     cadeira: [[1425, 1441], [1419, 941], [1417, 790], [1422, 640], [1433, 568], [1453, 507], [1484, 455], [1524, 420], [1576, 397], [1628, 385], [1672, 380], [2172, 377], [2172, 1441]], kCadeira: .4,
     luz: { key: [0xffe2b0, 3.4], dir: [-.5, .55, -.7], frente: [0xfff2dc, 1.3], fPos: [.4, .5, 1], hemi: [0xd6e6ff, 0x7a5a3c, .9], env: .3, sombraLonga: 1.4, sombra: 0x26303e, contato: 0x241e1a, rim: [[1, .93, .72], 4] } },
+  // v255 (fase A, pedido do Daniel): o banheiro no fim da tarde (referencias/fundo-banheiro.webp, ChatGPT). Horizonte medido pelas fileiras do ladrilho (~58%):
+  // câmera mais alta que a da cozinha, o chão é o quarto de baixo. Pé do gato no ladrilho, um pouco à direita da pia (a coluna não fica atrás dele).
+  // cama = banheira de pés e cortina (esquerda); cadeira = cesto de vime com a toalha (canto de baixo à direita). Luz: sol dourado pelos vitrôs do fundo.
+  banheiro: { foto: 'img/banheiro-fb33feb6.webp', cam: { W: 1672, H: 941, fov: 34, horiz: .585, pe: [.53, .87], alto: .4 },
+    CH: 725, cama: [[-500, -500], [172, -500], [172, 0], [168, 380], [175, 435], [200, 455], [240, 480], [265, 505], [274, 525], [266, 545], [240, 556], [225, 600], [205, 650], [188, 700], [165, 750], [152, 780], [164, 845], [158, 882], [110, 886], [88, 870], [60, 822], [0, 808], [-500, 808]], kCama: .45,
+    cadeira: [[1482, 1441], [1482, 941], [1480, 851], [1455, 835], [1452, 790], [1467, 740], [1482, 700], [1502, 650], [1542, 610], [1612, 585], [1672, 590], [2172, 590], [2172, 1441]], kCadeira: .35,
+    luz: { key: [0xffc27a, 3.3], dir: [.35, .7, -.65], frente: [0xffe2b8, 1.1], fPos: [-.3, .5, 1], hemi: [0xffd9a8, 0x7a4e2a, .9], env: .3, sombraLonga: 1.6, sombra: 0x3a2412, contato: 0x2a1a10, rim: [[1, .78, .45], 5] } },
 };
 // v185 (pedido do Gabriel): a loja da vovó, fundo da lojinha. Mesma ideia do quarto, com câmera própria (sem gato): altura 1, 34°, horizonte a 60%.
 // cama = balcão com a vovó, a planta, a caixa registradora, o gatinho da sorte e a almofada; cadeira = caixote de novelos e estante vermelha da frente.
@@ -2920,7 +2964,7 @@ function modo() {
 function livre() {   // [esquerda, direita, em cima, embaixo], em px do palco
   if (tela) return [0, 0, tela.cima, tela.baixo];   // v129: quadro de stories (imagem de compartilhar)
   if (document.body.classList.contains('so-gato')) return [0, 0, 0, 0];
-  if (document.body.dataset.lugar && document.body.dataset.lugar !== 'quarto') return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 86 : 0];   // v235: num lugar com o gato fora do quarto (cozinha) não há abas nem painel; no celular só os botões dos lugares embaixo
+  if (document.body.dataset.lugar && !document.body.classList.contains('comodo')) return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 86 : 0];   // v235: num lugar com o gato fora do quarto (cozinha) não há abas nem painel; no celular só os botões dos lugares embaixo (v254: os cômodos, como a cozinha, agora vão pelo caminho do quarto)
   const a = document.getElementById('abas').getBoundingClientRect(), p = document.getElementById('painel').getBoundingClientRect();
   if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById(document.body.classList.contains('armario') ? 'fechaArm' : 'armarioBtn').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v221: acima da alça do armário aberto, ou dos três botões de baixo (fechado); v220: dado (a fileira e os botões de baixo)
   if (!document.body.classList.contains('armario')) return [0, 0, 0, Math.max(0, innerHeight - document.getElementById('armarioBtn').getBoundingClientRect().top + 6)];   // v243: no computador, abas e painel só montando
@@ -3112,10 +3156,10 @@ const lugares = {
     telas.fechaTodas();
     if (lugares.atual !== L) {
       lugares.atual?.aoFechar?.();
-      lugares.atual = L; document.body.dataset.lugar = id;
+      lugares.atual = L; document.body.dataset.lugar = id; document.body.classList.toggle('comodo', !!L.casa);   // v254: nos cômodos (com o gato) o HUD fica todo
       musica.lugar(L.musica || null); lugares.recasa();
     }
-    L.aoAbrir?.(op); poeSetas(); dirty = true;
+    L.aoAbrir?.(op); poeRoda(); dirty = true;
   },
   recasa() {   // também a cada compra (evento carteira, 71)
     const nome = L => typeof L.casa === 'function' ? L.casa() : L.casa, q = LUGARES[0];
@@ -3125,8 +3169,8 @@ const lugares = {
 };
 function lugar(L) {
   LUGARES.push(L);
-  if (!lugares.atual) { lugares.atual = L; document.body.dataset.lugar = L.id; }   // o primeiro (o quarto) é onde a página abre; nada roda ao carregar
-  poeSetas();
+  if (!lugares.atual) { lugares.atual = L; document.body.dataset.lugar = L.id; document.body.classList.toggle('comodo', !!L.casa); }   // o primeiro (o quarto) é onde a página abre; nada roda ao carregar
+  poeRoda();
   if (L.botao === false) return L;
   const b = document.createElement('button'); b.id = 'vai-' + L.id; b.className = 'vai-lugar'; b.dataset.l = L.id; b.title = L.nome; b.setAttribute('aria-label', L.rotulo); b.innerHTML = L.icone;
   b.addEventListener('click', () => { if (lugares.atual !== L) lugares.vai(L.id); });
@@ -3134,17 +3178,11 @@ function lugar(L) {
   (depois || document.getElementById('fechaArm')).before(b);
   return L;
 }
-// v235 (pedido do Daniel): setas nas laterais, no meio da altura da tela, levam ao cômodo vizinho (quarto · cozinha · banheiro…), sem dar a volta
+// v253 (pedido do Gabriel): a roda de cômodos (js/55-roda) tomou o lugar das setas das laterais da v235. Até ela existir, poeRoda não faz nada.
 const comodos = () => LUGARES.filter(l => l.casa).sort((a, b) => a.ordem - b.ordem);
-const vizinho = d => { const c = comodos(), i = c.indexOf(lugares.atual); return i < 0 ? null : c[i + d] || null; };
-const setas = [-1, 1].map(d => {
-  const b = document.createElement('button'); b.className = 'seta-comodo'; b.id = d < 0 ? 'setaEsq' : 'setaDir'; b.hidden = true;
-  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (d < 0 ? 'M14.5 5 7.5 12l7 7' : 'M9.5 5l7 7-7 7') + '"/></svg>';
-  b.addEventListener('click', () => { const v = vizinho(d); if (v) lugares.vai(v.id); });
-  document.body.append(b); return b;
-});
-function poeSetas() { setas.forEach((b, k) => { const v = vizinho(k ? 1 : -1); b.hidden = !v; if (v) { b.title = v.nome; b.setAttribute('aria-label', v.rotulo); } }); }
+let poeRoda = () => {};
 lugar({ id: 'quarto', nome: 'Quarto', rotulo: 'Voltar ao quarto', ordem: 2, casa: () => ambienteCasa(),   // v236: o ambiente escolhido no botão do topo (63-ambiente)
+  iconeRoda: '<svg viewBox="0 0 24 24"><path d="M3 18.5V7.5M3 14h18v4.5M21 14v-2.6a2.4 2.4 0 0 0-2.4-2.4H11v5"/><circle cx="7" cy="11.4" r="1.9"/></svg>',   // v253: cama, na roda
  
   icone: '<svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M4.2 9.2 5 2.8l4.6 3.6c1.5-.4 3.3-.4 4.8 0L19 2.8l.8 6.4c.8 1.3 1.2 2.8 1.2 4.4 0 4.4-4 7.6-9 7.6s-9-3.2-9-7.6c0-1.6.4-3.1 1.2-4.4z"/></g></svg>' });
 addEventListener('keydown', e => {   // sem tela por cima, o Esc fora do quarto volta ao quarto (no quarto segue para a oficina e o só o gato, 52-painel)
@@ -3190,6 +3228,176 @@ function fazPersonagem(P) {
 /* ---------- v231 (fase 4): jogos do fliperama ---------- */
 const JOGOS = [];
 const jogo = j => { JOGOS.push(j); return j; };
+/* ---------- v235 (fase A do roteiro, pedido do Daniel): a cozinha, com o gato (casa em CASAS, 31-casas). ---------- */
+// Sem botão embaixo: entra pela roda de cômodos (v253, js/55-roda; antes, a seta da direita do quarto).
+lugar({ id: 'cozinha', nome: 'Cozinha', rotulo: 'Ir para a cozinha', ordem: 4, casa: 'cozinha', botao: false,
+  iconeRoda: '<svg viewBox="0 0 24 24"><path d="M4 10.5h16M5.2 10.5l.9 7.4a1.6 1.6 0 0 0 1.6 1.4h8.6a1.6 1.6 0 0 0 1.6-1.4l.9-7.4M9.5 7.2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2M2.5 10.5h1.5M20 10.5h1.5"/></svg>',   // v253: panela, na roda
+  aoAbrir: () => comer.mostra(), aoFechar: () => comer.esconde() });
+
+/* ---------- v249 (pedido do Daniel): fome e sede. A tigela de ração e o bebedouro ficam no chão, dos lados do gato
+   (v250: em 3D de massinha, ver abaixo). Pôr ração ou água enche a tigela,
+   e um balão em cima dela diz quanto tempo dura. A tigela esvazia com o tempo (o gato come); vazia, a fome (ou a sede) do gato sobe.
+   Tudo guardado no aparelho, pela hora: fechar o site não para o relógio.
+   Comida nova (peixe, atum...): uma linha em COMIDAS (dura = horas na tigela) e, se quiser, a cor dos grãos; o botão sai da lista. ---------- */
+const HORA = 36e5;
+const relogio = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+// o balão creme que segue uma coisa da cena (tigela, caixinha, gato) enquanto aparece; ponto(k) = [x, y] na tela. v255: o banheiro usa o mesmo
+function fazBalao(lugarId, ponto) {
+  const bal = Object.assign(document.createElement('p'), { className: 'balao-tigela', hidden: true }); bal.setAttribute('aria-live', 'polite'); document.body.append(bal);
+  let quem = null, ate = 0;
+  function segue() {
+    if (quem === null) return;
+    if (performance.now() > ate || document.body.dataset.lugar !== lugarId) return balao();
+    const [x, y] = ponto(quem), m = bal.offsetWidth / 2 + 8; bal.style.left = Math.min(innerWidth - m, Math.max(m, x)) + 'px'; bal.style.top = y + 'px'; requestAnimationFrame(segue);
+  }
+  function balao(k, txt, seg = 3.5) {
+    if (!k) { bal.hidden = true; quem = null; return; }
+    bal.innerHTML = txt; bal.hidden = false; bal.classList.remove('pula'); void bal.offsetWidth; bal.classList.add('pula');
+    quem = k; ate = performance.now() + seg * 1e3; segue();
+  }
+  return balao;
+}
+const COMIDAS = [
+  { id: 'racao', nome: 'Ração', tigela: 'comida', dura: 8,
+    icone: '<svg viewBox="0 0 24 24"><path d="M3.5 12.5h17c0 4.4-3.8 7.5-8.5 7.5s-8.5-3.1-8.5-7.5z"/><circle class="f" cx="8.5" cy="10" r="1.7"/><circle class="f" cx="12" cy="8.6" r="1.7"/><circle class="f" cx="15.5" cy="10" r="1.7"/><circle class="f" cx="10.3" cy="5.6" r="1.5"/><circle class="f" cx="13.8" cy="5.8" r="1.4"/></svg>' },
+  { id: 'agua', nome: 'Água', tigela: 'agua', dura: 12,
+    icone: '<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7.4 6 10.6a6 6 0 0 1-12 0C6 10.9 9 7.5 12 3.5z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.4 2.6"/></svg>' },
+];
+// fome (comida) e sede (água): 0 = satisfeito; sobe de 0 a 1 em `sobe` horas depois que a tigela esvazia
+const TIGELAS = { comida: { sobe: 16, barra: 'Fome' }, agua: { sobe: 10, barra: 'Sede' } };
+const comer = (() => {
+  const CHAVE = 'tosco-comer', agora = () => Date.now();
+  // guardado: { comida: { id, t }, agua: { id, t } } (t = quando encheu). Primeira vez: tigelas vazias e o gato com um pouco de fome
+  const st = (() => { try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s?.comida && s?.agua) return s; } catch {}
+    return { comida: { id: 'racao', t: agora() - 14 * HORA }, agua: { id: 'agua', t: agora() - 15 * HORA } }; })();
+  const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
+  const comida = id => COMIDAS.find(c => c.id === id);
+  const resta = k => { const c = comida(st[k].id); return Math.max(0, 1 - (agora() - st[k].t) / (c.dura * HORA)); };   // quanto tem na tigela (1 = cheia)
+  const nivel = k => { const c = comida(st[k].id), fim = st[k].t + c.dura * HORA; return Math.min(1, Math.max(0, (agora() - fim) / (TIGELAS[k].sobe * HORA))); };   // fome ou sede
+
+  // ---- v250 (pedido do Daniel: "3D como o gato e o rato"): a tigela de ração e o bebedouro são massinha pelo motor dos toscos, como o ratinho
+  // (43-ratinho): mesma luz, sombra e câmera do gato, então a perspectiva bate com o chão sozinha. Medidas num gato de 50 (como o ratinho).
+  // A ração é um montinho de grãos que baixa até o fundo da tigela conforme o gato come (a borda esconde o fim); a água fica na garrafa de cabeça para baixo
+  // do bebedouro (vidro), e o nível desce aos poucos. Feitos só na primeira vez que a cozinha abre (a malha demora um pouco).
+  const g = new THREE.Group(); g.visible = false; scene.add(g); CASAS.cozinha.coisas = g;
+  const C = (h) => new THREE.Color(h), CREME = C(0xe8d6b5), AZUL = C(0x41598c), ROSA = C(0xe3a0a0), BRANCO = C(0xf6efe6), GRAO = C(0x8a5328);
+  const rev = (x, z) => Math.hypot(x, z);
+  const pinta = (geo, f) => { const P = geo.attributes.position.array, cor = new Float32Array(P.length), c = new THREE.Color();
+    for (let i = 0; i < P.length; i += 3) { f(P[i], P[i + 1], P[i + 2], c); cor.set([c.r, c.g, c.b], i); } geo.setAttribute('color', new THREE.BufferAttribute(cor, 3)); return geo; };
+  const massa = (geo, rough = .6) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: 0 })); m.castShadow = m.receiveShadow = true; return m; };
+  // tigela: parede baixa e inclinada, borda gorda, duas orelhinhas atrás; peixinho azul pintado na frente
+  const TG = { R: 10, H: 6, fundo: 1.4 };
+  const tigela = (x, y, z) => {
+    const r = rev(x, z), ro = TG.R - 1.2 + y * .25, ri = ro - 1.5;
+    let d = smax(smax(r - ro, -y, .8), y - TG.H, 1.2);
+    d = smax(d, -smax(r - ri, TG.fundo - y, .8), .9);
+    for (const s of [-1, 1]) d = smin(d, sdCone(x, y, z, [s * 4.6, TG.H - .6, -7.6], [s * 5.4, TG.H + 2.6, -8.3], 1.6, .35), .7);   // orelhinhas
+    return d < 1 ? d + .04 * hammer(x, y, z, 1.1) : d;
+  };
+  const peixe = (x, y) => { const u = x, v = y - 2.9; if ((u / 2.4) ** 2 + (v / 1.25) ** 2 < 1) return Math.hypot(u + 1.1, v - .25) < .38 ? 'o' : 'p'; if (u > 2 && u < 3.6 && Math.abs(v) < (u - 2) * .85) return 'p'; return null; };
+  const fazTigela = () => massa(pinta(mesh(tigela, { min: { x: -12, y: -1, z: -12 }, max: { x: 12, y: 10, z: 12 } }, .22), (x, y, z, c) => {
+    c.copy(CREME); if (y > TG.H - 1.3 || (z < -6.5 && y > TG.H)) c.copy(AZUL);
+    if (z < -6.5 && y > TG.H + .6 && Math.abs(Math.abs(x) - 5) < .7 && z > -8.2) c.copy(ROSA);   // dentro da orelha
+    const p = z > 5 && y < TG.H - 1.5 && peixe(x, y); if (p) c.copy(p === 'o' ? CREME : AZUL);
+  }), .5);
+  // ração: grãos (bolinhas achatadas) num montinho; a base fica no fundo da tigela e o alto passa da borda
+  const GRAOS = (() => { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, out = [];
+    for (let i = 0; i < 70; i++) { const a = rnd() * 6.283, q = Math.sqrt(rnd()) * 7.2, alto = 3.4 * (1 - (q / 7.4) ** 2); out.push([Math.cos(a) * q, TG.H - .6 + alto * rnd() ** .5, Math.sin(a) * q, rnd()]); } return out; })();
+  const racao = (x, y, z) => {
+    const dome = sdEll(x, y - TG.fundo, z, 7.6, TG.H + 2.4 - TG.fundo, 7.6); if (dome > 1.6) return dome;
+    let d = dome + .5; for (const [a, b, c] of GRAOS) d = Math.min(d, sdEll(x - a, y - b, z - c, 1.05, .75, 1.05)); return d;
+  };
+  const fazRacao = () => massa(pinta(mesh(racao, { min: { x: -9, y: 0, z: -9 }, max: { x: 9, y: 11, z: 9 } }, .2).translate(0, -TG.fundo, 0), (x, y, z, c) => { c.copy(GRAO).multiplyScalar(.7 + .45 * Math.abs(Math.sin(x * 3.1 + z * 2.3 + y * 1.7))); }), .75);
+  // bebedouro: pratinho com um colar no meio, onde entra a garrafa de cabeça para baixo (vidro); a água fica na garrafa
+  const BB = { R: 8.4, H: 3.6, gy: 1.6, gr: 4.6, gc: 13 };   // gy: onde o gargalo começa; gr, gc: raio e altura do corpo da garrafa
+  const prato = (x, y, z) => {
+    const r = rev(x, z); let d = smax(smax(r - BB.R - y * .2, -y, .8), y - BB.H, 1);
+    d = smax(d, -smax(r - BB.R + 1.4 - y * .2, 1 - y, .6), .8);
+    d = smin(d, smax(smax(rev(x, z) - 2.6, -y, .5), y - BB.H - 1.2, .6), .8);   // colar do gargalo
+    return d < 1 ? d + .04 * hammer(x, y, z, 1.1) : d;
+  };
+  const fazPrato = () => massa(pinta(mesh(prato, { min: { x: -10, y: -1, z: -10 }, max: { x: 10, y: 6, z: 10 } }, .22), (x, y, z, c) => {
+    c.copy(AZUL); if (y > BB.H - .9 && rev(x, z) > 3.4) c.copy(CREME);
+    if (z > 5 && y < BB.H - 1) { const u = x, v = y - 1.6; if ((u / .85) ** 2 + ((v + .2) / .8) ** 2 < 1 || (Math.abs(u) < .85 * (1.4 - v) / 1.4 && v > 0 && v < 1.4)) c.copy(BRANCO); }   // gotinha branca
+  }), .45);
+  const ombro = BB.gy + 3.4, topo = ombro + BB.gc;
+  const garrafa = new THREE.Mesh(new THREE.LatheGeometry([[0, BB.gy], [1.5, BB.gy], [1.5, BB.gy + 2.2], [BB.gr, ombro], [BB.gr, topo - 1.8], [BB.gr - 1.2, topo - .2], [0, topo]].map(([r, y]) => new THREE.Vector2(r, y)), 28),
+    new THREE.MeshStandardMaterial({ color: 0xe6f4ff, transparent: true, opacity: .2, roughness: .08, metalness: 0, depthWrite: false }));
+  garrafa.renderOrder = 4;
+  const agua = new THREE.Mesh(new THREE.CylinderGeometry(BB.gr - .35, BB.gr - .35, 1, 28), new THREE.MeshStandardMaterial({ color: 0x3d8fc8, transparent: true, opacity: .72, roughness: .1, depthWrite: false }));
+  agua.geometry.translate(0, .5, 0); agua.renderOrder = 3;
+  const gargalo = new THREE.Mesh(new THREE.CylinderGeometry(1.2, BB.gr - .35, ombro - BB.gy, 20), agua.material); gargalo.position.y = (BB.gy + ombro) / 2; gargalo.renderOrder = 3;
+  const pecas = {
+    comida: { k: 'comida', lado: 1, raio: TG.R, alto: TG.H + 3, g: new THREE.Group() },
+    agua: { k: 'agua', lado: -1, raio: BB.R, alto: topo, g: new THREE.Group() },
+  };
+  let feito = false;
+  const faz = () => {   // a primeira vez que a cozinha abre
+    feito = true;
+    const r = fazRacao(); pecas.comida.cheio = r; pecas.comida.g.add(fazTigela(), r);
+    pecas.agua.g.add(fazPrato(), gargalo, agua, garrafa);
+    for (const p of Object.values(pecas)) { p.g.traverse(o => { o.userData.k = p.k; }); g.add(p.g); }
+  };
+  function arruma() {   // casaCam chama (o gato mudou de tamanho, ou a tigela mudou)
+    if (!lastSize || casaNome !== 'cozinha') return;
+    if (!feito) faz();
+    const h = lastSize.y, s = h / 50, cel = matchMedia('(max-width: 820px)').matches;   // celular: a tela é estreita, as tigelas encostam no gato (a ração na frente, a água atrás)
+    for (const p of Object.values(pecas)) {
+      p.g.scale.setScalar(s);
+      p.g.position.set(p.lado * (cel ? lastSize.x * .36 + p.raio * s : lastSize.x / 2 + p.raio * s + h * .08), 0, h * (p.lado > 0 ? (cel ? .3 : .1) : (cel ? -.2 : -.04)));
+    }
+    const rc = resta('comida'), m = pecas.comida.cheio; m.visible = rc > 0; m.position.y = TG.fundo; m.scale.y = Math.max(.02, Math.sqrt(rc));   // o montinho baixa até o fundo (a borda esconde o fim; raiz: pela metade ainda aparece um pouco acima da borda)
+    const ra = resta('agua'); agua.visible = gargalo.visible = ra > 0; agua.position.y = ombro; agua.scale.y = Math.max(.01, ra * (BB.gc - 1.8));
+    renderer.shadowMap.needsUpdate = true; dirty = true;
+  }
+  CASAS.cozinha.arruma = arruma; CASAS.cozinha.celGato = .42;
+  // ponto da tela em cima da tigela (para o balão)
+  const naTela = k => { const p = pecas[k], v = new V3(0, p.alto * p.g.scale.y, 0).add(p.g.position).project(camera), b = canvas.getBoundingClientRect();
+    return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
+
+  // ---- a interface: dois botões embaixo (ração e água), cada um com a barrinha da fome ou da sede
+  const bar = document.createElement('div'); bar.id = 'comer'; bar.hidden = true;
+  bar.innerHTML = COMIDAS.map(c => `<button class="dar" data-c="${c.id}" aria-label="Pôr ${c.nome.toLowerCase()}">${c.icone}<i class="nivel"><b></b></i></button>`).join('');
+  document.body.append(bar);
+  const balao = fazBalao('cozinha', naTela);
+  const horas = ms => { const m = Math.round(ms / 6e4), h = Math.floor(m / 60); return h ? h + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; };
+  function conta(k) {   // o que o balão diz ao tocar na tigela
+    const c = comida(st[k].id), r = resta(k), n = nivel(k);
+    if (r > 0) return `${c.nome}: faltam <b>${horas(r * c.dura * HORA)}</b><small>acaba às ${relogio(st[k].t + c.dura * HORA)}</small>`;
+    return k === 'agua' ? `Sem água! ${n > .5 ? 'Com muita sede' : 'Com sede'}` : `Tigela vazia! ${n > .5 ? 'Com muita fome' : 'Com fome'}`;
+  }
+  function atualiza() {
+    for (const b of bar.querySelectorAll('.dar')) {
+      const k = comida(b.dataset.c).tigela, n = nivel(k), cheia = resta(k) > .55;
+      b.querySelector('.nivel b').style.width = Math.round((1 - n) * 100) + '%';
+      b.classList.toggle('pede', n > .5); b.title = `${TIGELAS[k].barra}: ${n < .05 ? 'nenhuma' : n < .5 ? 'um pouco' : 'muita'}`;
+      b.classList.toggle("cheia", cheia); b.setAttribute('aria-disabled', cheia);
+    }
+    if (document.body.dataset.lugar === 'cozinha') arruma();
+  }
+  function dar(id) {
+    const c = comida(id), k = c.tigela;
+    if (resta(k) > .55) return balao(k, conta(k));   // ainda cheia
+    st[k] = { id, t: agora() }; grava(); atualiza();
+    vivo.pula(); musica.pulo();
+    balao(k, `${c.nome} para <b>${horas(c.dura * HORA)}</b><small>até as ${relogio(agora() + c.dura * HORA)}</small>`, 4);
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('.dar'); if (b) dar(b.dataset.c); });
+  // tocar na tigela: o balão diz quanto falta
+  const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+  canvas.addEventListener('click', e => {
+    if (!g.visible) return; const b = canvas.getBoundingClientRect();
+    pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(pt, camera);
+    const hit = ray.intersectObject(g, true)[0];
+    if (hit?.object.userData.k) balao(hit.object.userData.k, conta(hit.object.userData.k));
+  });
+  setInterval(() => { if (!bar.hidden) atualiza(); }, 3e4);
+  return {
+    mostra() { bar.hidden = false; atualiza(); },
+    esconde() { bar.hidden = true; balao(); },
+    nivel, resta, dar, get st() { return st; },
+  };
+})();
 /* ---------- v138 (pedido do Gabriel): trilha sonora feita no próprio site (sem arquivo de música: o navegador toca as notas na hora).
    v139: só lo-fi (o Gabriel gostou muito da lo-fi): a de casa (piano elétrico, batida lenta e chiado de vinil) e mais versões,
    que se revezam. Começa baixinho no primeiro toque na página (o navegador não deixa antes); o botão de som no topo
@@ -3596,6 +3804,7 @@ const musica = (() => {
   return {
     ronrono() { if (pronto()) toca(g, 'ronrono', 0, g.c.currentTime + .01, 0, .75, { eco: .05, saida: g.efeitos }); },
     pulo() { if (!pronto()) return; const t = g.c.currentTime; toca(g, 'boing', 0, t + .1, 0, .3, { eco: .2, saida: g.efeitos }); toca(g, 'plop', 0, t + .48, 0, .4, { eco: .1, saida: g.efeitos }); },
+    moeda() { if (!pronto()) return; const t = g.c.currentTime; [84, 91].forEach((n, k) => toca(g, 'rhodes', n, t + .02 + k * .08, .25, .32, { eco: .3, saida: g.efeitos })); },   // v255: plim de duas notas (bolinha da caixinha)
     bravo(tipo) {   // v151: bufa = chiado; costas = duas bufadinhas (junto com as do corpo); pé = rosnado
       if (!pronto()) return; const t = g.c.currentTime, o = { eco: .08, saida: g.efeitos };
       if (tipo === 'bufa') toca(g, 'chiado', 0, t + .12, 0, .45, o);
@@ -4821,6 +5030,84 @@ function esperaColar() {
 }
 addEventListener('pointerdown', () => { if (colarT) esperaColar(); }, true);
 aposSync();
+/* ---------- v253 (pedido do Gabriel; desenho em docs/superpowers/2026-12-11-roda-de-comodos-design.md): a roda de cômodos ---------- */
+// Meia roda sempre na borda de baixo, com o armário no meio dela. Na borda, os cômodos da casa (os lugares com casa, na ordem: quarto · cozinha ·
+// banheiro…), em ícone de traço; o de agora no alto, maior, e os vizinhos inclinados dos lados, menores e apagados. Arrastar de lado gira; ao soltar
+// encaixa no mais perto e vai para ele. Tocar num vizinho também. Não dá a volta. Com um cômodo só (o site, sem a cozinha), a roda não aparece.
+// Substitui as setas das laterais da v235 (o Gabriel pediu; recado ao Daniel). Ícone: L.iconeRoda (ou L.icone).
+const rodaComodos = (() => {
+  // v254 (pedido do Gabriel): o raio é a distância do meio do armário ao fliperama e à lojinha do celular (70 px): a roda passa por eles.
+  // Três desenhos para ele escolher (#roda[data-d]): pontos (o trilho pontilhado da v253), telefone (disco de telefone antigo, com furos que giram
+  // junto e a trava no alto) e vidro (meia-lua de vidro atrás, o de agora num seixo claro).
+  const RAIO = 70, PASSO = .74;   // passo entre os cômodos, em radianos (~42°)
+  const el = document.createElement('div'); el.id = 'roda'; el.hidden = true;
+  el.dataset.d = 'pontos';
+  el.innerHTML = `<div class="roda-lua"></div><svg class="roda-arco" viewBox="-130 -130 260 140" aria-hidden="true"><g class="roda-disco"></g><path class="roda-trava" d="M0 ${-RAIO - 27} v9"/><path class="roda-trilho" d="${arco(RAIO, 1.25)}"/><path class="roda-pega" d="${arco(RAIO, 1.25)}"/></svg>`;
+  const disco = el.querySelector('.roda-disco');
+  document.body.append(el);
+  function arco(r, a) { const p = s => `${(r * Math.sin(s)).toFixed(1)} ${(-r * Math.cos(s)).toFixed(1)}`; return `M${p(-a)} A${r} ${r} 0 0 1 ${p(a)}`; }
+  let lista = [], bots = [], rot = 0, alvoRot = 0, anda = 0, arr = null;
+  const calmoR = matchMedia('(prefers-reduced-motion: reduce)');
+  const monta = () => {
+    lista = comodos(); bots.forEach(b => b.remove());
+    // o disco do telefone: o anel e um furo em cada passo (os dos cômodos e uns vazios dos lados), girando junto com a roda
+    let furos = ''; for (let k = -4; k < lista.length + 4; k++) furos += `<circle cx="${(RAIO * Math.sin(k * PASSO)).toFixed(1)}" cy="${(-RAIO * Math.cos(k * PASSO)).toFixed(1)}" r="19"/>`;
+    disco.innerHTML = `<circle class="roda-anel" r="${RAIO + 26}"/><circle class="roda-miolo" r="${RAIO - 26}"/>${furos}`;
+    bots = lista.map((L, i) => {
+      const b = document.createElement('button'); b.className = 'roda-item'; b.title = L.nome; b.setAttribute('aria-label', L.rotulo); b.innerHTML = L.iconeRoda || L.icone;
+      b.addEventListener('click', e => { if (arr?.mexeu) return; gira(i, true); });
+      el.append(b); return b;
+    });
+  };
+  const desenha = () => {
+    disco.setAttribute('transform', `rotate(${(-rot * PASSO * 57.3).toFixed(2)})`);
+    bots.forEach((b, i) => {
+      const a = (i - rot) * PASSO, perto = Math.max(0, 1 - Math.abs(i - rot)), fora = Math.abs(a) > 1.3;
+      b.style.transform = `translate(${(RAIO * Math.sin(a)).toFixed(1)}px, ${(-RAIO * Math.cos(a)).toFixed(1)}px) translate(-50%, -50%) rotate(${(a * 57.3).toFixed(1)}deg) scale(${(.78 + .3 * perto).toFixed(3)})`;
+      b.style.opacity = fora ? 0 : (.72 + .28 * perto).toFixed(3); b.style.pointerEvents = fora ? 'none' : '';
+      b.classList.toggle('agora', lista[i] === lugares.atual);
+    });
+  };
+  const passo = () => {
+    const d = alvoRot - rot;
+    if (Math.abs(d) < .002 || calmoR.matches) { rot = alvoRot; anda = 0; desenha(); return; }
+    rot += d * .22; desenha(); anda = requestAnimationFrame(passo);
+  };
+  const solta = () => { if (!anda) anda = requestAnimationFrame(passo); };
+  function gira(i, vai) {   // gira até o cômodo i e (vai) entra nele
+    i = Math.max(0, Math.min(lista.length - 1, i)); alvoRot = i; solta();
+    if (vai && lista[i] !== lugares.atual) lugares.vai(lista[i].id);
+  }
+  // arrastar: o polegar anda no arco; o arco do passo tem RAIO * PASSO px
+  el.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return; arr = { x: e.clientX, r0: rot, mexeu: false, id: e.pointerId };
+    cancelAnimationFrame(anda); anda = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (!arr || e.pointerId !== arr.id) return;
+    const dx = e.clientX - arr.x; if (Math.abs(dx) > 6) arr.mexeu = true; if (!arr.mexeu) return;
+    const z = parseFloat(getComputedStyle(el).zoom) || 1;
+    rot = Math.max(-.35, Math.min(lista.length - 1 + .35, arr.r0 - dx / z / (RAIO * PASSO))); alvoRot = rot; desenha();
+  });
+  const larga = e => {
+    if (!arr || e.pointerId !== arr.id) return;
+    const mexeu = arr.mexeu; if (mexeu) gira(Math.round(rot), true);
+    setTimeout(() => { arr = null; }, 0);   // o click que vem logo depois do arrasto não conta
+  };
+  addEventListener('pointerup', larga); addEventListener('pointercancel', larga);
+  return {
+    poe() {   // a cada troca de lugar (34-lugares: lugares.vai) e quando um cômodo entra no registro
+      if (comodos().length !== bots.length) monta();
+      const i = lista.indexOf(lugares.atual);
+      el.hidden = lista.length < 2 || i < 0;
+      if (i >= 0 && !arr) { alvoRot = i; if (!bots.length || el.hidden) rot = i; solta(); }
+      desenha();
+    },
+    get el() { return el; },
+    design(d) { el.dataset.d = d; },   // pontos · telefone · vidro (para os prints de escolher)
+  };
+})();
+poeRoda = () => rodaComodos.poe(); rodaComodos.poe();
 // v205 (pedido do Daniel; desenho em docs/superpowers/specs/2026-12-08-pedido-whatsapp-design.md): pedido do gato impresso pelo WhatsApp
 const PEDIDO = { zap: '5518991571135', precos: [29.9, 39.9, 49.9] };
 const pedido = {
