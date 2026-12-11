@@ -3030,20 +3030,22 @@ const brilho = (() => {
 })();
 const toques = new Map(); let pinch0 = 0, zoom0 = 1, tMove = 0;
 // v243 o gato só girava montando; v248 (pedido do Gabriel): volta a girar e aproximar em casa também, fora do armário (o ratinho pega o toque antes)
-const podeGirar = () => true;
+// v252: segurando o dedo no gato é carinho (41-vivo): enquanto isso não gira; e o giro só começa depois de 10 px de arrasto
+const podeGirar = () => !vivo.acariciando, ini = new Map();
 const setZoom = z => { zoom = Math.min(3.5, Math.max(document.body.classList.contains('so-gato') ? zLonge : 1, z)); if (lastSize) casaCam(); dirty = true; };
 canvas.addEventListener('pointerdown', e => {
-  if (!emCasa()) return; canvas.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); giroV = 0; alvo.zoom = alvo.giro = null; giroAntes = null;
+  if (!emCasa()) return; canvas.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); ini.set(e.pointerId, [e.clientX, e.clientY]); giroV = 0; alvo.zoom = alvo.giro = null; giroAntes = null;
   if (toques.size === 2) { const [p, q] = [...toques.values()]; pinch0 = Math.hypot(p[0] - q[0], p[1] - q[1]); zoom0 = zoom; }
 });
 canvas.addEventListener('pointermove', e => {
   if (!emCasa() || !toques.has(e.pointerId)) return;
   const p0 = toques.get(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]);
   if (!podeGirar()) return;
+  const p1 = ini.get(e.pointerId); if (p1) { if (toques.size === 1 && Math.hypot(e.clientX - p1[0], e.clientY - p1[1]) < 10) return; ini.delete(e.pointerId); }
   if (toques.size === 1) { const dx = (e.clientX - p0[0]) * 2 * Math.PI / Math.max(320, canvas.clientWidth); giro += dx; giroV = dx; tMove = performance.now(); dirty = true; }
   else if (pinch0) { const [p, q] = [...toques.values()]; setZoom(zoom0 * Math.hypot(p[0] - q[0], p[1] - q[1]) / pinch0); }
 });
-const solta = e => { toques.delete(e.pointerId); if (toques.size < 2) pinch0 = 0; if (performance.now() - tMove > 90) giroV = 0; };
+const solta = e => { toques.delete(e.pointerId); ini.delete(e.pointerId); if (toques.size < 2) pinch0 = 0; if (performance.now() - tMove > 90) giroV = 0; };
 canvas.addEventListener('pointerup', solta); canvas.addEventListener('pointercancel', solta);
 // v113: a câmera segue de leve o mouse (computador) ou a inclinação do celular; arrastar continua girando só o gato
 const um = v => Math.max(-1, Math.min(1, v)), calmo = matchMedia('(prefers-reduced-motion: reduce)');
@@ -3684,18 +3686,33 @@ const vivo = (() => {
     else { fimFecha = agora + 1150; navigator.vibrate?.([22, 40, 22, 40, 22, 40, 22]); musica.ronrono(); fala('rrr'); }
     desenhaRosto();
   };
+  // v252 (pedido do Gabriel; desenho em docs/superpowers/2026-12-10-carinho-brinquedo-design.md): carinho. Segurar o dedo (ou o mouse) em cima do
+  // gato por 0,4 s: fecha os olhos, ronrona ("rrr", som e vibração leve) e treme de leve; mexer o dedo segurando é fazer carinho (não gira).
+  // Uns 4 s de carinho seguido e ele cochila: olhos fechados, respira devagar e solta "zzz", até o próximo toque, que acorda (pisca e volta).
+  // Arrastar antes dos 0,4 s gira o gato, como sempre; o toque rápido continua sendo pulinho/ronrono (e o 4º em 2 s, bravo).
+  let cari = null, sono = null, acordou = false;
+  const noGato = (x, y) => {
+    const b = canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera);
+    return ray.ray.intersectsBox(new THREE.Box3().setFromObject(cat));
+  };
+  const acorda = t => { sono = null; fimFecha = t + 140; proxPisca = t + 1500; duplo = t + 420; corpo(0, 1, 0); desenhaRosto(); };
   let toque0 = null;
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && emCasa()) repara(e.clientX, e.clientY, .3); });
   canvas.addEventListener('pointerdown', e => {
     toque0 = emCasa() && e.isPrimary ? [e.clientX, e.clientY, performance.now()] : null;
-    if (toque0 && e.pointerType !== 'mouse') repara(e.clientX, e.clientY, .5);
+    acordou = false; if (!toque0) return;
+    if (sono) { acorda(performance.now()); acordou = true; return; }   // tocar acorda (e esse toque não vira pulinho)
+    if (e.pointerType !== 'mouse') repara(e.clientX, e.clientY, .5);
+    if (performance.now() >= fimBravo && noGato(e.clientX, e.clientY)) cari = { id: e.pointerId, x: e.clientX, y: e.clientY, t0: performance.now(), ativo: false, prox: 0 };
   });
+  canvas.addEventListener('pointermove', e => { if (cari && !cari.ativo && e.pointerId === cari.id && Math.hypot(e.clientX - cari.x, e.clientY - cari.y) > 10) cari = null; });   // arrastou: é giro
+  const paraCarinho = e => { if (!cari || e.pointerId !== cari.id) return; if (cari.ativo) { acordou = true; fimFecha = performance.now() + 160; } cari = null; };
+  addEventListener('pointerup', paraCarinho, true); addEventListener('pointercancel', paraCarinho, true);
   canvas.addEventListener('pointerup', e => {   // toque rápido sem arrastar, em cima do gato
-    const t = toque0; toque0 = null;
+    const t = toque0; toque0 = null; if (acordou) { acordou = false; return; }
     if (!t || toques.size || Math.hypot(e.clientX - t[0], e.clientY - t[1]) > 8 || performance.now() - t[2] > 400) return;
-    const b = canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
-    ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
-    if (ray.ray.intersectsBox(new THREE.Box3().setFromObject(cat))) reage();
+    if (noGato(e.clientX, e.clientY)) reage();
   });
   const corpo = (y, sy, rz, sx = 1 / Math.sqrt(sy)) => {   // pulo (y, mm), amassado (sy), tremida (rz) e largura (sx; v151: arrepiado estufa) do gato inteiro
     if (cat.position.y === y && cat.scale.y === sy && cat.scale.x === sx && cat.rotation.z === rz) return;
@@ -3724,9 +3741,20 @@ const vivo = (() => {
       if (!proxPisca) proxPisca = t + 2500;
       if (t > proxPisca) { fimFecha = Math.max(fimFecha, t + 130); proxPisca = t + 2500 + Math.random() * 3500; if (Math.random() < .2) duplo = t + 300; }
       if (duplo && t > duplo) { fimFecha = Math.max(fimFecha, t + 120); duplo = 0; }
-      if (t >= fimBravo) olhos(t);
+      if (cari && !cari.ativo && t - cari.t0 > 400) { cari.ativo = true; cari.prox = t; atencao = null; sac = null; olho = [0, 0]; }   // segurou: carinho
+      if (cari && cari.ativo) {
+        fimFecha = t + 200; proxPisca = t + 1500;
+        if (t >= cari.prox) { cari.prox = t + 1300; musica.ronrono(); fala('rrr'); navigator.vibrate?.([14, 50, 14, 50, 14]); }
+        if (t - cari.t0 > 4400) { cari = null; sono = { prox: t + 900 }; }   // carinho longo: cochila
+      }
+      if (sono) { fimFecha = t + 200; proxPisca = t + 1500; duplo = 0; if (t >= sono.prox) { sono.prox = t + 3000; fala('zzz', 7, 13); } }
+      if (t >= fimBravo && !cari?.ativo && !sono) olhos(t);
       desenhaRosto();
       let y = 0, sy = 1, rz = 0, sx, gx = 0;
+      if (!anim && !calmo.matches) {
+        if (cari?.ativo) { rz = .008 * Math.sin(t / 1000 * 2 * Math.PI * 11); dirty = true; }   // tremidinha do ronrono
+        else if (sono) { const r = Math.round(t / 60) * 60; sy = 1 + .014 * Math.sin(r / 3400 * 2 * Math.PI); }   // respira devagar (muda a cada 60 ms: leve no celular)
+      }
       if (anim) {
         const u = (t - anim.t0) / anim.dur, H = lastSize ? lastSize.y : 50, ms = t - anim.t0;
         const suave = w => w < .5 ? 2 * w * w : 1 - (2 - 2 * w) ** 2 / 2;
@@ -3758,7 +3786,7 @@ const vivo = (() => {
       corpo(y, sy, rz, sx);
     },
     quieto() {   // fora da casa e antes da imagem de compartilhar
-      anim = null; fimFecha = 0; duplo = 0; atencao = null; sac = null; olho = [0, 0]; fimBravo = 0; batidas = []; giroX = 0; corpo(0, 1, 0); desenhaRosto();
+      anim = null; cari = null; sono = null; fimFecha = 0; duplo = 0; atencao = null; sac = null; olho = [0, 0]; fimBravo = 0; batidas = []; giroX = 0; corpo(0, 1, 0); desenhaRosto();
       const gy = emCasa() ? giro : 0; if (cat.rotation.y !== gy) { cat.rotation.y = gy; renderer.shadowMap.needsUpdate = true; dirty = true; }   // v151: já desvira (a imagem de compartilhar é desenhada antes do próximo quadro)
     },
     get giroX() { return giroX; },   // v151: somado ao giro da pessoa (vira de costas sem mexer no giro dela)
@@ -3767,9 +3795,11 @@ const vivo = (() => {
     pisca() { const t = performance.now(); fimFecha = Math.max(fimFecha, t + 130); proxPisca = t + 3000; duplo = 0; },
     pula() { const t = performance.now(); anim = { tipo: 'pula', t0: t, dur: 720 }; fimFecha = t + 150; },
     // v244: o ratinho (43-ratinho): os olhos seguem enquanto a pessoa arrasta, e o bote quando ele chega perto
-    segue(x, y) { const t = performance.now(); mouse = [x, y]; mexeu = t; if (t < fimBravo || !rosto) return; descansa = 0; if (!atencao) atencao = { comeca: t + 80, fim: t + 6000 }; else atencao.fim = Math.max(atencao.fim, t + 3000); },
-    bote() { if (performance.now() < fimBravo || anim) return false; this.pula(); musica.pulo(); return true; },
-    get estado() { return { bravo: performance.now() < fimBravo, tipo: anim && anim.tipo, giroX }; },
+    segue(x, y) { const t = performance.now(); mouse = [x, y]; mexeu = t; if (t < fimBravo || !rosto || sono || cari?.ativo) return; descansa = 0; if (!atencao) atencao = { comeca: t + 80, fim: t + 6000 }; else atencao.fim = Math.max(atencao.fim, t + 3000); },
+    bote() { if (performance.now() < fimBravo || anim || sono || cari?.ativo) return false; this.pula(); musica.pulo(); return true; },
+    get estado() { return { bravo: performance.now() < fimBravo, tipo: anim && anim.tipo, giroX, carinho: !!cari?.ativo, dorme: !!sono }; },
+    get acariciando() { return !!cari?.ativo; },
+    get dorme() { return !!sono; },
   };
 })();
 const stageColor = () => { renderer.setClearColor(new THREE.Color(getComputedStyle(document.querySelector('.stage')).backgroundColor)); dirty = true; };
@@ -4028,7 +4058,7 @@ const ratinho = (() => {
   const vaiEmbora = () => { const z = g.position.z, lado = g.position.x < 0 ? -1 : 1; rota = [{ x: foraDaTela(lado, z), z }]; estado = 'anda'; motor.liga(); };
   const some = () => { estado = 'fora'; rota = []; motor.desliga(); prox = agora() + 20000 + Math.random() * 25000; if (g.visible) { g.visible = false; redesenha(); } };
   const gatoOlha = t => {   // o gato segue o ratinho com os olhos, vira para ele e, se passar bem perto, dá o bote
-    if (t - ultSegue < 110) return; ultSegue = t; mexeu = t;
+    if (t - ultSegue < 110 || vivo.dorme || vivo.acariciando) return; ultSegue = t; mexeu = t;   // v252: dormindo ou no carinho, não liga
     const [sx, sy] = naTela(g.position.clone().setY(3 * escala)); vivo.segue(sx, sy);
     if (!montando()) alvo.giro = frente() + Math.max(-.8, Math.min(.8, Math.atan2(g.position.x, g.position.z)));
   };
