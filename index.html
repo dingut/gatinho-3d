@@ -278,17 +278,17 @@ body.so-gato #barra{justify-content:flex-end}
 #roda[data-d=vidro] .roda-item.agora{background:var(--claro);color:var(--escuro)}
 #roda[data-d=vidro] .roda-item.agora::after{display:none}
 /* v249: a cozinha (v255: e a barra do banheiro, #banho): botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
-:is(#comer,#banho,#brincar){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-:is(#comer,#banho,#brincar)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho,#brincar),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho,#brincar){display:none}
-:is(#comer,#banho,#brincar) .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
-:is(#comer,#banho,#brincar) .dar:active{transform:scale(.9)}
-:is(#comer,#banho,#brincar) .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho,#brincar) .dar svg .f{fill:currentColor;stroke:none}
-:is(#comer,#banho,#brincar) .dar.cheia svg{opacity:.5}
-:is(#comer,#banho,#brincar) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
+:is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:is(#comer,#banho)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho){display:none}
+:is(#comer,#banho) .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#comer,#banho) .dar:active{transform:scale(.9)}
+:is(#comer,#banho) .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho) .dar svg .f{fill:currentColor;stroke:none}
+:is(#comer,#banho) .dar.cheia svg{opacity:.5}
+:is(#comer,#banho) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
 @keyframes pede{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
-:is(#comer,#banho,#brincar) .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-:is(#comer,#banho,#brincar) .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
-:is(#comer,#banho,#brincar) .dar.pede .nivel b{background:#e0866f}
+:is(#comer,#banho) .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+:is(#comer,#banho) .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
+:is(#comer,#banho) .dar.pede .nivel b{background:#e0866f}
 .balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 .balao-tigela[hidden]{display:none}
 .balao-tigela b{font-weight:400;font-size:26px}
@@ -297,8 +297,8 @@ body.so-gato #barra{justify-content:flex-end}
 .balao-tigela.pula{animation:balao .28s ease-out}
 /* v254 (pedido do Gabriel: nos cômodos o HUD fica todo): o armário e a roda ocupam o meio de baixo e o topo tem nome, moedas e ☰. No computador
    os botões de comer (e os do banheiro, #banho) vão para o canto de baixo à esquerda; no celular, logo abaixo do nome. */
-@media (min-width:821px){:is(#comer,#banho,#brincar){left:24px;bottom:24px;transform:none}}
-@media (max-width:820px){:is(#comer,#banho,#brincar){top:calc(118px + env(safe-area-inset-top));bottom:auto;left:16px;transform:none}}
+@media (min-width:821px){:is(#comer,#banho){left:24px;bottom:24px;transform:none}}
+@media (max-width:820px){:is(#comer,#banho){top:calc(118px + env(safe-area-inset-top));bottom:auto;left:16px;transform:none}}
 /* v255: o banheiro: a esponja que segue o dedo, as bolhas de sabão e o +3 das bolinhas da caixinha (a barra #banho usa o estilo da cozinha) */
 .esponja{position:fixed;z-index:5;width:66px;height:52px;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .esponja[hidden]{display:none}
@@ -315,29 +315,8 @@ body.com-esponja canvas{cursor:none}
 /* v259: o ícone do balão da felicidade (37-feliz): coração ou nuvenzinha, de traço, sem texto */
 .balao-tigela .ic-feliz{display:block;width:30px;height:30px;fill:none;stroke:#2c1d10;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .balao-tigela .ic-coracao{fill:#e3a0a0}
-/* v260: brinquedos do quarto (44-brinquedos): o botão usa o desenho dos de comer (35-cozinha.css: #brincar está no mesmo :is); o leque abre
-   para cima no computador e para baixo no celular (lá o botão fica em cima, abaixo do nome) */
-body:not([data-lugar=quarto]) #brincar{display:none}
-#brincar .leque{position:absolute;left:0;bottom:calc(100% + 8px);display:flex;gap:6px;padding:6px;background:var(--vidro);border:1px solid var(--linha);border-radius:26px 30px 28px 24px/24px 26px 30px 26px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-#brincar .leque[hidden]{display:none}
-#brincar .leque .dar{position:relative;height:56px;width:56px}
-#brincar .leque .dar.ultimo::after{content:'';position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
-#brincar .cadeado{position:absolute;right:4px;top:4px;display:grid;width:20px;height:20px;place-items:center;border-radius:50%;background:var(--vidro)}
-#brincar .cadeado[hidden]{display:none}
-#brincar .cadeado svg{width:13px;height:13px}
-#brincar .leque .dar:has(.cadeado:not([hidden])) > svg{opacity:.45}
-@media (max-width:820px){#brincar .leque{top:calc(100% + 8px);bottom:auto}}
-/* o ponto do laser (é da cena, não da interface): vermelho com brilho em volta */
-#laser-ponto{position:fixed;z-index:3;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#ff2a1f;box-shadow:0 0 6px 3px rgba(255,40,30,.55),0 0 18px 8px rgba(255,40,30,.22);pointer-events:none}
-#laser-ponto[hidden]{display:none}
-/* v261: desenho dos brinquedos na lojinha (traço, como os ícones) */
-svg.brinq{width:62%;height:62%;fill:none;stroke:#2c1d10;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-svg.brinq .f{fill:#2c1d10;stroke:none}
-/* v262: a varinha da pena (traço por cima da página, sem toque) */
-#varinha{position:fixed;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:visible}
-#varinha[hidden]{display:none}
-#varinha .vara{fill:none;stroke:#6b4a2b;stroke-width:5;stroke-linecap:round}
-#varinha .fio{fill:none;stroke:rgba(250,240,225,.8);stroke-width:1.2}
+/* v267: o botão de brincar, o leque, o laser e a pena saíram (a bolinha fica sempre no quarto, 44-brinquedos); as roupas dela na lojinha */
+svg.bola-ic{width:62%;height:62%}
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
 #jogo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(12,9,8,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
@@ -4619,64 +4598,47 @@ const ratinho = (() => {
     tipo: t => trocaRato(t),   // escolher entre os jeitos de RATOS
   };
 })();
-/* ---------- v260 (pedido do Daniel; desenho em docs/arquivo/specs/2026-12-11-brincar-felicidade-design.md): brinquedos do quarto ----------
-   Um botão no canto (igual aos de comer da cozinha) com a barrinha da felicidade; tocar abre um leque com laser, bolinha e pena (os não
-   comprados com cadeado: tocar pergunta se quer comprar). Brincando, o botão vira "fechar"; Esc fecha, e o brinquedo sai sozinho depois de
-   10 s sem mexer. O gato acompanha como no ratinho (43): olhos, corpo virando (até ±0,8) e bote quando o brinquedo passa perto.
-   O toque que começa em cima do gato continua sendo do gato (giro, carinho, pulinho); o que começa fora é do brinquedo.
-   Laser: no chão perto do gato (bote) ou na parede, longe ou acima do chão (o gato só olha e vira). No toque o ponto fica 60 px acima do dedo. */
-const IC_BRINQ = {
-  laser: '<svg viewBox="0 0 24 24"><path d="M3.5 17.5l9-9"/><rect x="2" y="16" width="6" height="3.4" rx="1.2" transform="rotate(-45 5 17.7)"/><circle class="f" cx="18" cy="6" r="1.8"/><path d="M18 2.5v1.2M21.5 6h-1.2M20.5 3.5l-.8.8"/></svg>',
-  bola: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5.5 8.5c4 1 8.5 4.5 10 11M9 4.6c1.5 3.5 6 6 10.7 5.6"/></svg>',
-  pena: '<svg viewBox="0 0 24 24"><path d="M4 20c3-3 6-7 7.5-12.5M11.5 7.5c2-3 5.5-4.5 8.5-4.5-.3 4-2 8.5-6 11-2 1.2-4.2 1.4-6 1.2"/><path d="M9.5 13.5l3-1.2M11 10.5l3.2-1"/></svg>',
-  cadeado: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
-  fecha: '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
-};
-const BRINQUEDOS = [   // item: o id em ITENS (62-carteira; null = de graça)
-  { id: 'laser', item: null, nome: 'laser' },
-  { id: 'bola', item: 'brinquedo-bola', nome: 'bolinha' },
-  { id: 'pena', item: 'brinquedo-pena', nome: 'pena na varinha' },
+/* ---------- v267 (pedido do Gabriel): a bolinha é o único brinquedo do quarto ----------
+   Antes (v260–v266, Daniel; desenho em docs/arquivo/specs/2026-12-11-brincar-felicidade-design.md) havia um botão no canto com a barrinha da
+   felicidade e um leque com laser, bolinha e pena. O Gabriel achou laser e pena desinteressantes e quis a tela mais limpa: sai o botão (com a
+   barrinha), saem o laser e a pena; a bolinha de tênis do Daniel (física da v265) fica **sempre no chão do quarto**, de graça, e ganha
+   **roupas** (só a aparência; a física é a mesma): tênis (de graça), novelo e listrada (40 moedas cada, na lojinha). A roupa se escolhe na aba
+   Bolinha do armário (52-painel) e na lojinha; fica na carteira (carteira.usando('bola')), nunca no código do gato (o código vai no pedido).
+   O ratinho (43) continua aparecendo sozinho. Quem comprou a bolinha (30) ou a pena (40) recebe as moedas de volta, uma vez.
+   O toque que começa na bolinha é dela (pegar, levantar, jogar); o resto continua do gato (giro, carinho, pulinho). O gato acompanha com os
+   olhos, vira o corpo (até ±0,8) e dá o bote quando ela passa perto rolando; montando (armário aberto) ele só olha. */
+const BOLA_ROUPAS = [   // item: o id em ITENS (62-carteira; null = de graça). cor: base; o resto do desenho sai de pinta(n) e relevo(n)
+  { item: null, nome: 'tênis', icone: '<circle cx="12" cy="12" r="9" fill="#d9a441"/><path d="M5 7.5c3.5 2.5 3.5 6.5 0 9M19 7.5c-3.5 2.5-3.5 6.5 0 9" fill="none" stroke="#f0e2c8" stroke-width="1.6" stroke-linecap="round"/>' },
+  { item: 'bola-novelo', nome: 'novelo', icone: '<circle cx="12" cy="12" r="9" fill="#c96a5e"/><path d="M5.5 8.5c4 1.5 9 1.5 13 0M4.5 12.5c5 1.5 10 1.5 15 0M6 16.5c3.5 1.2 8.5 1.2 12 0M9.5 3.6c-2 5-2 11.8 0 16.8" fill="none" stroke="#8f4339" stroke-width="1.1" stroke-linecap="round"/><path d="M19.5 17c1.5 1.5 2.5 3 2 4.5" fill="none" stroke="#c96a5e" stroke-width="1.6" stroke-linecap="round"/>' },
+  { item: 'bola-listrada', nome: 'listrada', icone: '<clipPath id="bl-c"><circle cx="12" cy="12" r="9"/></clipPath><g clip-path="url(#bl-c)"><rect x="2" y="2" width="20" height="20" fill="#f0e2c8"/><path d="M2 6.5h20M2 13.5h20" stroke="#4f74b0" stroke-width="3.6"/><path d="M2 10h20M2 17h20" stroke="#c8513f" stroke-width="1.6"/></g>' },
 ];
-// v261: bolinha e pena na lojinha da vovó (no fim de ITENS; aqui, fora do site: a lojinha do site não mostra até o brinquedo ir para lá)
+// as roupas pagas na lojinha da vovó (no fim de ITENS: o número é a posição). Os brinquedos da v261–v262 ficam com fora: true (quem comprou recebeu de volta)
 queueMicrotask(() => ITENS.push(   // ITENS vem no 62-carteira, depois deste arquivo
-  { id: 'brinquedo-bola', tipo: 'brinquedo', nome: 'bolinha', preco: 30, desenho: () => '<svg class="brinq" viewBox="0 0 24 24">' + IC_BRINQ.bola.slice(IC_BRINQ.bola.indexOf('>') + 1) },
-  { id: 'brinquedo-pena', tipo: 'brinquedo', nome: 'pena na varinha', preco: 40, desenho: () => '<svg class="brinq" viewBox="0 0 24 24">' + IC_BRINQ.pena.slice(IC_BRINQ.pena.indexOf('>') + 1) },
+  { id: 'brinquedo-bola', tipo: 'brinquedo', nome: 'bolinha', preco: 30, fora: true },
+  { id: 'brinquedo-pena', tipo: 'brinquedo', nome: 'pena na varinha', preco: 40, fora: true },
+  ...BOLA_ROUPAS.filter(r => r.item).map(r => ({ id: r.item, tipo: 'bola', nome: 'bolinha ' + r.nome, preco: 40, desenho: () => `<svg class="bola-ic" viewBox="0 0 24 24">${r.icone}</svg>` })),
 ));
 const brinquedos = (() => {
-  const bar = document.createElement('div'); bar.id = 'brincar'; bar.hidden = true;
-  bar.innerHTML = `<div class="leque" hidden>${BRINQUEDOS.map(b => `<button class="dar" data-b="${b.id}" aria-label="${b.nome}">${IC_BRINQ[b.id]}<span class="cadeado" hidden>${IC_BRINQ.cadeado}</span></button>`).join('')}</div>`
-    + `<button class="dar abre" aria-label="Brincar com o gato">${IC_BRINQ.bola}<i class="nivel"><b></b></i></button>`;
-  document.body.append(bar);
-  const leque = bar.querySelector('.leque'), abreBt = bar.querySelector('.abre');
-  const ponto = Object.assign(document.createElement('div'), { id: 'laser-ponto', hidden: true }); document.body.append(ponto);
-  const CHAVE = 'tosco-brinquedo', agora = () => performance.now();
-  let ativo = null, dedo = null, pegou = null, toque = false, tAnt = 0, rastro = [], mexeu = 0, voltou = false, ultBote = 0, ultSegue = 0, ultTreme = 0, pxy = [0, 0];
-  const tem = b => !b.item || carteira.tem(b.item);
-  function leque_() {
-    let ult = null; try { ult = localStorage.getItem(CHAVE); } catch {}
-    for (const bt of leque.children) { const b = BRINQUEDOS.find(x => x.id === bt.dataset.b); bt.querySelector('.cadeado').hidden = tem(b); bt.classList.toggle('ultimo', b.id === ult); }
-  }
-  const barra = () => { abreBt.querySelector('.nivel b').style.width = Math.round(feliz.valor() * 100) + '%'; };
-  addEventListener('feliz', barra); addEventListener('carteira', leque_); setInterval(() => { if (!bar.hidden) barra(); }, 3e4);
+  const agora = () => performance.now();
+  let dedo = null, pegou = null, tAnt = 0, rastro = [], mexeu = 0, voltou = true, ultBote = 0, ultSegue = 0, estava = false;
+  const montando = () => document.body.classList.contains('armario');
 
   // ---- a cena: o gato na tela, o chão
-  const ray = new THREE.Raycaster(), chao = new THREE.Plane(new V3(0, 1, 0), 0);
+  const ray = new THREE.Raycaster();
   const escala = () => (lastSize ? lastSize.y : 50) / 50 * .72;   // a mesma do ratinho
   const raioGato = () => ratinho.raioGato();
   const naTela = p => { const q = p.clone().project(camera), b = canvas.getBoundingClientRect(); return [b.left + (q.x + 1) / 2 * b.width, b.top + (1 - q.y) / 2 * b.height, q]; };
-  const noChao = (x, y) => { const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera); return ray.ray.intersectPlane(chao, new V3()); };
   const caixaGato = () => {   // o gato na tela (caixa dele projetada), como o retGato do banheiro
     const b = new THREE.Box3().setFromObject(cat), xs = [], ys = [];
     for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const [u, v] = naTela(new V3(x, y, z)); xs.push(u); ys.push(v); }
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   };
-  const noGato = (x, y) => { const [x0, y0, x1, y1] = caixaGato(); return x > x0 && x < x1 && y > y0 && y < y1; };
   const centroDoGato = () => { const [x0, y0, x1, y1] = caixaGato(); return [(x0 + x1) / 2, (y0 + y1) / 2]; };
   const frente = () => 2 * Math.PI * Math.round(giro / (2 * Math.PI));
-  const vira = a => { alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); };
+  const vira = a => { if (!montando()) alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); };
   const olha = (x, y) => { const t = agora(); if (t - ultSegue < 110 || vivo.dorme || vivo.acariciando) return; ultSegue = t; vivo.segue(x, y); };
   function bote() {
-    const t = agora(); if (t - ultBote < 1600 || !vivo.bote()) return;
+    const t = agora(); if (montando() || t - ultBote < 1600 || !vivo.bote()) return;
     ultBote = t; feliz.coracao(); dispatchEvent(new CustomEvent('cuidou', { detail: .05 }));
   }
   const noChaoOk = p => {   // dentro dos limites do ratinho: perto do gato e dentro da tela
@@ -4684,17 +4646,50 @@ const brinquedos = (() => {
     const q = naTela(p)[2]; return Math.abs(q.x) <= .92 && q.y >= -.95 && q.y <= .7;
   };
 
-  // ---- bolinha (v261): massinha pelo motor dos toscos, como o ratinho; rola no chão com atrito e quica no gato, longe e na borda da tela
-  const BOLA_R = 3.2, BOLA_COR = 0xd9a441;   // num gato de 50 (a cor a escolher com print)
+  // ---- a bolinha: massinha pelo motor dos toscos, como o ratinho (v261); cada roupa é uma malha (feita na primeira vez que aparece)
+  const BOLA_R = 3.2;   // num gato de 50
   const bola = { grupo: new THREE.Group(), pos: new V3(), vel: new V3() };
   bola.grupo.visible = false; scene.add(bola.grupo); naImagemNao.push(bola.grupo);
-  let bolaMalha = null;
-  const fazBola = () => {
-    const geo = mesh((x, y, z) => Math.hypot(x, y - BOLA_R, z) - BOLA_R + .06 * hammer(x, y, z, 1.1), { min: { x: -4, y: -1, z: -4 }, max: { x: 4, y: 7.5, z: 4 } }, .16);
-    bolaMalha = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: BOLA_COR, roughness: .62, metalness: 0 }));
-    bolaMalha.castShadow = bolaMalha.receiveShadow = true; bolaMalha.position.y = -BOLA_R;
-    const giro = new THREE.Group(); giro.position.y = BOLA_R; giro.add(bolaMalha); bola.grupo.add(giro); bola.giro = giro;   // gira em volta do centro
-  };
+  const giroG = new THREE.Group(); giroG.position.y = BOLA_R; bola.grupo.add(giroG); bola.giro = giroG;   // gira em volta do centro
+  const malhas = {}; let roupaAgora = -1;
+  const C = h => new THREE.Color(h);
+  const ROUPA = [
+    {   // tênis (v261/v265 do Daniel, mostarda) com a costura creme em S
+      relevo: (n, x, y, z) => .06 * hammer(x, y, z, 1.1) - .05 * Math.max(0, 1 - Math.abs(n.y - .9 * (n.x * n.x - n.z * n.z)) / .09),
+      pinta: n => Math.abs(n.y - .9 * (n.x * n.x - n.z * n.z)) < .075 ? C(0xf0e2c8) : C(0xd9a441),
+    },
+    {   // novelo: fios enrolados em gomos, cada gomo numa direção (o que se vê numa bola de lã); a ranhura entre os fios mais escura
+      relevo: (n) => .13 * (Math.abs(Math.sin(9.5 * fioDe(n))) - .55),
+      pinta: n => C(0xc96a5e).multiplyScalar(.78 + .22 * Math.abs(Math.sin(9.5 * fioDe(n)))),
+    },
+    {   // listrada: faixas creme, azul e um fio vermelho, como as bolas de praia de antigamente
+      relevo: (n, x, y, z) => .06 * hammer(x, y, z, 1.1),
+      pinta: n => { const f = ((n.y + 1) * 3.6) % 2; return f < 1 ? C(0xf0e2c8) : f < 1.22 || f > 1.78 ? C(0xc8513f) : C(0x4f74b0); },
+    },
+  ];
+  const GOMOS = [[.9, .3, .3], [-.5, .8, -.2], [-.3, -.6, .8], [.2, -.4, -.9], [-.8, -.3, -.5], [.4, .9, .5]].map(v => new V3(...v).normalize());
+  const EIXOS = [[.2, 1, .1], [1, .2, -.3], [.1, -.3, 1], [1, .5, .4], [.3, .1, 1], [-.6, 1, .2]].map(v => new V3(...v).normalize());
+  function fioDe(n) {   // o gomo mais perto decide o eixo em volta do qual a lã está enrolada; o fio é a altura ao longo do eixo
+    let m = -2, k = 0; for (let i = 0; i < GOMOS.length; i++) { const d = n.dot(GOMOS[i]); if (d > m) { m = d; k = i; } }
+    return n.dot(EIXOS[k]) * BOLA_R;
+  }
+  function fazMalha(i) {
+    const R = ROUPA[i], nn = new V3();
+    const geo = mesh((x, y, z) => { const r = Math.hypot(x, y - BOLA_R, z) || 1e-6; nn.set(x / r, (y - BOLA_R) / r, z / r); return r - BOLA_R + R.relevo(nn, x, y, z); },
+      { min: { x: -4, y: -1, z: -4 }, max: { x: 4, y: 7.5, z: 4 } }, .16);
+    const P = geo.attributes.position.array, cor = new Float32Array(P.length);
+    for (let j = 0; j < P.length; j += 3) { const x = P[j], y = P[j + 1] - BOLA_R, z = P[j + 2], r = Math.hypot(x, y, z) || 1; const c = R.pinta(nn.set(x / r, y / r, z / r)); cor.set([c.r, c.g, c.b], j); }
+    geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: i === 1 ? .9 : .62, metalness: 0 }));
+    m.castShadow = m.receiveShadow = true; m.position.y = -BOLA_R; return m;
+  }
+  const roupa = () => { const id = carteira.usando('bola'); return Math.max(0, BOLA_ROUPAS.findIndex(r => r.item === id)); };
+  function veste() {   // põe a roupa em uso (troca a malha se mudou)
+    const i = roupa(); if (i === roupaAgora) return;
+    if (roupaAgora >= 0) giroG.remove(malhas[roupaAgora]);
+    malhas[i] ??= fazMalha(i); giroG.add(malhas[i]); roupaAgora = i; redesenha();
+  }
+  addEventListener('carteira', () => { if (bola.grupo.visible) veste(); });
   const redesenha = () => { renderer.shadowMap.needsUpdate = true; dirty = true; };
   const raioBola = () => BOLA_R * escala();
   const centroBola = () => bola.pos.clone().add(new V3(0, raioBola(), 0));
@@ -4729,7 +4724,7 @@ const brinquedos = (() => {
     }
     if (bola.pos.y === 0 && bola.vel.y === 0) { bola.vel.multiplyScalar(.92 ** (dt * 60)); if (bola.vel.length() < .01) bola.vel.set(0, 0, 0); }
     const dx = bola.pos.x - ant.x, dz = bola.pos.z - ant.z;
-    bola.giro.rotation.x += dz / raioBola(); bola.giro.rotation.z -= dx / raioBola();   // rola pelo caminho andado
+    giroG.rotation.x += dz / raioBola(); giroG.rotation.z -= dx / raioBola();   // rola pelo caminho andado
     bola.grupo.position.copy(bola.pos); redesenha(); mexeu = t; voltou = false;
     const [sx, sy] = naTela(centroBola()); olha(sx, sy); vira(Math.atan2(bola.pos.x, bola.pos.z));
     const d = Math.hypot(bola.pos.x, bola.pos.z);
@@ -4748,132 +4743,49 @@ const brinquedos = (() => {
     if (a && b && b[0] - a[0] > 8) bola.vel.set(b[1] - a[1], b[2] - a[2], b[3] - a[3]).multiplyScalar(1000 / (b[0] - a[0]));
     tAnt = 0;
   }
-
-  // ---- pena na varinha (v262): a pena de massinha fica no ar, num plano em pé na frente do gato; a varinha e o fio são traços por cima da página
-  const pena = { grupo: new THREE.Group(), pos: new V3() };
-  pena.grupo.visible = false; scene.add(pena.grupo); naImagemNao.push(pena.grupo);
-  const varinha = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); varinha.id = 'varinha'; varinha.setAttribute('hidden', ''); varinha.innerHTML = '<path class="vara"/><path class="fio"/>'; document.body.append(varinha);
-  let penaMalha = null, soltou = 0;
-  const fazPena = () => {   // folha achatada, curvada pelo alto, creme com a ponta azul (num gato de 50: ~10 de comprimento)
-    const sdf = (x, y, z) => { const c = .05 * (y - 5) ** 2; return sdEll(x - c, y - 5, z, 1.5, 5, .45); };
-    const geo = mesh(sdf, { min: { x: -3, y: -.8, z: -1.2 }, max: { x: 4, y: 10.8, z: 1.2 } }, .14);
-    const P = geo.attributes.position.array, cor = new Float32Array(P.length), creme = new THREE.Color(0xf0e2c8), azul = new THREE.Color(0x5a7fb8), c = new THREE.Color();
-    for (let i = 0; i < P.length; i += 3) { c.copy(P[i + 1] > 7.2 ? azul : creme); if (Math.abs(P[i] - .05 * (P[i + 1] - 5) ** 2) < .18) c.multiplyScalar(.8); cor.set([c.r, c.g, c.b], i); }   // a haste no meio, mais escura
-    geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
-    penaMalha = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, metalness: 0 })); penaMalha.castShadow = true;
-    penaMalha.rotation.z = Math.PI;   // de cabeça para baixo: pendurada pela base, onde o fio prende (a origem do grupo)
-    pena.grupo.add(penaMalha);
-  };
-  const zPena = () => raioGato() + 4 * escala();
-  function penaPara(p) {   // põe a pena em p (no plano), dentro dos limites; o gato acompanha e, perto da cabeça, dá o bote
-    const H = lastSize.y; p.z = zPena(); p.y = Math.max(H * .3, Math.min(H * 1.6, p.y));
-    for (let i = 0; i < 30 && Math.abs(p.clone().project(camera).x) > .75; i++) p.x *= .95;   // a pena tem largura: o meio fica longe da borda
-    for (let i = 0; i < 40 && p.clone().project(camera).y > .85 && p.y > H * .3; i++) p.y -= H * .03;   // nem sai por cima (o plano é perto da câmera)
-    pena.pos.copy(p); pena.grupo.position.copy(p); redesenha(); mexeu = agora(); voltou = false;
-    const [sx, sy] = naTela(p); olha(sx, sy); vira(Math.atan2(p.x, p.z));
-    if (Math.hypot(p.x, p.y - 5 * escala() - H * .95) < H * .35) bote();   // o meio da pena (ela pende uns 10 abaixo do fio)
-  }
-  function penaLeva(x, y) {
-    const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera);
-    const p = ray.ray.intersectPlane(new THREE.Plane(new V3(0, 0, 1), -zPena()), new V3()); if (p) penaPara(p);
-  }
-  function desenhaVarinha() {   // a vara vem do canto de baixo (do lado da pena) até um ponto acima da pena; o fio desce até ela
-    const [tx, ty] = naTela(pena.pos.clone()), b = canvas.getBoundingClientRect(), lado = tx < b.left + b.width / 2 ? b.left - 10 : b.right + 10;   // do mesmo lado da pena (do outro, a vara cruzava o gato)
-    const ax = tx + (lado - tx) * .25, ay = ty - (ty - b.top) * .4;
-    varinha.querySelector('.vara').setAttribute('d', `M${lado} ${b.bottom + 10} Q${(lado + ax) / 2} ${ay + (b.bottom - ay) * .35} ${ax} ${ay}`);
-    varinha.querySelector('.fio').setAttribute('d', `M${ax} ${ay} L${tx} ${ty}`);
+  function poeNoLugar() {   // ao entrar no quarto: parada no chão, ao lado do gato
+    const R = raioGato(); let k = 1.4; while (k > .3 && !noChaoOk(new V3(-R * k, 0, R * .6))) k -= .1;
+    bola.pos.set(-R * k, 0, R * .6); bola.vel.set(0, 0, 0); bola.grupo.position.copy(bola.pos); bola.grupo.scale.setScalar(escala()); redesenha();
   }
 
-  // ---- laser
-  const mostraPonto = (x, y) => { pxy = [x, y]; ponto.style.left = x + 'px'; ponto.style.top = y + 'px'; ponto.hidden = false; };
-  function laserChao(p) {   // ponto no chão (já dentro dos limites): não entra no gato; o gato vira e, perto, dá o bote
-    const R = raioGato(), d = Math.hypot(p.x, p.z); if (d < R) p.multiplyScalar(R / (d || 1));
-    const [sx, sy] = naTela(p); mostraPonto(sx, sy); olha(sx, sy); vira(Math.atan2(p.x, p.z));
-    if (Math.hypot(p.x, p.z) < R + 10 * escala()) bote();
-  }
-  function laser(x, y) {   // (x, y): onde o ponto vai na tela
-    mexeu = agora(); voltou = false;
-    const p = noChao(x, y);
-    if (noChaoOk(p)) return laserChao(p);
-    mostraPonto(x, y); olha(x, y);   // na parede: só olha e vira (o gato não sai do lugar)
-    const [cx] = centroDoGato(), b = canvas.getBoundingClientRect(); vira((x - cx) / (b.width / 2) * .8);
-  }
-  const move = (x, y) => { if (ativo === 'laser') laser(x, toque ? y - 60 : y); else if (ativo === 'bola' && pegou !== null) bolaLeva(x, y); else if (ativo === 'pena') penaLeva(x, y); };
-
-  // ---- ligar e desligar
-  function abre(id) {
-    const b = BRINQUEDOS.find(x => x.id === id); if (!b) return;
-    if (!tem(b)) { pedeCompra(b.item).then(ok => { if (ok) abre(id); }); return; }
-    if (ativo) fecha();
-    ativo = id; mexeu = agora(); voltou = false; leque.hidden = true; ratinho.pausa = true;
-    try { localStorage.setItem(CHAVE, id); } catch {}
-    abreBt.innerHTML = IC_BRINQ.fecha + '<i class="nivel"><b></b></i>'; abreBt.setAttribute('aria-label', 'Parar de brincar'); barra(); leque_();
-    if (id === 'bola' && lastSize) {   // começa parada no chão, ao lado do gato
-      if (!bolaMalha) fazBola();
-      const R = raioGato(); let k = 1.4; while (k > .3 && !noChaoOk(new V3(-R * k, 0, R * .6))) k -= .1;
-      bola.pos.set(-R * k, 0, R * .6); bola.vel.set(0, 0, 0); bola.grupo.position.copy(bola.pos); bola.grupo.scale.setScalar(escala()); bola.grupo.visible = true; redesenha();
-    }
-    if (id === 'pena' && lastSize) {   // começa no ar, ao lado e acima do gato
-      if (!penaMalha) fazPena();
-      pena.grupo.scale.setScalar(escala()); pena.grupo.visible = true; varinha.removeAttribute('hidden');
-      penaPara(new V3(-raioGato() * 1.1, lastSize.y * .85, zPena())); soltou = agora();
-    }
-    if (id === 'laser' && lastSize) {   // começa no chão, ao lado do gato (no celular, mais perto: a tela é estreita)
-      const R = raioGato(); let k = 1.25; while (k > .3 && !noChaoOk(new V3(-R * k, 0, R * .55))) k -= .1; laserChao(new V3(-R * k, 0, R * .55));
-    }
-  }
-  function fecha() {
-    if (!ativo) return;
-    ativo = null; dedo = null; pegou = null; ponto.hidden = true; ratinho.pausa = false;
-    if (bola.grupo.visible) { bola.grupo.visible = false; bola.vel.set(0, 0, 0); redesenha(); }
-    if (pena.grupo.visible) { pena.grupo.visible = false; varinha.setAttribute('hidden', ''); redesenha(); }
-    abreBt.innerHTML = IC_BRINQ.bola + '<i class="nivel"><b></b></i>'; abreBt.setAttribute('aria-label', 'Brincar com o gato'); barra();
-    if (!document.body.classList.contains('armario')) alvo.giro = frente();
-  }
-  abreBt.addEventListener('click', () => { if (ativo) return fecha(); leque_(); leque.hidden = !leque.hidden; });
-  leque.addEventListener('click', e => { const bt = e.target.closest('[data-b]'); if (bt) abre(bt.dataset.b); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && ativo) { fecha(); e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-  new MutationObserver(() => { if (document.body.dataset.lugar !== 'quarto') { fecha(); leque.hidden = true; bar.hidden = true; } })
-    .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
-
-  // ---- toque: o que começa fora do gato é do brinquedo (antes do giro e do toque no gato, como o ratinho)
+  // ---- toque: o que começa na bolinha é dela (antes do giro e do toque no gato, como o ratinho)
   canvas.addEventListener('pointerdown', e => {
-    if (!ativo || !e.isPrimary || noGato(e.clientX, e.clientY)) return;
-    if (ativo === 'bola') { if (!pertoDaBola(e.clientX, e.clientY)) return; pegou = e.pointerId; bola.vel.set(0, 0, 0); rastro = []; }   // a bolinha: só quem pega nela
-    e.stopImmediatePropagation(); e.preventDefault(); dedo = e.pointerId; toque = e.pointerType !== 'mouse'; move(e.clientX, e.clientY);
+    if (!e.isPrimary || !pertoDaBola(e.clientX, e.clientY)) return;
+    pegou = dedo = e.pointerId; bola.vel.set(0, 0, 0); rastro = [];
+    e.stopImmediatePropagation(); e.preventDefault(); bolaLeva(e.clientX, e.clientY);
   }, true);
-  addEventListener('pointermove', e => {
-    if (dedo === e.pointerId) return move(e.clientX, e.clientY);
-    if (ativo === 'laser' && dedo === null && e.pointerType === 'mouse' && e.target === canvas && !noGato(e.clientX, e.clientY)) { toque = false; move(e.clientX, e.clientY); }
-  });
-  const solta = e => { if (dedo !== e.pointerId) return; dedo = null; soltou = agora(); if (pegou !== null) { pegou = null; bolaSolta(); } };
+  addEventListener('pointermove', e => { if (dedo === e.pointerId) bolaLeva(e.clientX, e.clientY); });
+  const solta = e => { if (dedo !== e.pointerId) return; dedo = pegou = null; bolaSolta(); };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
 
-  // ---- a cada quadro (53-laco, pelo passosCasa)
+  // ---- a cada quadro (53-laco, pelo passosCasa): no quarto a bolinha está sempre lá (menos no só o gato); com tela por cima, fica parada
   function passo() {
-    const pode = emCasa() && lugares.atual.id === 'quarto' && !tela && !telas.alguma() && !document.body.classList.contains('armario') && !document.body.classList.contains('so-gato');
-    if (bar.hidden === pode) { bar.hidden = !pode; if (pode) barra(); }
-    if (!pode) { fecha(); leque.hidden = true; return; }
-    if (!ativo) return;
-    const t = agora();
-    if (ativo === 'bola') bolaPasso(t);
-    if (ativo === 'pena') {
-      desenhaVarinha();
-      const u = (t - soltou) / 2000;   // solta, a pena balança por 2 s e para
-      const rz = dedo === null && u < 1 ? .15 * Math.sin(u * 2 * Math.PI * 2.5) * (1 - u) : 0;
-      if (pena.grupo.rotation.z !== rz) { pena.grupo.rotation.z = rz; redesenha(); }
+    if (tela) return;   // fazendo a imagem de compartilhar (53-laco esconde e devolve)
+    const aqui = !!lastSize && emCasa() && lugares.atual.id === 'quarto' && !document.body.classList.contains('so-gato');
+    if (aqui !== estava) {
+      estava = aqui;
+      if (aqui) { veste(); poeNoLugar(); } else { dedo = pegou = null; bola.vel.set(0, 0, 0); }
+      bola.grupo.visible = aqui; redesenha();
     }
-    if (dedo !== null && ativo === 'laser' && t - ultTreme > 120) { ultTreme = t; ponto.style.left = pxy[0] + (Math.random() * 2 - 1) + 'px'; ponto.style.top = pxy[1] + (Math.random() * 2 - 1) + 'px'; }   // tremidinha de mão
-    if (dedo === null && t - mexeu > 4000 && !voltou) { voltou = true; alvo.giro = frente(); }
-    if (dedo === null && t - mexeu > 10000) fecha();
+    if (!aqui || telas.alguma()) { tAnt = 0; return; }
+    const t = agora(); bolaPasso(t);
+    if (dedo === null && t - mexeu > 4000 && !voltou) { voltou = true; if (!montando()) alvo.giro = frente(); }
   }
   passosCasa.push(passo);
+
+  // ---- quem comprou a bolinha (v261, 30) ou a pena (v262, 40) recebe as moedas de volta, uma vez
+  queueMicrotask(() => queueMicrotask(() => {
+    try {
+      if (localStorage.getItem('tosco-devolveu-brinquedos')) return;
+      const n = (carteira.tem('brinquedo-bola') ? 30 : 0) + (carteira.tem('brinquedo-pena') ? 40 : 0);
+      localStorage.setItem('tosco-devolveu-brinquedos', '1');
+      if (n) { carteira.ganha(n); setTimeout(() => avisa(`a bolinha agora é de graça: ${n} moedas de volta`), 2500); }
+    } catch {}
+  }));
+
   return {
-    get ativo() { return ativo; }, abre, fecha, passo,
-    pena: Object.assign(pena, { leva: (x, y) => { if (ativo === 'pena') penaLeva(x, y); } }),
-    bola: Object.assign(bola, { joga(vx, vz, vy = 0) { bola.vel.set(vx, vy, vz); mexeu = agora(); } }),
-    laserEm: (x, z) => { if (ativo !== 'laser') return; mexeu = agora(); voltou = false; laserChao(new V3(x, 0, z)); },
-    centroDoGato,
+    passo, centroDoGato, veste, roupa,
+    bola: Object.assign(bola, { joga(vx, vz, vy = 0) { bola.vel.set(vx, vy, vz); mexeu = agora(); voltou = false; } }),
   };
 })();
 /* ---------- montar ---------- */
@@ -5184,6 +5096,7 @@ const icOp = (k, v) => ({
   gato: () => icGato(CATS[v]), olhar: () => icOlhos({ pupila: LOOKS[v][1] }), jeito: () => icOlhos({ jeito: JEITOS[v][1] }),
   boca: () => icBoca(v), narizF: () => icNariz(v), olhos: () => icOlhos({ tam: v ? [v === 1 ? 1.15 : .8, v === 1 ? .8 : 1.15] : [1, 1] }),
   orelhas: () => icOrelhas(v), rosto: () => icRosto(v), corpoP: () => icPelo(v), acc: () => icAcc(v), accB: () => icAcc(v), rabo: () => RABO_IC[v],
+  bola: () => BOLA_ROUPAS[v].icone,   // v267: roupas da bolinha (44-brinquedos), coloridas
 })[k]();
 /* ---------- controles (v119: abas com cartões, como criação de personagem de jogo; docs/interface-jogo.md) ---------- */
 // cada aba: nome, foco da câmera (todo = gato inteiro, rosto = aproxima no rosto, costas = gira para mostrar o rabo) e partes.
@@ -5218,6 +5131,9 @@ const ABAS = [
   { id: 'rabo', nome: 'Rabo', ic: '<path d="M5.5 21c-1.3-6.6 2.1-10.6 7-9.4 3.6.9 5.8-1.6 4.1-5.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>', foco: 'costas', partes: [
     { k: 'rabo', nome: 'Formato', ops: opsDe(RABO_NOME) },
     { k: 'raboC', nome: 'Ponta', cor: 1, ops: SEM_OU_COR }] },
+  // v267 (pedido do Gabriel): a roupa da bolinha do quarto (44-brinquedos). Não é do gato: fica na carteira, fora do código (S); as pagas com cadeado
+  { id: 'bolinha', nome: 'Bolinha', ic: '<mask id="aba-bola"><rect width="24" height="24" fill="#fff"/><path d="M5.2 7.6c3.2 2.4 3.2 6.4 0 8.8M18.8 7.6c-3.2 2.4-3.2 6.4 0 8.8" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></mask><circle cx="12" cy="12" r="8.6" mask="url(#aba-bola)"/>', foco: 'todo', partes: [
+    { k: 'bola', nome: 'Roupa', ops: BOLA_ROUPAS.map((r, i) => [i, r.nome]) }] },
 ];
 const codeEl = document.getElementById('code'), msg = document.getElementById('msg');
 const nomeEl = document.getElementById('nomeGato'), medidor = document.createElement('canvas').getContext('2d');   // v126: o campo do nome (sync já usa)
@@ -5248,7 +5164,7 @@ const editado = () => { const d = CATS[S.gato].def; return Object.keys(d).some(k
 const parteAberta = () => { const n = parteN[aba.id] || 0; return vale(aba.partes[n]) ? n : 0; };
 const focoAtual = () => aba.partes[parteAberta()].foco || aba.foco;
 function sync() {
-  const val = k => k === 'pata' ? S.pata && (S.pata - 1) % PAL.length + 1 : S[k];   // pata no código: 0 sem pintura, 1..N meia na cor n-1, N+1..2N só a ponta
+  const val = k => k === 'bola' ? brinquedos.roupa() : k === 'pata' ? S.pata && (S.pata - 1) % PAL.length + 1 : S[k];   // pata no código: 0 sem pintura, 1..N meia na cor n-1, N+1..2N só a ponta
   for (const b of opsEl.querySelectorAll('[data-k]')) b.setAttribute('aria-pressed', +b.dataset.v === val(b.dataset.k));
   for (const b of opsEl.querySelectorAll('[data-ponta]')) { b.hidden = !S.pata; b.setAttribute('aria-pressed', +b.dataset.ponta === +(S.pata > PAL.length)); }
   const n = parteAberta();
@@ -5270,6 +5186,12 @@ function sync() {
     else if (!tv && cd) cd.remove();
     if (tv) b.querySelector('.cadeado').lastChild.textContent = precoItem(PAGOS[n]);   // o 1º sync vem antes da carteira: o preço certo entra no seguinte
     b.setAttribute('aria-label', ACC_NOME[+b.dataset.v] + (tv ? `: ${precoItem(PAGOS[n])} moedas na lojinha` : ''));
+  }
+  for (const b of opsEl.querySelectorAll('[data-k=bola]')) {   // v267: roupas da bolinha pagas e não compradas: cadeado com o preço
+    const it = BOLA_ROUPAS[+b.dataset.v].item, tv = it && !carteira.tem(it), cd = b.querySelector('.cadeado');
+    if (tv && !cd) b.insertAdjacentHTML('beforeend', '<span class="cadeado" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' + precoItem(it) + '</span>');
+    else if (!tv && cd) cd.remove();
+    b.setAttribute('aria-label', 'bolinha ' + BOLA_ROUPAS[+b.dataset.v].nome + (tv ? `: ${precoItem(it)} moedas na lojinha` : ''));
   }
   const h = c + (S.nome ? '/' + encodeURIComponent(S.nome) : '');
   history.replaceState(null, '', '#' + h);
@@ -5296,6 +5218,12 @@ opsEl.addEventListener('click', e => {
   if (pb) { const base = S.pata && (S.pata - 1) % PAL.length + 1; S.pata = base && base + (+pb.dataset.ponta ? PAL.length : 0); build(); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k, v = +b.dataset.v;
+  if (k === 'bola') {   // v267: a roupa da bolinha vai para a carteira, não para o gato (nem build, nem código)
+    const it = BOLA_ROUPAS[v].item;
+    if (it && !carteira.tem(it)) pedeCompra(it).then(ok => { if (ok) carteira.usa('bola', it); sync(); });
+    else carteira.usa('bola', it);
+    sync(); return;
+  }
   parteN[aba.id] = +b.closest('.parte').dataset.p; focar(focoAtual());
   if (k === 'pata') S.pata = v && v + (S.pata > PAL.length ? PAL.length : 0);
   else if (k === 'gato') { const foto = !editado(); S.gato = v; if (foto) Object.assign(S, CATS[v].def); refit = true; }   // v125: sem mexer, o gato entra como na foto; depois de editar, as escolhas passam para o próximo
@@ -6953,8 +6881,8 @@ jogo({ id: 'espaco', nome: 'tosco no espaço', abre: () => navinha.abre(),
 /* ---------- v179: cofrinho e lojinha (versão C, papelão). Seções na ordem: navinha, caderno, casa, acessórios; seção sem item não aparece.
    Cada item: desenho (item.desenho() ou a moeda), nome e um botão: preço / faltam N (apagado) / usar / em uso (toque tira). ---------- */
 const MOEDA_SVG = "<svg class=\"moeda\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8.5\" fill=\"#e8b84a\" stroke=\"#8a6416\" stroke-width=\"1.5\"/><circle cx=\"10\" cy=\"10\" r=\"5.2\" fill=\"none\" stroke=\"#a87c22\" stroke-width=\"1.2\"/></svg>";
-const SECOES_LOJA = [['navinha', ['nave', 'rastro']], ['caderno', ['moldura', 'folha', 'brilho']], ['casa', ['fundo']], ['acessorios', ['acc']], ['brinquedos', ['brinquedo']]];   // v261: brinquedos do quarto (44, fora do site: lá a seção não aparece)
-const SECAO_NOME = { navinha: 'navinha', caderno: 'caderno', casa: 'casa', acessorios: 'acessórios', brinquedos: 'brinquedos' };
+const SECOES_LOJA = [['navinha', ['nave', 'rastro']], ['caderno', ['moldura', 'folha', 'brilho']], ['casa', ['fundo']], ['acessorios', ['acc']], ['bolinha', ['bola']]];   // v267: as roupas da bolinha do quarto (44); a seção de brinquedos da v261 saiu com o laser e a pena
+const SECAO_NOME = { navinha: 'navinha', caderno: 'caderno', casa: 'casa', acessorios: 'acessórios', bolinha: 'bolinha' };
 const lojinha = document.createElement('section'); lojinha.id = 'lojinha'; lojinha.hidden = true; lojinha.setAttribute('role', 'dialog'); lojinha.setAttribute('aria-modal', 'true'); lojinha.setAttribute('aria-label', 'Lojinha');
 lojinha.innerHTML = '<div class="caixa"><button class="fecha" aria-label="Fechar a lojinha"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
   '<div class="topo"><h2>lojinha</h2><div class="saldo" aria-live="polite"></div></div><div class="lista"></div></div>' +
@@ -6968,7 +6896,6 @@ const botaoItem = it => {
   if (carteira.usando(it.tipo) === it.id) return '<button class="b em" data-a="tira">em uso</button>';
   if (it.tipo === 'acc' && carteira.tem(it.id)) return '<button class="b" data-a="poe">pôr no gato</button>';   // v183
   if (it.tipo === 'brilho' && carteira.tem(it.id)) return '<button class="b" data-a="caderno">usar no caderno</button>';   // o brilho vai em cada adesivo, no adesivo grande
-  if (it.tipo === 'brinquedo' && carteira.tem(it.id)) return '<span class="b em">no quarto</span>';   // v261: brinca-se pelo botão do quarto
   if (carteira.tem(it.id)) return '<button class="b" data-a="usa">usar</button>';
   const falta = it.preco - carteira.moedas;
   return falta > 0 ? `<button class="b" data-a="falta" aria-disabled="true">${MOEDA_SVG}${it.preco}<small>faltam ${falta}</small></button>` : `<button class="b preco" data-a="compra">${MOEDA_SVG}${it.preco}</button>`;
