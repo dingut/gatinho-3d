@@ -207,7 +207,6 @@ body.so-gato #barra{justify-content:flex-end}
 .seta-comodo svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .seta-comodo:active{transform:scale(.9)}
 #setaEsq{left:12px}#setaDir{right:12px}
-@media(min-width:821px){body[data-lugar=quarto] #setaEsq{left:100px}body[data-lugar=quarto] #setaDir{right:366px}}
 @media(max-width:820px){
   #barra>#somBtn,#barra>#jogoBtn{display:none!important}   /* v223: o fliperama é a seta da esquerda */
   #jogoBtn .ctrl{display:none}#jogoBtn .alav{display:block}#jogoBtn .alav circle{stroke:none}
@@ -245,6 +244,17 @@ body.so-gato #barra{justify-content:flex-end}
   body #fliperama .caixa{max-height:calc(100dvh - 37vh + 10px);margin-bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:84px}
   :is(#lojinha,#fliperama) .caixa::after{content:"";position:absolute;left:18px;right:18px;bottom:76px;border-top:1px solid var(--linha)}
   #lojinha .caixa::after{border-top:2px dashed rgba(58,42,30,.3)}
+}
+/* v243/v244 (pedido do Gabriel): o computador também tem o armário embaixo no meio; abas e painel só aparecem montando, e aí a alça embaixo fecha.
+   (o leque da v243 saiu na v244: o Gabriel não gostou) */
+@media(min-width:821px){
+  body:not(.armario) :is(#abas,#painel){display:none}
+  #armarioBtn{display:grid;position:fixed;left:calc(50% - 32px);bottom:24px;z-index:3;width:64px;height:64px;background:var(--claro);color:var(--escuro);border:0;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  #armarioBtn svg{width:32px;height:32px}
+  body.armario #armarioBtn{display:none}
+  body.armario #fechaArm{display:grid;place-items:center;position:fixed;left:calc(50% - 30px);bottom:24px;z-index:3;width:60px;height:30px;padding:0;color:var(--claro);background:var(--vidro-forte);border:1px solid var(--linha);border-radius:18px 20px 16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+  #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  body:is(.so-gato,:not([data-lugar=quarto])) :is(#armarioBtn,#fechaArm){display:none!important}
 }
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
@@ -2893,6 +2903,7 @@ function livre() {   // [esquerda, direita, em cima, embaixo], em px do palco
   if (document.body.dataset.lugar && document.body.dataset.lugar !== 'quarto') return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 86 : 0];   // v235: num lugar com o gato fora do quarto (cozinha) não há abas nem painel; no celular só os botões dos lugares embaixo
   const a = document.getElementById('abas').getBoundingClientRect(), p = document.getElementById('painel').getBoundingClientRect();
   if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById(document.body.classList.contains('armario') ? 'fechaArm' : 'armarioBtn').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v221: acima da alça do armário aberto, ou dos três botões de baixo (fechado); v220: dado (a fileira e os botões de baixo)
+  if (!document.body.classList.contains('armario')) return [0, 0, 0, Math.max(0, innerHeight - document.getElementById('armarioBtn').getBoundingClientRect().top + 6)];   // v243: no computador, abas e painel só montando
   return [a.right, Math.max(0, innerWidth - p.left), 0, 0];
 }
 function casaCam() {
@@ -2996,6 +3007,8 @@ const brilho = (() => {
   };
 })();
 const toques = new Map(); let pinch0 = 0, zoom0 = 1, tMove = 0;
+// v243 (pedido do Gabriel): o gato só gira e aproxima montando (armário aberto) ou no só o gato; fora disso arrastar é do carinho (parte 2)
+const podeGirar = () => document.body.classList.contains('armario') || document.body.classList.contains('so-gato');
 const setZoom = z => { zoom = Math.min(3.5, Math.max(document.body.classList.contains('so-gato') ? zLonge : 1, z)); if (lastSize) casaCam(); dirty = true; };
 canvas.addEventListener('pointerdown', e => {
   if (!emCasa()) return; canvas.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); giroV = 0; alvo.zoom = alvo.giro = null; giroAntes = null;
@@ -3004,6 +3017,7 @@ canvas.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointermove', e => {
   if (!emCasa() || !toques.has(e.pointerId)) return;
   const p0 = toques.get(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]);
+  if (!podeGirar()) return;
   if (toques.size === 1) { const dx = (e.clientX - p0[0]) * 2 * Math.PI / Math.max(320, canvas.clientWidth); giro += dx; giroV = dx; tMove = performance.now(); dirty = true; }
   else if (pinch0) { const [p, q] = [...toques.values()]; setZoom(zoom0 * Math.hypot(p[0] - q[0], p[1] - q[1]) / pinch0); }
 });
@@ -3029,7 +3043,7 @@ if (window.DeviceOrientationEvent) {
     ['touchend', 'click'].forEach(t => addEventListener(t, pede, true));
   }
 }
-canvas.addEventListener('wheel', e => { if (!emCasa()) return; e.preventDefault(); alvo.zoom = null; setZoom(zoom * Math.exp(-e.deltaY * .0015)); }, { passive: false });
+canvas.addEventListener('wheel', e => { if (!emCasa() || !podeGirar()) return; e.preventDefault(); alvo.zoom = null; setZoom(zoom * Math.exp(-e.deltaY * .0015)); }, { passive: false });
 let cat = new THREE.Group(); scene.add(cat);
 /* ---------- v228 (fase 4, pedido do Daniel): telas por cima numa pilha, com um Esc só ---------- */
 const TELAS = [];
@@ -3730,6 +3744,9 @@ const vivo = (() => {
     // v210: o vídeo do take final (app local) pede a piscada e o pulinho na hora certa (sem som: o vídeo é mudo)
     pisca() { const t = performance.now(); fimFecha = Math.max(fimFecha, t + 130); proxPisca = t + 3000; duplo = 0; },
     pula() { const t = performance.now(); anim = { tipo: 'pula', t0: t, dur: 720 }; fimFecha = t + 150; },
+    // v244: o ratinho (43-ratinho): os olhos seguem enquanto a pessoa arrasta, e o bote quando ele chega perto
+    segue(x, y) { const t = performance.now(); mouse = [x, y]; mexeu = t; if (t < fimBravo || !rosto) return; descansa = 0; if (!atencao) atencao = { comeca: t + 80, fim: t + 6000 }; else atencao.fim = Math.max(atencao.fim, t + 3000); },
+    bote() { if (performance.now() < fimBravo || anim) return false; this.pula(); musica.pulo(); return true; },
     get estado() { return { bravo: performance.now() < fimBravo, tipo: anim && anim.tipo, giroX }; },
   };
 })();
@@ -3825,6 +3842,183 @@ function faceCanvas(R, F, sh, S, vivo = null, tex = null) {   // v135: vivo = { 
   return t;
 }
 
+/* ---------- v244 (pedido do Gabriel; desenho em docs/superpowers/2026-12-10-carinho-brinquedo-design.md): o ratinho de brinquedo ---------- */
+// O ratinho de brinquedo (v247: aparece andando sozinho e vai embora, ver abaixo). Arrastar o ratinho leva ele pelo chão: o gato segue com
+// os olhos, vira para ele e, quando ele chega perto, dá o bote (o pulinho). Uns 4 s depois, o gato volta a olhar para a frente.
+// Não sai na imagem de compartilhar nem no caderno (53-laco: desenhaNoQuadro). Medidas num gato de 50 (o ratinho tem ~20 de comprimento, sem o rabo).
+const ratinho = (() => {
+  const g = new THREE.Group(); g.visible = false; scene.add(g);
+  // v245/v246 (pedido do Gabriel: "no mesmo estilo artístico dos toscos"; pequeno, deitado, fofinho, sem patas, tipo ratinho robô): o ratinho é
+  // massinha pelo mesmo motor dos gatos (distâncias com sinal, textura martelada bem leve, malha do 24-malha), pintado por vértice. Corpo em gota
+  // (cone de pontas redondas, da traseira ao focinho) com a base lisa no chão; orelhas em concha; olhos pintados rentes, como os dos toscos.
+  // Medidas num gato de 50 (o ratinho tem ~15 de comprimento, sem o rabo). RATOS: os jeitos que o Gabriel vê para escolher.
+  const ell = (x, y, z, c, r) => sdEll(x - c[0], y - c[1], z - c[2], r[0], r[1], r[2]);
+  const RABO = [[0, 1.6, -6.4], [1.3, .55, -8.8], [3.6, .45, -10.4], [3.4, .45, -13.2], [1, .5, -14.6]];
+  const rabo = (x, y, z) => { let d = 1e9; for (let i = 0; i < RABO.length - 1; i++) d = Math.min(d, sdCone(x, y, z, RABO[i], RABO[i + 1], .55 - .05 * i, .5 - .05 * i)); return d; };
+  const ORELHAS = [[-2.2, 6.3, .6], [2.2, 6.3, .6]];
+  const OLHOS = [[-1.35, 3.95, 4.5], [1.35, 3.95, 4.5]], NARIZ = [0, 2.25, 8.35];
+  const RATOS = {
+    E: { nome: 'cinza, olho de tosco', corpo: 0xa69d95, olho: 'tosco' },
+    F: { nome: 'branquinho, olho de botão', corpo: 0xebe3d8, olho: 'botao' },
+    G: { nome: 'caramelo, olho de tosco', corpo: 0xc39062, olho: 'tosco' },
+  };
+  const BRANCO = new THREE.Color(0xf6efe6), PRETO = new THREE.Color(0x1c1411), ROSA = new THREE.Color(0xe3a0a0);
+  function fazRato(R) {
+    const sdf = (x, y, z) => {
+      let d = sdCone(x, y, z, [0, 3.7, -2.6], [0, 2.3, 7.6], 4.3, .95);   // a gota: traseira gorda, focinho fino
+      for (const o of ORELHAS) {   // orelha em concha: um disco gordinho com a frente afundada
+        const e = smax(ell(x, y, z, o, [2, 2.05, .75]), -ell(x, y, z, [o[0], o[1] + .15, o[2] + .65], [1.45, 1.5, .55]), .25);
+        d = smin(d, e, .7);
+      }
+      if (R.olho === 'botao') for (const o of OLHOS) d = smin(d, ell(x, y, z, o, [.55, .55, .55]), .2);   // olhinho de botão
+      d = smin(d, ell(x, y, z, NARIZ, [.55, .48, .48]), .3);
+      d = smin(d, rabo(x, y, z), .5);
+      d = smax(d, .3 - y, .5);   // base lisa no chão (o robô desliza)
+      if (d < 1) d += .035 * hammer(x, y, z, 1.1);   // a textura martelada dos toscos, bem de leve (fofinho)
+      return d;
+    };
+    const geo = mesh(sdf, { min: { x: -7, y: -1, z: -16 }, max: { x: 7, y: 9.5, z: 10 } }, .17);
+    const P = geo.attributes.position.array, cor = new Float32Array(P.length), corpo = new THREE.Color(R.corpo), c = new THREE.Color();
+    for (let i = 0; i < P.length; i += 3) {
+      const x = P[i], y = P[i + 1], z = P[i + 2]; c.copy(corpo);
+      for (const [n, o] of OLHOS.entries()) {
+        const d = Math.hypot(x - o[0], (y - o[1]) * .85, z - o[2]);
+        if (R.olho === 'botao') { if (Math.hypot(x - o[0], y - o[1], z - o[2]) < .62) c.copy(PRETO); }
+        else if (d < 1) {   // olho de tosco: branco grande e a bolinha preta olhando um pouco para a frente e para fora
+          const pp = [o[0] + (n ? .18 : -.18), o[1] + .12, o[2] + .38]; c.copy(Math.hypot(x - pp[0], y - pp[1], z - pp[2]) < .42 ? PRETO : BRANCO);
+        }
+      }
+      if (Math.hypot(x - NARIZ[0], y - NARIZ[1], z - NARIZ[2]) < .62) c.copy(ROSA);
+      for (const o of ORELHAS) if (z > o[2] + .05 && Math.hypot(x - o[0], y - o[1] - .15) < 1.5) c.copy(ROSA);   // dentro da concha
+      if (rabo(x, y, z) < .25 && z < -6.6) c.copy(ROSA);
+      cor.set([c.r, c.g, c.b], i);
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0 })); m.castShadow = m.receiveShadow = true;
+    return m;
+  }
+  let tipo = 'G', corpoRato   // v246: o Gabriel escolheu o G (caramelo, olho de tosco) = null;
+  const trocaRato = t => { tipo = t; if (corpoRato) { g.remove(corpoRato); corpoRato.geometry.dispose(); } corpoRato = fazRato(RATOS[t]); g.add(corpoRato); renderer.shadowMap.needsUpdate = true; dirty = true; };
+  trocaRato(tipo);
+  const ray = new THREE.Raycaster(), chao = new THREE.Plane(new V3(0, 1, 0), 0);
+  // v247 (pedido do Gabriel): o ratinho não fica mais parado no chão. Aparece do nada por um lado da tela, anda na frente do gato (para um
+  // pouquinho virado para ele) e vai embora pelo outro lado, com som de motorzinho. Quem pegar brinca (arrasta); ao soltar, ele volta a andar e
+  // vai embora pelo lado mais perto. Volta a aparecer de tempos em tempos. Só no quarto, sem tela por cima.
+  const agora = () => performance.now();
+  let yaw = 0, alvoYaw = 0, arrasta = null, mexeu = 0, ultBote = 0, escala = 1, tAnt = 0, ultSegue = 0;
+  let estado = 'fora', prox = agora() + 7000 + Math.random() * 6000, rota = [], pausa = 0;   // fora · anda · parado · pego
+  const esc = () => (lastSize ? lastSize.y : 50) / 50;
+  const raioGato = () => Math.max(lastSize.x, lastSize.z) / 2 + 7 * escala;
+  const naTela = p => { const q = p.clone().project(camera), b = canvas.getBoundingClientRect(); return [b.left + (q.x + 1) / 2 * b.width, b.top + (1 - q.y) / 2 * b.height, q]; };
+  const noChao = (x, y) => {
+    const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera);
+    return ray.ray.intersectPlane(chao, new V3());
+  };
+  const redesenha = () => { renderer.shadowMap.needsUpdate = true; dirty = true; };
+  const frente = () => 2 * Math.PI * Math.round(giro / (2 * Math.PI));   // o giro de "de frente" mais perto do giro de agora
+  const montando = () => document.body.classList.contains('armario');
+  const emCima = (x, y) => {   // o dedo está no ratinho? (folga generosa no celular)
+    const [cx, cy] = naTela(g.position.clone().setY(3 * escala)), [ax, ay] = naTela(g.position.clone().add(new V3(8 * escala, 3 * escala, 0)));
+    return Math.hypot(x - cx, y - cy) < Math.max(34, Math.hypot(ax - cx, ay - cy) * 1.3);
+  };
+  // motorzinho de robô: dente de serra grave tremendo (LFO) num filtro, só enquanto anda; no som do site (desligado = mudo)
+  const motor = (() => {
+    let o = null;
+    return {
+      liga() {
+        const sg = musica.som; if (o || !sg || sg.c.state !== 'running') return;
+        const c = sg.c, t = c.currentTime, osc = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), f = c.createBiquadFilter(), v = c.createGain();
+        osc.type = 'sawtooth'; osc.frequency.value = 150; lfo.frequency.value = 11; lg.gain.value = 22; lfo.connect(lg).connect(osc.frequency);
+        f.type = 'lowpass'; f.frequency.value = 850; f.Q.value = 3;
+        v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.045, t + .12);
+        osc.connect(f).connect(v).connect(sg.efeitos); osc.start(t); lfo.start(t); o = { c, osc, lfo, v };
+      },
+      desliga() {
+        if (!o) return; const { c, osc, lfo, v } = o, t = c.currentTime; o = null;
+        v.gain.cancelScheduledValues(t); v.gain.setValueAtTime(v.gain.value, t); v.gain.linearRampToValueAtTime(0, t + .15); osc.stop(t + .2); lfo.stop(t + .2);
+      },
+    };
+  })();
+  const foraDaTela = (lado, z) => {   // x em que o ratinho (com o rabo) some da tela desse lado
+    for (let k = 0; k < 120; k++) { const x = lado * (raioGato() * .5 + k * 2 * escala); if (Math.abs(naTela(new V3(x, 0, z))[2].x) > 1.1) return x + lado * 12 * escala; }
+    return lado * lastSize.y * 3;
+  };
+  const zDaRota = () => {   // na frente do gato, sem sair por baixo da tela
+    const R = raioGato(); let z = R + 6 * escala;
+    for (let i = 0; i < 8 && naTela(new V3(0, 0, z))[2].y < -.85; i++) z -= escala;
+    return Math.max(z, R);
+  };
+  const aparece = () => {
+    const lado = Math.random() < .5 ? -1 : 1, z = zDaRota();
+    g.position.set(foraDaTela(lado, z), 0, z); yaw = alvoYaw = Math.atan2(-lado, 0);
+    rota = [{ x: -lado * raioGato() * (.1 + Math.random() * .3), z, para: 700 + Math.random() * 900 }, { x: foraDaTela(-lado, z), z }];
+    estado = 'anda'; motor.liga(); redesenha();
+  };
+  const vaiEmbora = () => { const z = g.position.z, lado = g.position.x < 0 ? -1 : 1; rota = [{ x: foraDaTela(lado, z), z }]; estado = 'anda'; motor.liga(); };
+  const some = () => { estado = 'fora'; rota = []; motor.desliga(); prox = agora() + 20000 + Math.random() * 25000; if (g.visible) { g.visible = false; redesenha(); } };
+  const gatoOlha = t => {   // o gato segue o ratinho com os olhos, vira para ele e, se passar bem perto, dá o bote
+    if (t - ultSegue < 110) return; ultSegue = t; mexeu = t;
+    const [sx, sy] = naTela(g.position.clone().setY(3 * escala)); vivo.segue(sx, sy);
+    if (!montando()) alvo.giro = frente() + Math.max(-.8, Math.min(.8, Math.atan2(g.position.x, g.position.z)));
+  };
+  const leva = p => {
+    const R = raioGato(), d = Math.hypot(p.x, p.z), longe = lastSize.y * 1.1;
+    if (d < R) p.multiplyScalar(R / (d || 1));   // não entra no gato
+    if (d > longe) p.multiplyScalar(longe / d);   // nem vai longe demais (a sombra do sol só cobre perto do gato)
+    const [, , q] = naTela(p); if (Math.abs(q.x) > .92 || q.y < -.95 || q.y > .7) return;   // nem sai da tela
+    const dx = p.x - g.position.x, dz = p.z - g.position.z;
+    if (Math.hypot(dx, dz) > .25 * escala) alvoYaw = Math.atan2(dx, dz);
+    g.position.set(p.x, 0, p.z); mexeu = agora(); redesenha();
+    if (!montando()) { const a = Math.atan2(p.x, p.z); alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); }   // o gato vira para o ratinho
+    const t = agora();
+    if (Math.hypot(p.x, p.z) < R + 10 * escala && t - ultBote > 1600 && vivo.bote()) ultBote = t;   // chegou perto: bote
+  };
+  canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho) e do toque no gato (41-vivo): quem pega o ratinho não gira nem cutuca
+    if (!g.visible || !e.isPrimary || !emCima(e.clientX, e.clientY)) return;
+    e.stopImmediatePropagation(); e.preventDefault(); arrasta = e.pointerId; canvas.style.cursor = 'grabbing';
+    estado = 'pego'; motor.desliga(); g.position.y = 0; g.rotation.z = 0;
+  }, true);
+  addEventListener('pointermove', e => {
+    if (arrasta === e.pointerId) { const p = noChao(e.clientX, e.clientY); if (p) leva(p); vivo.segue(e.clientX, e.clientY); return; }
+    if (e.pointerType === 'mouse' && g.visible && e.target === canvas) canvas.style.cursor = emCima(e.clientX, e.clientY) ? 'grab' : '';
+  });
+  const solta = e => { if (arrasta !== e.pointerId) return; arrasta = null; canvas.style.cursor = ''; if (estado === 'pego') vaiEmbora(); };   // largou: volta a andar e vai embora
+  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+  return {
+    grupo: g,
+    passo() {   // no laço de desenho (53-laco)
+      const t = agora(), dt = Math.min(.25, (t - (tAnt || t)) / 1000); tAnt = t;   // celular lento: anda pelo tempo, não pelos quadros
+      if (!lastSize || !emCasa() || lugares.atual.id !== 'quarto' || tela || telas.alguma()) { if (estado !== 'fora') { some(); prox = t + 8000; } return; }
+      const e = esc(); if (e !== escala) { escala = e; g.scale.setScalar(e); redesenha(); }
+      if (estado === 'fora') { if (g.visible) { g.visible = false; redesenha(); } if (t > prox) aparece(); else return; }
+      if (!g.visible) { g.visible = true; redesenha(); }
+      if (estado === 'parado' && t > pausa) { estado = 'anda'; motor.liga(); }
+      if (estado === 'anda') {
+        const alvoR = rota[0], dx = alvoR.x - g.position.x, dz = alvoR.z - g.position.z, d = Math.hypot(dx, dz), v = 14 * escala * dt;
+        if (d <= v) {
+          g.position.x = alvoR.x; g.position.z = alvoR.z; rota.shift();
+          if (alvoR.para) { estado = 'parado'; pausa = t + alvoR.para; alvoYaw = Math.atan2(-Math.sign(g.position.x) * .5, 1); motor.desliga(); }   // para um pouquinho, de cara para quem olha, meio virado para o gato
+          else if (!rota.length) return some();
+        } else { g.position.x += dx / d * v; g.position.z += dz / d * v; alvoYaw = Math.atan2(dx, dz); }
+        g.position.y = .12 * escala * Math.abs(Math.sin(t / 38)); g.rotation.z = .035 * Math.sin(t / 22);   // tremidinha de motor
+        redesenha();
+        const R = raioGato(); if (Math.hypot(g.position.x, g.position.z) < R + 8 * escala && t - ultBote > 5000 && vivo.bote()) ultBote = t;   // passou bem pertinho: bote
+      } else if (g.position.y || g.rotation.z) { g.position.y = 0; g.rotation.z = 0; redesenha(); }
+      if (estado === 'anda' || estado === 'parado') gatoOlha(t);
+      let dy = alvoYaw - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      if (Math.abs(dy) > .01) { yaw += dy * .25; redesenha(); }
+      if (g.rotation.y !== yaw) g.rotation.y = yaw;
+      if (!arrasta && mexeu && t - mexeu > 4000) { mexeu = 0; if (!montando()) alvo.giro = frente(); }   // foi embora ou largou: o gato volta para a frente
+    },
+    get estado() { return estado; },   // para os testes (testes/ratinho.js)
+    get pos() { return g.position.clone(); },
+    aparece: () => aparece(),
+    leva: (x, z) => leva(new V3(x, 0, z)),
+    naTela: () => naTela(g.position.clone().setY(3 * escala)),
+    raioGato,
+    tipo: t => trocaRato(t),   // escolher entre os jeitos de RATOS
+  };
+})();
 /* ---------- montar ---------- */
 const QUALITY = { tela: matchMedia('(pointer: coarse)').matches ? .38 : .3, cheia: .2 };   // v117: no celular a prévia com 0,38 mm (~40% menos triângulos; 0,3 dava ~300 mil); o STL é sempre o da cheia
 let quality = 'tela';
@@ -4401,6 +4595,7 @@ renderer.setAnimationLoop(() => {
   if (telas.cobre()) return;   // v179: a lojinha também (v185: ela tem o próprio fundo); v174: o caderno aberto também para a cena 3D   // v147: com a navinha aberta a cena 3D fica parada (ela cobre a tela)
   if (emCasa()) {
     vivo.passo(performance.now());   // v135
+    ratinho.passo();   // v244
     if (!toques.size && Math.abs(giroV) > 1e-4) { giro += giroV; giroV *= .93; dirty = true; }
     // v119: câmera indo até a parte do gato de cada aba (rosto, costas); para sozinha perto do alvo
     if (alvo.zoom != null) { const d = alvo.zoom - zoom; zoom = Math.abs(d) < .003 ? alvo.zoom : zoom + d * .14; if (zoom === alvo.zoom) alvo.zoom = null; if (lastSize) casaCam(); dirty = true; }
@@ -4410,7 +4605,7 @@ renderer.setAnimationLoop(() => {
     if (Math.abs(dx) + Math.abs(dy) > .004 && tp - parT >= 30) { const k = 1 - .93 ** Math.min(4, (tp - parT) / 16.7); parT = tp; if (MED) MED.fundo++; par.x += dx * k; par.y += dy * k; aplicaPar(); dirty = true; }   // .004: menos que meio pixel
   }
   else {
-    vivo.quieto();
+    vivo.quieto(); ratinho.passo();
     // v99: a câmera não desce abaixo de ~6° acima do chão, visto do pé do gato (altura >= 0,1 × distância no chão; mais baixo o chão sumia, ele só aparece com a câmera por cima)
     const dr = camera.position.distanceTo(controls.target) * Math.hypot(1, .1) || 1;   // || 1: no começo câmera e alvo coincidem (0/0 travava a câmera em NaN)
     controls.maxPolarAngle = Math.min(Math.PI * .56, Math.acos(Math.max(-1, Math.min(1, -controls.target.y / dr))) - Math.atan(.1));
@@ -4438,7 +4633,7 @@ const STORIES = { w: 1080, h: 1920, cima: 250, baixo: 520 };
 // A volta: tamanho da tela, câmera da casa refeita ou a câmera do estúdio onde a pessoa deixou, e um desenho.
 function desenhaNoQuadro(w, h, fn, { cima = 0, baixo = 0 } = {}) {
   const pr = renderer.getPixelRatio(), pos = camera.position.clone(), alvo = controls.target.clone();
-  tela = { w, h, cima, baixo }; renderer.setPixelRatio(1); renderer.setSize(w, h, false); brilho.resize(w, h);
+  tela = { w, h, cima, baixo }; ratinho.grupo.visible = false; renderer.setPixelRatio(1);   // v244: o ratinho não sai na imagem renderer.setSize(w, h, false); brilho.resize(w, h);
   const volta = () => {
     tela = null; renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
     fit(); if (!emCasa()) { camera.position.copy(pos); controls.target.copy(alvo); controls.update(); }
@@ -4485,7 +4680,8 @@ const avisaCom = (t, rotulo, acao) => {   // v176: recado com um botão, por 5 s
 };
 /* ---------- armário do celular (v221, pedido do Gabriel; antes, v220: a fileira em pedras com setas) ---------- */
 // No celular o jogo abre só com o caderninho, o armário e a caixinha do pedir embaixo do gato. Tocar no armário esconde os três e abre a
-// faixa de antes (abas, partes e opções, v219); a alça de cima da faixa fecha e os três voltam. O computador não muda (abas e painel sempre).
+// faixa de antes (abas, partes e opções, v219); a alça de cima da faixa fecha e os três voltam.
+// v243/v244 (pedido do Gabriel): o computador também tem o armário embaixo (abas e painel só montando) e o gato só gira montando (33-brilho).
 var armarioEl = document.getElementById('armarioBtn');
 var celular = () => matchMedia('(max-width: 820px)').matches;
 function armario(abre) {
@@ -4497,6 +4693,8 @@ function armario(abre) {
   if (abre) opsEl.querySelector('.parte.on [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 armarioEl.addEventListener('click', () => armario(true));
+// Esc fecha o montar (depois da oficina e do só o gato, que o 52-painel fecha antes)
+addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && document.body.classList.contains('armario') && oficina.hidden && !document.body.classList.contains('so-gato') && !telas.alguma()) armario(false); });
 document.getElementById('fechaArm').addEventListener('click', () => armario(false));
 // v223/v224 (pedido do Gabriel): os três lugares sempre à vista embaixo: fliperama, quarto (o armário; fora do quarto, o gatinho) e lojinha.
 // Tocar num deles vai direto; o lugar de agora fica aceso (CSS por body[data-lugar]). Na lojinha e no fliperama o menu é o pé da caixa.
