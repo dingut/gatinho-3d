@@ -278,17 +278,17 @@ body.so-gato #barra{justify-content:flex-end}
 #roda[data-d=vidro] .roda-item.agora{background:var(--claro);color:var(--escuro)}
 #roda[data-d=vidro] .roda-item.agora::after{display:none}
 /* v249: a cozinha (v255: e a barra do banheiro, #banho): botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
-:is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-:is(#comer,#banho)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho){display:none}
-:is(#comer,#banho) .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
-:is(#comer,#banho) .dar:active{transform:scale(.9)}
-:is(#comer,#banho) .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho) .dar svg .f{fill:currentColor;stroke:none}
-:is(#comer,#banho) .dar.cheia svg{opacity:.5}
-:is(#comer,#banho) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
+:is(#comer,#banho,#brincar){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:is(#comer,#banho,#brincar)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho,#brincar),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho,#brincar){display:none}
+:is(#comer,#banho,#brincar) .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#comer,#banho,#brincar) .dar:active{transform:scale(.9)}
+:is(#comer,#banho,#brincar) .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho,#brincar) .dar svg .f{fill:currentColor;stroke:none}
+:is(#comer,#banho,#brincar) .dar.cheia svg{opacity:.5}
+:is(#comer,#banho,#brincar) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
 @keyframes pede{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
-:is(#comer,#banho) .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-:is(#comer,#banho) .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
-:is(#comer,#banho) .dar.pede .nivel b{background:#e0866f}
+:is(#comer,#banho,#brincar) .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+:is(#comer,#banho,#brincar) .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
+:is(#comer,#banho,#brincar) .dar.pede .nivel b{background:#e0866f}
 .balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 .balao-tigela[hidden]{display:none}
 .balao-tigela b{font-weight:400;font-size:26px}
@@ -297,8 +297,8 @@ body.so-gato #barra{justify-content:flex-end}
 .balao-tigela.pula{animation:balao .28s ease-out}
 /* v254 (pedido do Gabriel: nos cômodos o HUD fica todo): o armário e a roda ocupam o meio de baixo e o topo tem nome, moedas e ☰. No computador
    os botões de comer (e os do banheiro, #banho) vão para o canto de baixo à esquerda; no celular, logo abaixo do nome. */
-@media (min-width:821px){:is(#comer,#banho){left:24px;bottom:24px;transform:none}}
-@media (max-width:820px){:is(#comer,#banho){top:calc(118px + env(safe-area-inset-top));bottom:auto;left:16px;transform:none}}
+@media (min-width:821px){:is(#comer,#banho,#brincar){left:24px;bottom:24px;transform:none}}
+@media (max-width:820px){:is(#comer,#banho,#brincar){top:calc(118px + env(safe-area-inset-top));bottom:auto;left:16px;transform:none}}
 /* v255: o banheiro: a esponja que segue o dedo, as bolhas de sabão e o +3 das bolinhas da caixinha (a barra #banho usa o estilo da cozinha) */
 .esponja{position:fixed;z-index:5;width:66px;height:52px;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .esponja[hidden]{display:none}
@@ -312,6 +312,32 @@ body.com-esponja canvas{cursor:none}
 .ganhou{position:fixed;z-index:5;transform:translate(-50%,-100%);font:400 34px Bristol,serif;color:#ffd84a;text-shadow:0 2px 0 #2c1d10,0 0 10px rgba(0,0,0,.4);pointer-events:none;animation:ganhou 1.2s ease-out forwards}
 @keyframes ganhou{from{opacity:1;transform:translate(-50%,-100%)}to{opacity:0;transform:translate(-50%,-260%)}}
 @media (prefers-reduced-motion:reduce){.esponja.esfrega{animation:none}}
+/* v259: o ícone do balão da felicidade (37-feliz): coração ou nuvenzinha, de traço, sem texto */
+.balao-tigela .ic-feliz{display:block;width:30px;height:30px;fill:none;stroke:#2c1d10;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.balao-tigela .ic-coracao{fill:#e3a0a0}
+/* v260: brinquedos do quarto (44-brinquedos): o botão usa o desenho dos de comer (35-cozinha.css: #brincar está no mesmo :is); o leque abre
+   para cima no computador e para baixo no celular (lá o botão fica em cima, abaixo do nome) */
+body:not([data-lugar=quarto]) #brincar{display:none}
+#brincar .leque{position:absolute;left:0;bottom:calc(100% + 8px);display:flex;gap:6px;padding:6px;background:var(--vidro);border:1px solid var(--linha);border-radius:26px 30px 28px 24px/24px 26px 30px 26px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#brincar .leque[hidden]{display:none}
+#brincar .leque .dar{position:relative;height:56px;width:56px}
+#brincar .leque .dar.ultimo::after{content:'';position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+#brincar .cadeado{position:absolute;right:4px;top:4px;display:grid;width:20px;height:20px;place-items:center;border-radius:50%;background:var(--vidro)}
+#brincar .cadeado[hidden]{display:none}
+#brincar .cadeado svg{width:13px;height:13px}
+#brincar .leque .dar:has(.cadeado:not([hidden])) > svg{opacity:.45}
+@media (max-width:820px){#brincar .leque{top:calc(100% + 8px);bottom:auto}}
+/* o ponto do laser (é da cena, não da interface): vermelho com brilho em volta */
+#laser-ponto{position:fixed;z-index:3;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#ff2a1f;box-shadow:0 0 6px 3px rgba(255,40,30,.55),0 0 18px 8px rgba(255,40,30,.22);pointer-events:none}
+#laser-ponto[hidden]{display:none}
+/* v261: desenho dos brinquedos na lojinha (traço, como os ícones) */
+svg.brinq{width:62%;height:62%;fill:none;stroke:#2c1d10;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.brinq .f{fill:#2c1d10;stroke:none}
+/* v262: a varinha da pena (traço por cima da página, sem toque) */
+#varinha{position:fixed;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:visible}
+#varinha[hidden]{display:none}
+#varinha .vara{fill:none;stroke:#6b4a2b;stroke-width:5;stroke-linecap:round}
+#varinha .fio{fill:none;stroke:rgba(250,240,225,.8);stroke-width:1.2}
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
 #jogo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(12,9,8,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
@@ -3378,7 +3404,7 @@ const comer = (() => {
   function dar(id) {
     const c = comida(id), k = c.tigela;
     if (resta(k) > .55) return balao(k, conta(k));   // ainda cheia
-    st[k] = { id, t: agora() }; grava(); atualiza();
+    st[k] = { id, t: agora() }; grava(); atualiza(); dispatchEvent(new CustomEvent('cuidou', { detail: .1 }));   // v258: felicidade (37-feliz)
     vivo.pula(); musica.pulo();
     balao(k, `${c.nome} para <b>${horas(c.dura * HORA)}</b><small>até as ${relogio(agora() + c.dura * HORA)}</small>`, 4);
   }
@@ -3884,11 +3910,13 @@ const vivo = (() => {
     fala(txt); navigator.vibrate?.(vib); musica.bravo(tipo);
     desenhaRosto();
   };
+  let triste = false;   // v259: a felicidade (37-feliz) diz se está triste; o rosto não muda, só o jeito do corpo
   const reage = () => {
     const agora = performance.now();
     if (agora < fimBravo) return;   // bravo: ignora
     batidas = batidas.filter(t => agora - t < 2000); batidas.push(agora);
     if (batidas.length >= 4) return irrita(agora);
+    if (triste) { anim = { tipo: 'suspiro', t0: agora, dur: 1400 }; return; }   // v259: triste (37-feliz), o toque vira um suspiro
     const tipo = vez++ % 2 ? 'ronrona' : 'pula';
     anim = { tipo, t0: agora, dur: tipo === 'pula' ? 720 : 1300 };
     if (tipo === 'pula') { fimFecha = agora + 150; musica.pulo(); }   // pisca no pulo; v138: boing e plop
@@ -3953,7 +3981,7 @@ const vivo = (() => {
       if (cari && !cari.ativo && t - cari.t0 > 400) { cari.ativo = true; cari.prox = t; atencao = null; sac = null; olho = [0, 0]; }   // segurou: carinho
       if (cari && cari.ativo) {
         fimFecha = t + 200; proxPisca = t + 1500;
-        if (t >= cari.prox) { cari.prox = t + 1300; musica.ronrono(); fala('rrr'); navigator.vibrate?.([14, 50, 14, 50, 14]); }
+        if (t >= cari.prox) { cari.prox = t + 1300; musica.ronrono(); fala('rrr'); dispatchEvent(new CustomEvent('cuidou', { detail: .026 }));   /* v258: 0,02 por segundo de carinho (37-feliz) */ navigator.vibrate?.([14, 50, 14, 50, 14]); }
         if (t - cari.t0 > 4400) { cari = null; sono = { prox: t + 900 }; }   // carinho longo: cochila
       }
       if (sono) { fimFecha = t + 200; proxPisca = t + 1500; duplo = 0; if (t >= sono.prox) { sono.prox = t + 3000; fala('zzz', 7, 13); } }
@@ -3969,6 +3997,7 @@ const vivo = (() => {
         const suave = w => w < .5 ? 2 * w * w : 1 - (2 - 2 * w) ** 2 / 2;
         if (u >= 1) anim = null;
         else if (calmo.matches) {}
+        else if (anim.tipo === 'suspiro') sy = 1 - .07 * Math.sin(Math.PI * u);   // v259: amassa devagar e volta
         else if (anim.tipo === 'bufa') {   // v151: encolhe, arrepia (estufa e treme seco) e desinfla
           if (u < .12) sy = 1 - .1 * Math.sin(u / .12 * Math.PI / 2);
           else if (u < .8) { const a = suave(Math.min(1, (u - .12) / .14)); sy = .9 + .13 * a; sx = 1 / Math.sqrt(.9) + (1.1 - 1 / Math.sqrt(.9)) * a; rz = .02 * Math.sin(t / 1000 * 2 * Math.PI * 18) * a; }
@@ -4009,6 +4038,9 @@ const vivo = (() => {
     get estado() { return { bravo: performance.now() < fimBravo, tipo: anim && anim.tipo, giroX, carinho: !!cari?.ativo, dorme: !!sono }; },
     get acariciando() { return !!cari?.ativo; },
     get dorme() { return !!sono; },
+    get triste() { return triste; }, set triste(v) { triste = !!v; },   // v259 (37-feliz)
+    suspira() { anim = { tipo: 'suspiro', t0: performance.now(), dur: 1400 }; },
+    ronrona() { const t = performance.now(); anim = { tipo: 'ronrona', t0: t, dur: 1300 }; fimFecha = t + 1150; musica.ronrono(); fala('rrr'); },
   };
 })();
 const stageColor = () => { renderer.setClearColor(new THREE.Color(getComputedStyle(document.querySelector('.stage')).backgroundColor)); dirty = true; };
@@ -4107,6 +4139,7 @@ function faceCanvas(R, F, sh, S, vivo = null, tex = null) {   // v135: vivo = { 
 // O ratinho de brinquedo (v247: aparece andando sozinho e vai embora, ver abaixo). Arrastar o ratinho leva ele pelo chão: o gato segue com
 // os olhos, vira para ele e, quando ele chega perto, dá o bote (o pulinho). Uns 4 s depois, o gato volta a olhar para a frente.
 // Não sai na imagem de compartilhar nem no caderno (53-laco: desenhaNoQuadro). Medidas num gato de 50 (o ratinho tem ~20 de comprimento, sem o rabo).
+const passosCasa = [], naImagemNao = [];   // v261: o que some na imagem de compartilhar (53-laco), como o ratinho   // v260: o que roda a cada quadro junto com o ratinho (53-laco); os brinquedos (44, fora do site) entram aqui
 const ratinho = (() => {
   const g = new THREE.Group(); g.visible = false; scene.add(g);
   // v245/v246 (pedido do Gabriel: "no mesmo estilo artístico dos toscos"; pequeno, deitado, fofinho, sem patas, tipo ratinho robô): o ratinho é
@@ -4215,6 +4248,7 @@ const ratinho = (() => {
   // pouquinho virado para ele) e vai embora pelo outro lado, com som de motorzinho. Quem pegar brinca (arrasta); ao soltar, ele volta a andar e
   // vai embora pelo lado mais perto. Volta a aparecer de tempos em tempos. Só no quarto, sem tela por cima.
   const agora = () => performance.now();
+  let pausado = false;   // v260: com um brinquedo ligado (44-brinquedos) o ratinho sai e não volta até desligar
   let yaw = 0, alvoYaw = 0, arrasta = null, mexeu = 0, ultBote = 0, escala = 1, tAnt = 0, ultSegue = 0;
   let estado = 'fora', prox = agora() + 7000 + Math.random() * 6000, rota = [], pausa = 0;   // fora · anda · parado · pego
   const esc = () => (lastSize ? lastSize.y : 50) / 50 * .72;   // v248: o Gabriel pediu ainda menor
@@ -4281,7 +4315,7 @@ const ratinho = (() => {
     g.position.set(p.x, 0, p.z); mexeu = agora(); redesenha();
     if (!montando()) { const a = Math.atan2(p.x, p.z); alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); }   // o gato vira para o ratinho
     const t = agora();
-    if (Math.hypot(p.x, p.z) < R + 10 * escala && t - ultBote > 1600 && vivo.bote()) ultBote = t;   // chegou perto: bote
+    if (Math.hypot(p.x, p.z) < R + 10 * escala && t - ultBote > 1600 && vivo.bote()) { ultBote = t; if (arrasta !== null) dispatchEvent(new CustomEvent('cuidou', { detail: .05 })); }   // chegou perto: bote (v258: arrastado pela pessoa, conta para a felicidade)
   };
   canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho) e do toque no gato (41-vivo): quem pega o ratinho não gira nem cutuca
     if (!g.visible || !e.isPrimary || !emCima(e.clientX, e.clientY)) return;
@@ -4298,7 +4332,7 @@ const ratinho = (() => {
     grupo: g,
     passo() {   // no laço de desenho (53-laco)
       const t = agora(), dt = Math.min(.25, (t - (tAnt || t)) / 1000); tAnt = t;   // celular lento: anda pelo tempo, não pelos quadros
-      if (!lastSize || !emCasa() || lugares.atual.id !== 'quarto' || tela || telas.alguma()) { if (estado !== 'fora') { some(); prox = t + 8000; } return; }
+      if (!lastSize || !emCasa() || lugares.atual.id !== 'quarto' || tela || telas.alguma() || pausado) { if (estado !== 'fora') { some(); prox = t + 8000; } return; }
       const e = esc(); if (e !== escala) { escala = e; g.scale.setScalar(e); redesenha(); }
       if (estado === 'fora') { if (g.visible) { g.visible = false; redesenha(); } if (t > prox) aparece(); else return; }
       if (!g.visible) { g.visible = true; redesenha(); }
@@ -4320,6 +4354,7 @@ const ratinho = (() => {
       if (g.rotation.y !== yaw) g.rotation.y = yaw;
       if (!arrasta && mexeu && t - mexeu > 4000) { mexeu = 0; if (!montando()) alvo.giro = frente(); }   // foi embora ou largou: o gato volta para a frente
     },
+    get pausa() { return pausado; }, set pausa(v) { pausado = !!v; },   // v260
     get estado() { return estado; },   // para os testes (testes/ratinho.js)
     get pos() { return g.position.clone(); },
     aparece: () => aparece(),
@@ -4902,10 +4937,11 @@ renderer.setAnimationLoop(() => {
   if (MED) MED.laco++;
   if (tela) return;   // v210: com o quadro emprestado (o vídeo do app local grava por alguns segundos), quem desenha é quem pegou o quadro
   if (lugares.atual.fundo) { if (!telas.cobre()) lugares.atual.fundo.passo(); return; }   // v185/v203: num lugar sem o gato (lojinha, fliperama), só o fundo dele (paralaxe); com o jogo por cima, nada
-  if (telas.cobre()) return;   // v179: a lojinha também (v185: ela tem o próprio fundo); v174: o caderno aberto também para a cena 3D   // v147: com a navinha aberta a cena 3D fica parada (ela cobre a tela)
+  if (telas.cobre()) { for (const f of passosCasa) f(); return; }   // v263: os brinquedos (44) fecham com a tela por cima; v179: a lojinha também (v185: ela tem o próprio fundo); v174: o caderno aberto também para a cena 3D   // v147: com a navinha aberta a cena 3D fica parada (ela cobre a tela)
   if (emCasa()) {
     vivo.passo(performance.now());   // v135
     ratinho.passo();   // v244
+    for (const f of passosCasa) f();   // v260: brinquedos (44)
     if (!toques.size && Math.abs(giroV) > 1e-4) { giro += giroV; giroV *= .93; dirty = true; }
     // v119: câmera indo até a parte do gato de cada aba (rosto, costas); para sozinha perto do alvo
     if (alvo.zoom != null) { const d = alvo.zoom - zoom; zoom = Math.abs(d) < .003 ? alvo.zoom : zoom + d * .14; if (zoom === alvo.zoom) alvo.zoom = null; if (lastSize) casaCam(); dirty = true; }
@@ -4915,7 +4951,7 @@ renderer.setAnimationLoop(() => {
     if (Math.abs(dx) + Math.abs(dy) > .004 && tp - parT >= 30) { const k = 1 - .93 ** Math.min(4, (tp - parT) / 16.7); parT = tp; if (MED) MED.fundo++; par.x += dx * k; par.y += dy * k; aplicaPar(); dirty = true; }   // .004: menos que meio pixel
   }
   else {
-    vivo.quieto(); ratinho.passo();
+    vivo.quieto(); ratinho.passo(); for (const f of passosCasa) f();
     // v99: a câmera não desce abaixo de ~6° acima do chão, visto do pé do gato (altura >= 0,1 × distância no chão; mais baixo o chão sumia, ele só aparece com a câmera por cima)
     const dr = camera.position.distanceTo(controls.target) * Math.hypot(1, .1) || 1;   // || 1: no começo câmera e alvo coincidem (0/0 travava a câmera em NaN)
     controls.maxPolarAngle = Math.min(Math.PI * .56, Math.acos(Math.max(-1, Math.min(1, -controls.target.y / dr))) - Math.atan(.1));
@@ -4943,9 +4979,10 @@ const STORIES = { w: 1080, h: 1920, cima: 250, baixo: 520 };
 // A volta: tamanho da tela, câmera da casa refeita ou a câmera do estúdio onde a pessoa deixou, e um desenho.
 function desenhaNoQuadro(w, h, fn, { cima = 0, baixo = 0 } = {}) {
   const pr = renderer.getPixelRatio(), pos = camera.position.clone(), alvo = controls.target.clone();
-  tela = { w, h, cima, baixo }; ratinho.grupo.visible = false; renderer.setPixelRatio(1);   // v244: o ratinho não sai na imagem renderer.setSize(w, h, false); brilho.resize(w, h);
+  const viam = naImagemNao.map(g => g.visible);
+  tela = { w, h, cima, baixo }; ratinho.grupo.visible = false; for (const g of naImagemNao) g.visible = false; renderer.setPixelRatio(1); renderer.setSize(w, h, false); brilho.resize(w, h);   // v244: o ratinho não sai na imagem (v263: o comentário engolia o tamanho); v261: nem os brinquedos (44)
   const volta = () => {
-    tela = null; renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
+    tela = null; naImagemNao.forEach((g, i) => { g.visible = viam[i]; }); renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
     fit(); if (!emCasa()) { camera.position.copy(pos); controls.target.copy(alvo); controls.update(); }
     desenha();
   };
@@ -6404,8 +6441,8 @@ jogo({ id: 'espaco', nome: 'tosco no espaço', abre: () => navinha.abre(),
 /* ---------- v179: cofrinho e lojinha (versão C, papelão). Seções na ordem: navinha, caderno, casa, acessórios; seção sem item não aparece.
    Cada item: desenho (item.desenho() ou a moeda), nome e um botão: preço / faltam N (apagado) / usar / em uso (toque tira). ---------- */
 const MOEDA_SVG = "<svg class=\"moeda\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8.5\" fill=\"#e8b84a\" stroke=\"#8a6416\" stroke-width=\"1.5\"/><circle cx=\"10\" cy=\"10\" r=\"5.2\" fill=\"none\" stroke=\"#a87c22\" stroke-width=\"1.2\"/></svg>";
-const SECOES_LOJA = [['navinha', ['nave', 'rastro']], ['caderno', ['moldura', 'folha', 'brilho']], ['casa', ['fundo']], ['acessorios', ['acc']]];
-const SECAO_NOME = { navinha: 'navinha', caderno: 'caderno', casa: 'casa', acessorios: 'acessórios' };
+const SECOES_LOJA = [['navinha', ['nave', 'rastro']], ['caderno', ['moldura', 'folha', 'brilho']], ['casa', ['fundo']], ['acessorios', ['acc']], ['brinquedos', ['brinquedo']]];   // v261: brinquedos do quarto (44, fora do site: lá a seção não aparece)
+const SECAO_NOME = { navinha: 'navinha', caderno: 'caderno', casa: 'casa', acessorios: 'acessórios', brinquedos: 'brinquedos' };
 const lojinha = document.createElement('section'); lojinha.id = 'lojinha'; lojinha.hidden = true; lojinha.setAttribute('role', 'dialog'); lojinha.setAttribute('aria-modal', 'true'); lojinha.setAttribute('aria-label', 'Lojinha');
 lojinha.innerHTML = '<div class="caixa"><button class="fecha" aria-label="Fechar a lojinha"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
   '<div class="topo"><h2>lojinha</h2><div class="saldo" aria-live="polite"></div></div><div class="lista"></div></div>' +
@@ -6419,6 +6456,7 @@ const botaoItem = it => {
   if (carteira.usando(it.tipo) === it.id) return '<button class="b em" data-a="tira">em uso</button>';
   if (it.tipo === 'acc' && carteira.tem(it.id)) return '<button class="b" data-a="poe">pôr no gato</button>';   // v183
   if (it.tipo === 'brilho' && carteira.tem(it.id)) return '<button class="b" data-a="caderno">usar no caderno</button>';   // o brilho vai em cada adesivo, no adesivo grande
+  if (it.tipo === 'brinquedo' && carteira.tem(it.id)) return '<span class="b em">no quarto</span>';   // v261: brinca-se pelo botão do quarto
   if (carteira.tem(it.id)) return '<button class="b" data-a="usa">usar</button>';
   const falta = it.preco - carteira.moedas;
   return falta > 0 ? `<button class="b" data-a="falta" aria-disabled="true">${MOEDA_SVG}${it.preco}<small>faltam ${falta}</small></button>` : `<button class="b preco" data-a="compra">${MOEDA_SVG}${it.preco}</button>`;
