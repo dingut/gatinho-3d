@@ -256,6 +256,25 @@ body.so-gato #barra{justify-content:flex-end}
   #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   body:is(.so-gato,:not([data-lugar=quarto])) :is(#armarioBtn,#fechaArm){display:none!important}
 }
+/* v249: a cozinha: botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
+#comer{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#comer[hidden],body:is(.so-gato,.armario) #comer,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) #comer{display:none}
+#comer .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#comer .dar:active{transform:scale(.9)}
+#comer .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} #comer .dar svg .f{fill:currentColor;stroke:none}
+#comer .dar.cheia svg{opacity:.5}
+#comer .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
+@keyframes pede{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
+#comer .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+#comer .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
+#comer .dar.pede .nivel b{background:#e0866f}
+.balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+.balao-tigela[hidden]{display:none}
+.balao-tigela b{font-weight:400;font-size:26px}
+.balao-tigela small{display:block;margin-top:3px;font:13px system-ui,sans-serif;opacity:.7}
+.balao-tigela::after{content:'';position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-8px;background:#fbf4e4;border:solid #2c1d10;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);border-radius:0 0 4px 0}
+.balao-tigela.pula{animation:balao .28s ease-out}
+@media (max-width:820px){#comer{top:calc(12px + env(safe-area-inset-top));bottom:auto}}   /* celular: em cima (embaixo o gato e os botões dos lugares não deixam espaço) */
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
 #jogo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(12,9,8,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
@@ -2881,6 +2900,7 @@ const emCasa = () => !raw && !studio;
 function modo() {
   const c = emCasa();
   scene.background = null; controls.enabled = !c; contato.visible = c;
+  for (const k in CASAS) if (CASAS[k].coisas) CASAS[k].coisas.visible = c && k === casaNome;   // v249: o que é do cômodo (tigelas da cozinha) só nele
   if (c) {
     const L = casaAtual().luz;   // v182: as luzes são do quarto (CASAS)
     key.color.set(L.key[0]); key.intensity = L.key[1]; frente.color.set(L.frente[0]); frente.intensity = L.frente[1]; scene.environmentIntensity = L.env;
@@ -2928,14 +2948,15 @@ function casaCam() {
   const [lL, lR, lT, lB] = livre(), dc = (lL - lR) / 2 / telaW(), dv = (lT - lB) / 2 / telaH();
   const gx = pe[0] * W + (ru - pe[0] * W) * e, gy = vf - alto * H * .5 + (rv - vf + alto * H * .5) * e;
   const cabe = (V, g, T, d) => Math.min((T - g) / Math.max(.01, .5 - d), d > -.5 ? g / (.5 + d) : Infinity);   // maior recorte que põe g em (.5 + d) sem sair da foto
-  let s = 1; if (dc) s = Math.min(s, cabe(Vw, gx, W, dc) / Vw); if (dv) s = Math.min(s, cabe(Vh, gy, H, dv) / Vh);
+  const cheio = (matchMedia('(max-width: 820px)').matches && casaAtual().celGato) || .64;   // v249: no celular a cozinha mostra o gato menor (as tigelas cabem do lado); o gato fica mais embaixo, sem centrar na altura
+  let s = 1; if (dc) s = Math.min(s, cabe(Vw, gx, W, dc) / Vw); if (dv && cheio === .64) s = Math.min(s, cabe(Vh, gy, H, dv) / Vh);
   // sem passar do tamanho em que o gato (alto) ocupa 72% da altura livre; e nunca afasta mais que a aproximação pedida (rosto)
   const livreH = Math.max(.3, 1 - (lT + lB) / telaH()), sMin = alto * H / Vh / (.72 * livreH);
-  const sAlvo = e < .5 ? alto * H / Vh / (.64 * livreH * zs) : Infinity;
+  const sAlvo = e < .5 ? alto * H / Vh / (cheio * livreH * zs) : Infinity;
   if (z1 === 1) zLonge = Math.min(1, Math.max(.3, alto * H / (Vh * .64 * livreH)));   // zoom em que o recorte vira a foto inteira   // v120: com o gato inteiro, ele ocupa ~64% da altura livre (destaque); antes ficava menor que a metade
   s = Math.min(1, Math.max(Math.min(s, sAlvo), sMin, .6)); Vw *= s; Vh *= s;
   // v121: a foto tem pouco chão embaixo do gato; no celular ela pode acabar atrás da faixa de vidro (borrada, não se vê o fim): assim o gato sobe inteiro, pés acima da faixa
-  const fundoFaixa = Vh * lB / telaH() * .92;
+  const fundoFaixa = cheio === .64 ? Vh * lB / telaH() * .92 : 0;   // v251: na cozinha do celular (gato menor) a foto já vai até embaixo; passar dela mostrava o chão esticado
   const ox = cl(gx - Vw * (.5 + dc), 0, W - Vw), oy = cl(gy - Vh * (.5 + dv), 0, H - Vh + fundoFaixa);
   sala.montar(camera);   // v113: quarto 3D com a foto projetada desta câmera
   base.pos.copy(camera.position); base.quat.copy(camera.quaternion); base.piv.set(0, lastSize.y * .45, 0); base.vo = [W, H, ox, oy, Vw, Vh];
@@ -2947,6 +2968,7 @@ function casaCam() {
   Object.assign(key.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: m * 6 }); key.shadow.camera.updateProjectionMatrix();
   frente.position.set(...casaAtual().luz.fPos.map(v => v * m));
   const r = Math.max(lastSize.x, lastSize.z) * 1.1; contato.scale.set(r, r, 1);
+  casaAtual().arruma?.();   // v249: as tigelas da cozinha acompanham o tamanho do gato
 }
 // giro do gato: arrastar gira (com embalo), roda do mouse e pinça aproximam
 /* ---------- brilho (v106, pedido do Gabriel): bloom leve, como na imagem de referência (luz do sol "estourando" em volta do gato).
@@ -3853,56 +3875,100 @@ const ratinho = (() => {
   // (cone de pontas redondas, da traseira ao focinho) com a base lisa no chão; orelhas em concha; olhos pintados rentes, como os dos toscos.
   // Medidas num gato de 50 (o ratinho tem ~15 de comprimento, sem o rabo). RATOS: os jeitos que o Gabriel vê para escolher.
   const ell = (x, y, z, c, r) => sdEll(x - c[0], y - c[1], z - c[2], r[0], r[1], r[2]);
+  const nrm = v => { const m = Math.hypot(...v); return v.map(a => a / m); };
   const RABO = [[0, 1.6, -6.4], [1.3, .55, -8.8], [3.6, .45, -10.4], [3.4, .45, -13.2], [1, .5, -14.6]];
-  const rabo = (x, y, z) => { let d = 1e9; for (let i = 0; i < RABO.length - 1; i++) d = Math.min(d, sdCone(x, y, z, RABO[i], RABO[i + 1], .55 - .05 * i, .5 - .05 * i)); return d; };
+  const rabo = (x, y, z, dz = 0) => { z -= dz; let d = 1e9; for (let i = 0; i < RABO.length - 1; i++) d = Math.min(d, sdCone(x, y, z, RABO[i], RABO[i + 1], .55 - .05 * i, .5 - .05 * i)); return d; };
   const ORELHAS = [[-2.2, 6.3, .6], [2.2, 6.3, .6]];
   // v248 (pedido do Gabriel): duas rodinhas atrás, nos lados (disco de pneu escuro com o eixo claro), encostando no chão
   const RODAS = [-3.55, 3.55], RODA = { y: 1.25, z: -3.2, r: 1.25, h: .42 };
-  const roda = (x, y, z, wx) => { const q = Math.hypot(y - RODA.y, z - RODA.z) - RODA.r + .3, w = Math.abs(x - wx) - RODA.h + .3; return Math.min(Math.max(q, w), 0) + Math.hypot(Math.max(q, 0), Math.max(w, 0)) - .3; };
+  const roda = (x, y, z, wx, rz = RODA.z) => { const q = Math.hypot(y - RODA.y, z - rz) - RODA.r + .3, w = Math.abs(x - wx) - RODA.h + .3; return Math.min(Math.max(q, w), 0) + Math.hypot(Math.max(q, 0), Math.max(w, 0)) - .3; };
   const OLHOS = [[-1.35, 3.95, 4.5], [1.35, 3.95, 4.5]], NARIZ = [0, 2.25, 8.35];
   const RATOS = {
     E: { nome: 'cinza, olho de tosco', corpo: 0xa69d95, olho: 'tosco' },
     F: { nome: 'branquinho, olho de botão', corpo: 0xebe3d8, olho: 'botao' },
     G: { nome: 'caramelo, olho de tosco', corpo: 0xc39062, olho: 'tosco' },
+    // v250 (pedido do Gabriel: o G com a textura dos gatos, "meio chanfrado"): N igual à dos gatos (covinhas do mesmo tamanho na tela), O mais funda
+    N: { nome: 'caramelo martelado', corpo: 0xc39062, olho: 'tosco', tex: .2, texS: 1.7 },
+    O: { nome: 'caramelo bem martelado', corpo: 0xc39062, olho: 'tosco', tex: .3, texS: 1.4 },
+    // v249 (pedido do Gabriel: "3 novos designs"): H de corda (a chave de dar corda nas costas), I robozinho (antena e parafusos), J bolinha
+    H: { nome: 'de corda', corpo: 0x9d958e, olho: 'tosco',
+      extra: (x, y, z) => { const haste = sdCone(x, y, z, [0, 6, -1.6], [0, 7.4, -1.6], .32, .32);   // a chave de corda: haste e duas abas
+        return Math.min(haste, ell(x, y, z, [0, 8.1, -2.75], [.24, .85, 1.15]), ell(x, y, z, [0, 8.1, -.45], [.24, .85, 1.15])); },
+      corExtra: (x, y, z) => y > 6.4 && Math.abs(z + 1.6) < 2.6 && Math.abs(x) < .6 ? 'metal' : null },
+    I: { nome: 'robozinho', corpo: 0xd8cec0, olho: 'botao',
+      orelhaR: [1.7, 1.7, .55], concha: false,
+      extra: (x, y, z) => Math.min(sdCone(x, y, z, [0, 5.4, 2.2], [.6, 9.2, 1.4], .22, .16), ell(x, y, z, [.62, 9.6, 1.4], [.85, .85, .85])),   // antena com bolinha
+      corExtra: (x, y, z) => {
+        if (Math.hypot(x - .62, y - 9.6, z - 1.4) < 1) return 'rosa';
+        if (y > 6 && Math.hypot(x - .3, z - 1.8) < .5) return 'metal';
+        for (const sx of [-1, 1]) if (Math.abs(x - sx * 3.3) < .8 && Math.hypot(y - 3.4, z - .4) < .42) return 'escuro';   // parafusinhos dos lados
+        return null; } },
+    // v249 (pedido do Gabriel: "diferentes do modelo inteiro do de agora, mas na estética tosco"): K em pé como um tosquinho, L cubinho, M panqueca
+    K: { nome: 'em pé', corpo: 0x9a928b, olho: 'tosco', olhoR: 1.2, tex: .07, caixa: [-7, -1, -14, 7, 13.5, 8],
+      gota: (x, y, z) => smin(ell(x, y, z, [0, 4.2, 0], [3.7, 4.3, 3.3]), ell(x, y, z, [0, 8.4, .2], [2.9, 2.7, 2.6]), 1.8),
+      orelhas: [[-2, 10.9, -.2], [2, 10.9, -.2]], orelhaR: [1.55, 1.55, .6], olhos: [[-1.1, 8.7, 0], [1.1, 8.7, 0]], nariz: [0, 7.5, 0],
+      raboDz: 3.2, rodaZ: -1.4, rodaX: 3.05 },
+    L: { nome: 'cubinho', corpo: 0xe2d6c6, olho: 'tosco', olhoR: 1.25, tex: .07, caixa: [-7, -1, -14, 7, 10, 8],
+      gota: (x, y, z) => { const r = 1.6, q = [Math.abs(x) - 3.2 + r, Math.abs(y - 3.6) - 3.3 + r, Math.abs(z - .5) - 3.8 + r];
+        return Math.hypot(Math.max(q[0], 0), Math.max(q[1], 0), Math.max(q[2], 0)) + Math.min(Math.max(...q), 0) - r; },
+      orelhas: [[-2, 7.2, 1.2], [2, 7.2, 1.2]], orelhaR: [1.45, 1.45, .55], olhos: [[-1.35, 4.7, 0], [1.35, 4.7, 0]], nariz: [0, 3.1, 0],
+      raboDz: 1.3, rodaZ: -2.2, rodaX: 3.45 },
+    M: { nome: 'panqueca', corpo: 0xc39062, olho: 'tosco', olhoR: 1.15, tex: .07, olhoDir: [0, .3, 1], caixa: [-8, -1, -14, 8, 8, 9],
+      gota: (x, y, z) => ell(x, y, z, [0, 2.2, 0], [5, 2.1, 5.6]),
+      orelhas: [[-2.6, 4.3, .6], [2.6, 4.3, .6]], orelhaR: [1.75, 1.75, .6], olhos: [[-1.5, 2.7, 2], [1.5, 2.7, 2]], nariz: [0, 1.9, 2],
+      raboDz: .9, rodaZ: -3, rodaX: 3.95 },
+    J: { nome: 'bolinha', corpo: 0xc9a27a, olho: 'tosco',
+      gota: (x, y, z) => smin(ell(x, y, z, [0, 3.7, 0], [3.9, 3.6, 4.2]), ell(x, y, z, [0, 2.9, 3.7], [1.6, 1.4, 2]), 1.2),
+      orelhas: [[-2.3, 6.6, 0], [2.3, 6.6, 0]], orelhaR: [2.5, 2.55, .8], olhos: [[-1.35, 4.4, 3.5], [1.35, 4.4, 3.5]], nariz: [0, 2.85, 5.65],
+      raboDz: 2.4, rodaZ: -1.6, rodaX: 3.75 },
   };
   const PNEU = new THREE.Color(0x2b2420), EIXO = new THREE.Color(0xd8cfc4), BRANCO = new THREE.Color(0xf6efe6), PRETO = new THREE.Color(0x1c1411), ROSA = new THREE.Color(0xe3a0a0);
   function fazRato(R) {
+    // olhos e nariz grudam na superfície: anda do ponto dado para fora (direção do olhar) até sair da massinha
+    const gota0 = R.gota || ((x, y, z) => sdCone(x, y, z, [0, 3.7, -2.6], [0, 2.3, 7.6], 4.3, .95)), dirO = nrm(R.olhoDir || [0, 0, 1]);
+    const fora = (p, v) => { if (!R.caixa) return p; const q = [...p]; for (let i = 0; i < 300 && gota0(...q) < 0; i++) for (let j = 0; j < 3; j++) q[j] += v[j] * .05; return q; };
+    const OR = R.orelhas || ORELHAS, OrR = R.orelhaR || [2, 2.05, .75], OL = (R.olhos || OLHOS).map(o => R.caixa ? fora(o, dirO).map((a, j) => a - dirO[j] * .45 * (R.olhoR || 1)) : o), NA = fora(R.nariz || NARIZ, [0, 0, 1]), oR = R.olhoR || 1, RZ = R.rodaZ ?? RODA.z, RW = R.rodaX ? [-R.rodaX, R.rodaX] : RODAS;
     const sdf = (x, y, z) => {
-      let d = sdCone(x, y, z, [0, 3.7, -2.6], [0, 2.3, 7.6], 4.3, .95);   // a gota: traseira gorda, focinho fino
-      for (const o of ORELHAS) {   // orelha em concha: um disco gordinho com a frente afundada
-        const e = smax(ell(x, y, z, o, [2, 2.05, .75]), -ell(x, y, z, [o[0], o[1] + .15, o[2] + .65], [1.45, 1.5, .55]), .25);
+      let d = gota0(x, y, z);   // o corpo (a gota: traseira gorda, focinho fino; ou o do jeito)
+      for (const o of OR) {   // orelha em concha: um disco gordinho com a frente afundada
+        const e0 = ell(x, y, z, o, OrR), e = R.concha === false ? e0 : smax(e0, -ell(x, y, z, [o[0], o[1] + .15, o[2] + .65], [OrR[0] * .72, OrR[1] * .73, .55]), .25);
         d = smin(d, e, .7);
       }
-      if (R.olho === 'botao') for (const o of OLHOS) d = smin(d, ell(x, y, z, o, [.55, .55, .55]), .2);   // olhinho de botão
-      d = smin(d, ell(x, y, z, NARIZ, [.55, .48, .48]), .3);
-      d = smin(d, rabo(x, y, z), .5);
+      if (R.olho === 'botao') for (const o of OL) d = smin(d, ell(x, y, z, o, [.55, .55, .55]), .2);   // olhinho de botão
+      d = smin(d, ell(x, y, z, NA, [.55, .48, .48]), .3);
+      d = smin(d, rabo(x, y, z, R.raboDz), .5);
+      if (R.extra) d = smin(d, R.extra(x, y, z), .3);
       d = smax(d, .3 - y, .5);   // base lisa no chão (o robô desliza)
-      for (const w of RODAS) d = Math.min(d, roda(x, y, z, w));   // v248: duas rodinhas atrás, uma de cada lado
-      if (d < 1) d += .035 * hammer(x, y, z, 1.1);   // a textura martelada dos toscos, bem de leve (fofinho)
+      for (const w of RW) d = Math.min(d, roda(x, y, z, w, RZ));   // v248: duas rodinhas atrás, uma de cada lado
+      if (d < 1) {   // olhos e nariz ficam lisos (a pintura precisa da superfície lisa, como no rosto dos gatos)
+        let liso = Math.hypot(x - NA[0], y - NA[1], z - NA[2]) / 1.1; for (const o of OL) liso = Math.min(liso, Math.hypot(x - o[0], y - o[1], z - o[2]) / (1.5 * oR));
+        d += (R.tex || .035) * hammer(x, y, z, R.texS || 1.1) * Math.min(1, Math.max(0, liso - 1) * 1.5);
+      }   // a textura martelada dos toscos, bem de leve (fofinho)
       return d;
     };
-    const geo = mesh(sdf, { min: { x: -7, y: -1, z: -16 }, max: { x: 7, y: 9.5, z: 10 } }, .17);
+    const cx = R.caixa || [-7, -1, -16, 7, 9.5, 10], geo = mesh(sdf, { min: { x: cx[0], y: cx[1], z: cx[2] }, max: { x: cx[3], y: cx[4], z: cx[5] } }, .17);
     const P = geo.attributes.position.array, cor = new Float32Array(P.length), corpo = new THREE.Color(R.corpo), c = new THREE.Color();
     for (let i = 0; i < P.length; i += 3) {
       const x = P[i], y = P[i + 1], z = P[i + 2]; c.copy(corpo);
-      for (const [n, o] of OLHOS.entries()) {
-        const d = Math.hypot(x - o[0], (y - o[1]) * .85, z - o[2]);
+      for (const [n, o] of OL.entries()) {
+        const d = Math.hypot(x - o[0], (y - o[1]) * .85, z - o[2]) / oR;
         if (R.olho === 'botao') { if (Math.hypot(x - o[0], y - o[1], z - o[2]) < .62) c.copy(PRETO); }
         else if (d < 1) {   // olho de tosco: branco grande e a bolinha preta olhando um pouco para a frente e para fora
-          const pp = [o[0] + (n ? .18 : -.18), o[1] + .12, o[2] + .38]; c.copy(Math.hypot(x - pp[0], y - pp[1], z - pp[2]) < .42 ? PRETO : BRANCO);
+          const pp = [o[0] + (n ? .18 : -.18) * oR + dirO[0] * .38 * oR, o[1] + .12 * oR + dirO[1] * .38 * oR, o[2] + dirO[2] * .38 * oR]; c.copy(Math.hypot(x - pp[0], y - pp[1], z - pp[2]) < .42 * oR ? PRETO : BRANCO);
         }
       }
-      if (Math.hypot(x - NARIZ[0], y - NARIZ[1], z - NARIZ[2]) < .62) c.copy(ROSA);
-      for (const w of RODAS) if (roda(x, y, z, w) < .12 && Math.abs(x) > 3.2) c.copy(Math.hypot(y - RODA.y, z - RODA.z) < .5 ? EIXO : PNEU);
-      for (const o of ORELHAS) if (z > o[2] + .05 && Math.hypot(x - o[0], y - o[1] - .15) < 1.5) c.copy(ROSA);   // dentro da concha
-      if (rabo(x, y, z) < .25 && z < -6.6) c.copy(ROSA);
+      if (Math.hypot(x - NA[0], y - NA[1], z - NA[2]) < .62) c.copy(ROSA);
+      for (const w of RW) if (roda(x, y, z, w, RZ) < .12 && Math.abs(x) > Math.abs(w) - .35) c.copy(Math.hypot(y - RODA.y, z - RZ) < .5 ? EIXO : PNEU);
+      for (const o of OR) if (z > o[2] + .05 && Math.hypot(x - o[0], y - o[1] - .15) < OrR[0] * .75) c.copy(ROSA);   // dentro da concha
+      if (rabo(x, y, z, R.raboDz) < .25 && z < -6.6 + (R.raboDz || 0)) c.copy(ROSA);
+      const ce = R.corExtra?.(x, y, z); if (ce) c.copy(ce === 'metal' ? EIXO : ce === 'rosa' ? ROSA : PNEU);
       cor.set([c.r, c.g, c.b], i);
     }
     geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
     const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0 })); m.castShadow = m.receiveShadow = true;
     return m;
   }
-  let tipo = 'G', corpoRato   // v246: o Gabriel escolheu o G (caramelo, olho de tosco) = null;
+  let tipo = 'N', corpoRato = null;   // v246: o Gabriel escolheu o G (caramelo, olho de tosco); v251: o N (o G com a textura dos gatos)
   const trocaRato = t => { tipo = t; if (corpoRato) { g.remove(corpoRato); corpoRato.geometry.dispose(); } corpoRato = fazRato(RATOS[t]); g.add(corpoRato); renderer.shadowMap.needsUpdate = true; dirty = true; };
   trocaRato(tipo);
   const ray = new THREE.Raycaster(), chao = new THREE.Plane(new V3(0, 1, 0), 0);
@@ -3935,7 +4001,7 @@ const ratinho = (() => {
         const c = sg.c, t = c.currentTime, osc = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), f = c.createBiquadFilter(), v = c.createGain();
         osc.type = 'sawtooth'; osc.frequency.value = 150; lfo.frequency.value = 11; lg.gain.value = 22; lfo.connect(lg).connect(osc.frequency);
         f.type = 'lowpass'; f.frequency.value = 1400; f.Q.value = 4;
-        v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.22, t + .12);   // v248: o Gabriel achou baixo
+        v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.12, t + .12);   // v248: o Gabriel achou baixo (.045); v249: .22 alto demais
         osc.connect(f).connect(v).connect(sg.efeitos); osc.start(t); lfo.start(t); o = { c, osc, lfo, v };
       },
       desliga() {
