@@ -3007,8 +3007,8 @@ const brilho = (() => {
   };
 })();
 const toques = new Map(); let pinch0 = 0, zoom0 = 1, tMove = 0;
-// v243 (pedido do Gabriel): o gato só gira e aproxima montando (armário aberto) ou no só o gato; fora disso arrastar é do carinho (parte 2)
-const podeGirar = () => document.body.classList.contains('armario') || document.body.classList.contains('so-gato');
+// v243 o gato só girava montando; v248 (pedido do Gabriel): volta a girar e aproximar em casa também, fora do armário (o ratinho pega o toque antes)
+const podeGirar = () => true;
 const setZoom = z => { zoom = Math.min(3.5, Math.max(document.body.classList.contains('so-gato') ? zLonge : 1, z)); if (lastSize) casaCam(); dirty = true; };
 canvas.addEventListener('pointerdown', e => {
   if (!emCasa()) return; canvas.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); giroV = 0; alvo.zoom = alvo.giro = null; giroAntes = null;
@@ -3856,13 +3856,16 @@ const ratinho = (() => {
   const RABO = [[0, 1.6, -6.4], [1.3, .55, -8.8], [3.6, .45, -10.4], [3.4, .45, -13.2], [1, .5, -14.6]];
   const rabo = (x, y, z) => { let d = 1e9; for (let i = 0; i < RABO.length - 1; i++) d = Math.min(d, sdCone(x, y, z, RABO[i], RABO[i + 1], .55 - .05 * i, .5 - .05 * i)); return d; };
   const ORELHAS = [[-2.2, 6.3, .6], [2.2, 6.3, .6]];
+  // v248 (pedido do Gabriel): duas rodinhas atrás, nos lados (disco de pneu escuro com o eixo claro), encostando no chão
+  const RODAS = [-3.55, 3.55], RODA = { y: 1.25, z: -3.2, r: 1.25, h: .42 };
+  const roda = (x, y, z, wx) => { const q = Math.hypot(y - RODA.y, z - RODA.z) - RODA.r + .3, w = Math.abs(x - wx) - RODA.h + .3; return Math.min(Math.max(q, w), 0) + Math.hypot(Math.max(q, 0), Math.max(w, 0)) - .3; };
   const OLHOS = [[-1.35, 3.95, 4.5], [1.35, 3.95, 4.5]], NARIZ = [0, 2.25, 8.35];
   const RATOS = {
     E: { nome: 'cinza, olho de tosco', corpo: 0xa69d95, olho: 'tosco' },
     F: { nome: 'branquinho, olho de botão', corpo: 0xebe3d8, olho: 'botao' },
     G: { nome: 'caramelo, olho de tosco', corpo: 0xc39062, olho: 'tosco' },
   };
-  const BRANCO = new THREE.Color(0xf6efe6), PRETO = new THREE.Color(0x1c1411), ROSA = new THREE.Color(0xe3a0a0);
+  const PNEU = new THREE.Color(0x2b2420), EIXO = new THREE.Color(0xd8cfc4), BRANCO = new THREE.Color(0xf6efe6), PRETO = new THREE.Color(0x1c1411), ROSA = new THREE.Color(0xe3a0a0);
   function fazRato(R) {
     const sdf = (x, y, z) => {
       let d = sdCone(x, y, z, [0, 3.7, -2.6], [0, 2.3, 7.6], 4.3, .95);   // a gota: traseira gorda, focinho fino
@@ -3874,6 +3877,7 @@ const ratinho = (() => {
       d = smin(d, ell(x, y, z, NARIZ, [.55, .48, .48]), .3);
       d = smin(d, rabo(x, y, z), .5);
       d = smax(d, .3 - y, .5);   // base lisa no chão (o robô desliza)
+      for (const w of RODAS) d = Math.min(d, roda(x, y, z, w));   // v248: duas rodinhas atrás, uma de cada lado
       if (d < 1) d += .035 * hammer(x, y, z, 1.1);   // a textura martelada dos toscos, bem de leve (fofinho)
       return d;
     };
@@ -3889,6 +3893,7 @@ const ratinho = (() => {
         }
       }
       if (Math.hypot(x - NARIZ[0], y - NARIZ[1], z - NARIZ[2]) < .62) c.copy(ROSA);
+      for (const w of RODAS) if (roda(x, y, z, w) < .12 && Math.abs(x) > 3.2) c.copy(Math.hypot(y - RODA.y, z - RODA.z) < .5 ? EIXO : PNEU);
       for (const o of ORELHAS) if (z > o[2] + .05 && Math.hypot(x - o[0], y - o[1] - .15) < 1.5) c.copy(ROSA);   // dentro da concha
       if (rabo(x, y, z) < .25 && z < -6.6) c.copy(ROSA);
       cor.set([c.r, c.g, c.b], i);
@@ -3907,7 +3912,7 @@ const ratinho = (() => {
   const agora = () => performance.now();
   let yaw = 0, alvoYaw = 0, arrasta = null, mexeu = 0, ultBote = 0, escala = 1, tAnt = 0, ultSegue = 0;
   let estado = 'fora', prox = agora() + 7000 + Math.random() * 6000, rota = [], pausa = 0;   // fora · anda · parado · pego
-  const esc = () => (lastSize ? lastSize.y : 50) / 50;
+  const esc = () => (lastSize ? lastSize.y : 50) / 50 * .72;   // v248: o Gabriel pediu ainda menor
   const raioGato = () => Math.max(lastSize.x, lastSize.z) / 2 + 7 * escala;
   const naTela = p => { const q = p.clone().project(camera), b = canvas.getBoundingClientRect(); return [b.left + (q.x + 1) / 2 * b.width, b.top + (1 - q.y) / 2 * b.height, q]; };
   const noChao = (x, y) => {
@@ -3929,8 +3934,8 @@ const ratinho = (() => {
         const sg = musica.som; if (o || !sg || sg.c.state !== 'running') return;
         const c = sg.c, t = c.currentTime, osc = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), f = c.createBiquadFilter(), v = c.createGain();
         osc.type = 'sawtooth'; osc.frequency.value = 150; lfo.frequency.value = 11; lg.gain.value = 22; lfo.connect(lg).connect(osc.frequency);
-        f.type = 'lowpass'; f.frequency.value = 850; f.Q.value = 3;
-        v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.045, t + .12);
+        f.type = 'lowpass'; f.frequency.value = 1400; f.Q.value = 4;
+        v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.22, t + .12);   // v248: o Gabriel achou baixo
         osc.connect(f).connect(v).connect(sg.efeitos); osc.start(t); lfo.start(t); o = { c, osc, lfo, v };
       },
       desliga() {
