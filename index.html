@@ -3424,6 +3424,261 @@ const comer = (() => {
     nivel, resta, dar, get st() { return st; },
   };
 })();
+/* ---------- v255 (fase A do roteiro, pedido do Daniel): o banheiro, com o gato. Entra pela roda de cômodos (55-roda), depois da cozinha. Foto, câmera e luz: CASAS.banheiro (31-casas).
+   Duas coisas para cuidar (desenho em docs/superpowers/specs/2026-12-10-cozinha-banheiro-design.md, seção Banheiro):
+   - sujeira: o gato vai sujando com o tempo (manchas marrons e depois escuras na própria massinha, das patas para cima); no banheiro
+     pega-se a esponja e esfrega o gato: saem bolhas de sabão e a sujeira baixa por inteiro (não precisa passar em cada lugar).
+     A sujeira só aparece em casa (quarto, cozinha, banheiro): nunca no armário, nas imagens, no caderno nem no pedido.
+   - caixinha de areia (massinha 3D, no chão ao lado do gato): de tempos em tempos aparece uma bolinha; tocar nela cata e dá moedas.
+   Tudo guardado no aparelho, pela hora, como a fome e a sede (35-cozinha). ---------- */
+lugar({ id: 'banheiro', nome: 'Banheiro', rotulo: 'Ir para o banheiro', ordem: 5, casa: 'banheiro', botao: false,
+  iconeRoda: '<svg viewBox="0 0 24 24"><path d="M3 12h18M4 12v2.5A4.5 4.5 0 0 0 8.5 19h7a4.5 4.5 0 0 0 4.5-4.5V12M7.5 19l-1 2M16.5 19l1 2M6 12V6.6a2 2 0 0 1 3.7-1.1"/><circle cx="14" cy="7.6" r="1.2"/><circle cx="17.2" cy="5.4" r=".9"/></svg>',   // banheira, na roda
+  aoAbrir: () => banho.mostra(), aoFechar: () => banho.esconde() });
+
+const banho = (() => {
+  const CHAVE = 'tosco-banho', agora = () => Date.now();
+  const SUJA = 48, BOLINHA = 4, MOEDAS = 3, LIMPA = 4;   // horas de limpo a muito sujo; uma bolinha a cada 4 h (4 lugares na areia); moedas por bolinha; segundos esfregando para tirar toda a sujeira (v255, Daniel)
+  // guardado: { limpo: quando estava limpo (a sujeira conta dali), bolas: [quando cada lugar da areia ganha a bolinha] }
+  // primeira vez: um pouco sujo e duas bolinhas na areia (as outras vêm a cada 4 h)
+  const st = (() => { try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s?.limpo && s?.bolas?.length === 4) return s; } catch {}
+    const t = agora(); return { limpo: t - .35 * SUJA * HORA, bolas: [t - 1, t - 1, t + BOLINHA * HORA, t + 2 * BOLINHA * HORA] }; })();
+  const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
+  const sujo = () => Math.min(1, Math.max(0, (agora() - st.limpo) / (SUJA * HORA)));
+  const tem = i => agora() >= st.bolas[i], bolinhas = () => st.bolas.filter((_, i) => tem(i)).length;
+
+  // ---- a sujeira na massinha do gato: o material do corpo (paintMat, 41-vivo) ganha manchas por ruído no espaço do gato,
+  // das patas para cima conforme suja; marrom no começo, quase preto no fim. sujo = 0 fora de casa (armário, imagens, caderno, sem pintura).
+  const U = { sujo: { value: 0 }, sujoH: { value: 50 }, sujoB: { value: 0 } };
+  setTimeout(() => {   // o paintMat é do 41-vivo, que vem depois: liga quando o script todo já rodou (antes do primeiro gato ficar pronto)
+  const antes = paintMat.onBeforeCompile;
+  paintMat.onBeforeCompile = (sh, r) => {
+    antes(sh, r); Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vSuj;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSuj = position;');
+    sh.fragmentShader = `uniform float sujo, sujoH, sujoB; varying vec3 vSuj;
+float sujH3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(sujH3(i), sujH3(i + vec3(1, 0, 0)), f.x), mix(sujH3(i + vec3(0, 1, 0)), sujH3(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(sujH3(i + vec3(0, 0, 1)), sujH3(i + vec3(1, 0, 1)), f.x), mix(sujH3(i + vec3(0, 1, 1)), sujH3(i + 1.), f.x), f.y), f.z); }
+` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  if (sujo > 0.) {
+    vec3 q = vSuj * (50. / sujoH);   // em medidas de um gato de 50
+    float alto = clamp((vSuj.y - sujoB) / sujoH, 0., 1.);
+    float n = sujVN(q * .3) * .6 + sujVN(q * 1.1) * .28 + sujVN(q * 4.) * .12;
+    float lim = .7 - sujo * .32 + alto * .28;   // de baixo para cima: as patas sujam primeiro, a cabeça por último
+    float m = smoothstep(lim, lim + .05, n) + step(1. - sujo * .06, sujH3(floor(q * 3.))) * .7;   // manchas + pontinhos de poeira
+    vec3 cor = mix(vec3(.2, .11, .05), vec3(.035, .028, .022), smoothstep(.45, 1., sujo) * sujVN(q * .5 + 7.));
+    diffuseColor.rgb = mix(diffuseColor.rgb, cor, clamp(m, 0., 1.) * .85 * smoothstep(0., .1, sujo));   // quase limpo some tudo (limpinho não deixa mancha)
+  }`);
+  };
+  paintMat.needsUpdate = true;
+  });
+  scene.onBeforeRender = () => {
+    const b = cat.children[0]?.geometry.boundingBox, cl = document.body.classList;
+    U.sujo.value = emCasa() && !tela && !cl.contains('armario') && !cl.contains('so-gato') ? sujo() : 0;
+    if (b) { U.sujoH.value = b.max.y - b.min.y; U.sujoB.value = b.min.y; }
+  };
+
+  // ---- a caixinha de areia: bandeja retangular de massinha (verde-água, borda creme), areia com pontinhos; as bolinhas são torrões de areia
+  const g = new THREE.Group(); g.visible = false; scene.add(g); CASAS.banheiro.coisas = g;
+  const C = h => new THREE.Color(h), VERDE = C(0x78b3a4), CREME = C(0xeadcc0), AREIA = C(0xdcc69c), TORRAO = C(0xa48a62);
+  const CX = { L: 11, P: 7.5, H: 4.2, areia: 3.2 };   // baixinha: a câmera do banheiro vê a areia e as bolinhas por cima da borda
+  const rr = (x, z, a, b, r) => { const qx = Math.abs(x) - a + r, qz = Math.abs(z) - b + r; return Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - r; };
+  const caixa = (x, y, z) => {
+    const ab = y * .15;   // as paredes abrem um pouco para cima
+    let d = smax(smax(rr(x, z, CX.L + ab, CX.P + ab, 3.5), -y, .8), y - CX.H, 1);
+    d = smax(d, -smax(rr(x, z, CX.L - 1.4 + ab, CX.P - 1.4 + ab, 2.6), 1.2 - y, .6), .8);
+    d = smin(d, Math.hypot(rr(x, z, CX.L - .5 + CX.H * .15, CX.P - .5 + CX.H * .15, 3), y - CX.H) - .9, .6);   // borda gorda
+    d = Math.min(d, smax(rr(x, z, CX.L - 1.3 + ab, CX.P - 1.3 + ab, 2.6), y - CX.areia - .25 * Math.sin(x * .9) * Math.cos(z * 1.1), .5));   // areia
+    return d < 1 ? d + .05 * hammer(x, y, z, 1.1) : d;
+  };
+  const pinta = (geo, f) => { const P = geo.attributes.position.array, cor = new Float32Array(P.length), c = new THREE.Color();
+    for (let i = 0; i < P.length; i += 3) { f(P[i], P[i + 1], P[i + 2], c); cor.set([c.r, c.g, c.b], i); } geo.setAttribute('color', new THREE.BufferAttribute(cor, 3)); return geo; };
+  const massa = (geo, rough = .6) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: 0 })); m.castShadow = m.receiveShadow = true; return m; };
+  const pinga = (x, y, z) => Math.abs(Math.sin(x * 7.3 + z * 5.1) * Math.sin(z * 6.7 - y * 3.9));   // pontinhos da areia
+  const fazCaixa = () => massa(pinta(mesh(caixa, { min: { x: -14, y: -1, z: -10 }, max: { x: 14, y: 7, z: 10 } }, .22), (x, y, z, c) => {
+    const dentro = rr(x, z, CX.L - 1.3 + y * .15, CX.P - 1.3 + y * .15, 2.6) < .3 && y < CX.areia + .9;
+    if (dentro) { c.copy(AREIA).multiplyScalar(pinga(x, y, z) > .93 ? .72 : .95 + .1 * pinga(x * 2, y, z)); return; }
+    c.copy(y > CX.H - 1.2 ? CREME : VERDE);
+  }), .7);
+  const torrao = (x, y, z) => { const d = sdEll(x, y, z, 2.2, 1.5, 2); return d < 1 ? d + .18 * hammer(x, y, z, .55) : d; };
+  const fazTorrao = () => pinta(mesh(torrao, { min: { x: -3.4, y: -2.8, z: -3.2 }, max: { x: 3.4, y: 2.8, z: 3.2 } }, .14), (x, y, z, c) => { c.copy(TORRAO).multiplyScalar(pinga(x, y, z) > .9 ? .75 : .92 + .12 * pinga(x * 3, y, z)); });
+  const VAGAS = [[-5.5, -2.2, .4], [4.8, 2.4, 2.1], [-1.2, 3.1, 4.4], [6.2, -3, 1.2]];   // x, z, giro de cada lugar na areia
+  const torroes = [], peca = new THREE.Group(); peca.rotation.y = -.35; g.add(peca);
+  let feito = false;
+  const faz = () => {   // a primeira vez que o banheiro abre (a malha demora um pouco)
+    feito = true; peca.add(fazCaixa());
+    const geo = fazTorrao(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 });
+    for (const [x, z, a] of VAGAS) { const m = new THREE.Mesh(geo, mat); m.position.set(x, CX.areia + 1, z); m.rotation.y = a; m.castShadow = true; torroes.push(m); peca.add(m); }
+  };
+  function arruma() {   // casaCam chama (o gato mudou de tamanho), e o relógio
+    if (!lastSize || casaNome !== 'banheiro') return;
+    if (!feito) faz();
+    const h = lastSize.y, s = h / 50, cel = matchMedia('(max-width: 820px)').matches, raio = 13;
+    g.scale.setScalar(s);
+    g.position.set(cel ? lastSize.x * .36 + raio * s : lastSize.x / 2 + raio * s + h * .08, 0, h * (cel ? .3 : .1));
+    torroes.forEach((m, i) => { m.visible = tem(i); });
+    renderer.shadowMap.needsUpdate = true; dirty = true;
+  }
+  CASAS.banheiro.arruma = arruma; CASAS.banheiro.celGato = .42;
+  const tela2d = v => { v.project(camera); const b = canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
+  const pontoTorrao = i => tela2d(torroes[i].getWorldPosition(new V3()));
+  const naTela = k => k === 'caixinha' ? tela2d(new V3(0, (CX.H + 2) * g.scale.y, 0).add(g.position)) : tela2d(new V3(0, (lastSize?.y || 50) * 1.04, 0));
+  const balao = fazBalao('banheiro', naTela);
+
+  // ---- a barra: esponja (com a barrinha da limpeza) e caixinha (barrinha das bolinhas na areia)
+  const bar = document.createElement('div'); bar.id = 'banho'; bar.hidden = true;
+  bar.innerHTML = `<button class="dar" data-b="esponja" aria-label="Pegar a esponja"><svg viewBox="0 0 24 24"><path d="M3.5 10.5c0-1.7 1.3-3 3-3h11c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-11c-1.7 0-3-1.3-3-3z"/><path d="M3.5 12h17"/><circle class="f" cx="8" cy="15.5" r="1"/><circle class="f" cx="12.5" cy="16.3" r=".9"/><circle class="f" cx="16.3" cy="15" r=".8"/><circle cx="18.6" cy="3.9" r="1.6"/><circle cx="14.7" cy="3.2" r="1"/></svg><i class="nivel"><b></b></i></button>`
+    + `<button class="dar" data-b="caixinha" aria-label="Caixinha de areia"><svg viewBox="0 0 24 24"><path d="M2.5 11.5h19l-1.6 6.8a2 2 0 0 1-1.9 1.5H6a2 2 0 0 1-1.9-1.5z"/><circle class="f" cx="9" cy="9.4" r="1.7"/><circle class="f" cx="13.8" cy="9.8" r="1.3"/></svg><i class="nivel"><b></b></i></button>`;
+  document.body.append(bar);
+  const btE = bar.querySelector('[data-b=esponja]'), btC = bar.querySelector('[data-b=caixinha]');
+  function atualiza() {
+    const s = sujo(), n = bolinhas();
+    btE.querySelector('b').style.width = Math.round((1 - s) * 100) + '%'; btE.classList.toggle('pede', s > .5); 
+    btE.title = `Limpeza: ${s < .05 ? 'limpinho' : s < .5 ? 'um pouco sujo' : 'muito sujo'}`;
+    btC.querySelector('b').style.width = Math.round(n / 4 * 100) + '%'; btC.classList.toggle('pede', n >= 3); btC.classList.toggle('cheia', !n);
+    btC.title = n ? `${n} bolinha${n > 1 ? 's' : ''} na areia` : 'Areia limpinha';
+    if (document.body.dataset.lugar === 'banheiro') arruma();
+  }
+
+  // ---- a esponja: com ela na mão, arrastar em cima do gato esfrega (e não gira); a esponja desenhada segue o dedo ou o mouse
+  const esp = document.createElement('div'); esp.className = 'esponja'; esp.hidden = true;
+  esp.innerHTML = '<svg viewBox="0 0 64 50"><rect x="4" y="15" width="56" height="31" rx="10" fill="#f2c84b" stroke="#2c1d10" stroke-width="2.5"/><rect x="4" y="6" width="56" height="14" rx="6" fill="#6aa86a" stroke="#2c1d10" stroke-width="2.5"/><g fill="#d6a42c"><circle cx="16" cy="31" r="3"/><circle cx="30" cy="37" r="2.4"/><circle cx="45" cy="29" r="3.2"/><circle cx="25" cy="26" r="1.8"/><circle cx="52" cy="38" r="1.6"/></g></svg>';
+  document.body.append(esp);
+  const esponja = { on: false };
+  let pega = null, ult = null, ultT = 0, caixaGato = null, rastro = 0;
+  const poe = (x, y) => { esp.style.left = x + 'px'; esp.style.top = y + 'px'; };
+  const retGato = () => {   // o gato na tela (caixa dele projetada), um pouco por dentro
+    const b = new THREE.Box3().setFromObject(cat), xs = [], ys = [];
+    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const [u, v] = tela2d(new V3(x, y, z)); xs.push(u); ys.push(v); }
+    const r = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], m = (r[2] - r[0]) * .08;
+    return [r[0] + m, r[1] + m, r[2] - m, r[3]];
+  };
+  function pegaEsponja(on) {
+    esponja.on = on; esp.hidden = !on; btE.classList.toggle('ativa', on); document.body.classList.toggle('com-esponja', on);
+    if (on) { const [x0, y0, x1, y1] = retGato(); poe((x0 + x1) / 2, (y0 + y1) / 2); balao('gato', sujo() < .02 ? 'Já está limpinho!' : 'Esfregue o gato!', 2.5); }
+    else pega = null;
+    atualiza();
+  }
+  function bolha(x, y) {
+    if (document.querySelectorAll('.bolha').length > 50) return;
+    const b = document.createElement('i'), t = 10 + Math.random() * 18; b.className = 'bolha';
+    Object.assign(b.style, { left: x + (Math.random() - .5) * 40 + 'px', top: y + (Math.random() - .5) * 24 + 'px', width: t + 'px', height: t + 'px' });
+    b.style.setProperty('--dx', (Math.random() - .5) * 50 + 'px'); b.addEventListener('animationend', () => b.remove()); document.body.append(b);
+  }
+  function esfrega(d, dt, x, y) {   // conta o tempo esfregando (mexendo em cima do gato): todo sujo sai em LIMPA segundos
+    const s = sujo(); rastro += d;
+    while (rastro > 16) { rastro -= 16; bolha(x, y); }
+    if (s <= 0 || d < 1.5) return;
+    const novo = Math.max(0, s - Math.min(dt, 120) / (LIMPA * 1e3));
+    st.limpo = agora() - novo * SUJA * HORA; dirty = true;
+    if (novo === 0) limpinho();
+  }
+  function limpinho() {
+    grava(); atualiza(); vivo.pula(); musica.pulo();   // a esponja continua na mão (limpo, ainda dá para esfregar e fazer bolhas)
+    for (let i = 0; i < 14; i++) { const [x0, y0, x1, y1] = retGato(); bolha(x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0)); }
+    dispatchEvent(new CustomEvent('cuidou', { detail: .1 }));   // v258: felicidade (37-feliz)
+    balao('gato', 'Limpinho!<small>até ficar sujo de novo: uns 2 dias</small>', 3.5);
+  }
+  canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho), do toque no gato (41-vivo) e do ratinho: com a esponja, arrastar esfrega
+    if (!esponja.on || !e.isPrimary) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    pega = e.pointerId; ult = [e.clientX, e.clientY]; ultT = performance.now(); caixaGato = retGato(); poe(e.clientX, e.clientY); esp.classList.add('esfrega');
+  }, true);
+  addEventListener('pointermove', e => {
+    if (!esponja.on) return;
+    if (e.pointerType === 'mouse' || pega === e.pointerId) poe(e.clientX, e.clientY);
+    if (pega !== e.pointerId) return;
+    const [x0, y0, x1, y1] = caixaGato, d = Math.hypot(e.clientX - ult[0], e.clientY - ult[1]), t = performance.now(), dt = t - ultT; ult = [e.clientX, e.clientY]; ultT = t;
+    if (e.clientX > x0 && e.clientX < x1 && e.clientY > y0 && e.clientY < y1) esfrega(d, dt, e.clientX, e.clientY);
+  }, true);
+  const solta = e => { if (pega !== e.pointerId) return; pega = null; esp.classList.remove('esfrega'); grava(); atualiza(); };
+  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+  canvas.addEventListener('click', e => { if (esponja.on) e.stopImmediatePropagation(); }, true);
+
+  // ---- catar as bolinhas: tocar perto de uma (na tela) tira ela e dá moedas; o lugar dela ganha outra depois das que já estão esperando
+  function cata(i, x, y) {
+    st.bolas[i] = Math.max(agora(), ...st.bolas) + BOLINHA * HORA; grava();
+    carteira.ganha(MOEDAS); dispatchEvent(new Event('carteira'));
+    const m = document.createElement('b'); m.className = 'ganhou'; m.textContent = '+' + MOEDAS; Object.assign(m.style, { left: x + 'px', top: y + 'px' });
+    m.addEventListener('animationend', () => m.remove()); document.body.append(m);
+    musica.moeda?.(); atualiza();
+  }
+  canvas.addEventListener('click', e => {
+    if (!g.visible || esponja.on || !feito) return;
+    let melhor = -1, dm = Math.max(26, 4 * g.scale.x * 2.2);
+    torroes.forEach((m, i) => { if (!m.visible) return; const [x, y] = pontoTorrao(i), d = Math.hypot(x - e.clientX, y - e.clientY); if (d < dm) { dm = d; melhor = i; } });
+    if (melhor >= 0) { e.stopImmediatePropagation(); const [x, y] = pontoTorrao(melhor); cata(melhor, x, y); }
+  }, true);
+  function conta() {   // o que o balão da caixinha diz
+    const n = bolinhas();
+    if (n) return `${n} bolinha${n > 1 ? 's' : ''} na areia<small>toque nelas: +${MOEDAS} moedas cada</small>`;
+    return `Areia limpinha<small>próxima bolinha às ${relogio(Math.min(...st.bolas))}</small>`;
+  }
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.dar'); if (!b) return;
+    if (b === btE) pegaEsponja(!esponja.on); else balao('caixinha', conta());
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && esponja.on) { pegaEsponja(false); e.stopImmediatePropagation(); } }, true);   // Esc solta a esponja antes de sair do banheiro
+  setInterval(() => { if (!bar.hidden) atualiza(); dirty = true; }, 3e4);   // a sujeira e as bolinhas vêm com o tempo
+  return {
+    mostra() { bar.hidden = false; atualiza(); },
+    esconde() { bar.hidden = true; pegaEsponja(false); balao(); },
+    sujo, bolinhas, pontoTorrao, retGato, U, get st() { return st; },
+  };
+})();
+/* ---------- v258 (pedido do Daniel; desenho em docs/arquivo/specs/2026-12-11-brincar-felicidade-design.md): a felicidade do gato ----------
+   Um número de 0 a 1, guardado no aparelho pela hora (como a fome e a sede): cai de 1 a 0 em 24 h e sobe com os avisos de cuidado,
+   que a cozinha, o banho, o carinho e os brinquedos mandam como evento: dispatchEvent(new CustomEvent('cuidou', { detail: quanto })).
+   Assim quem vai ao site não depende deste arquivo. Teto: fome, sede e sujeira altas não deixam a barra encher (o guardado não é cortado:
+   quando o gato come, a barra volta sozinha). O rosto do gato nunca muda por causa dela (Daniel: pareceria que a pessoa editou o gato). */
+const feliz = (() => {
+  const CHAVE = 'tosco-feliz', DIA = 24 * 36e5, agora = () => Date.now(), lim = x => Math.min(1, Math.max(0, x));
+  let st;
+  const recarrega = () => { st = null; try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (Number.isFinite(s?.v) && Number.isFinite(s?.t)) st = s; } catch {}
+    st ||= { v: .6, t: agora() }; };   // primeira vez (ou guardado quebrado): 0,6
+  recarrega();
+  const guardado = () => lim(st.v - (agora() - st.t) / DIA);
+  const teto = () => 1 - .5 * Math.max(comer.nivel('comida'), comer.nivel('agua'), banho.sujo());
+  const valor = () => Math.min(guardado(), teto());
+  function ganha(x) {
+    if (!Number.isFinite(x)) return;
+    st = { v: lim(guardado() + x), t: agora() };
+    try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {}
+    dispatchEvent(new CustomEvent('feliz'));
+  }
+  addEventListener('cuidou', e => ganha(e.detail));
+  return { valor, guardado, teto, ganha, recarrega };
+})();
+
+/* ---------- v259: o gato mostra a felicidade, sem mexer no rosto: um balãozinho com ícone (coração, nuvenzinha) em cima do gato e o jeito do
+   corpo (feliz: pulinho ou ronrono sozinho de vez em quando; triste: o toque rápido vira suspiro, e às vezes suspira sozinho). ---------- */
+(() => {
+  const COMODOS = ['quarto', 'cozinha', 'banheiro'];
+  const alto = () => {   // o alto do gato na tela
+    const b = new THREE.Box3().setFromObject(cat), v = new V3((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera), r = canvas.getBoundingClientRect();
+    return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height];
+  };
+  const baloes = Object.fromEntries(COMODOS.map(id => [id, fazBalao(id, alto)]));
+  const IC = {
+    coracao: '<svg class="ic-feliz ic-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+    nuvem: '<svg class="ic-feliz ic-nuvem" viewBox="0 0 24 24"><path d="M7 17.5h10a3.8 3.8 0 0 0 .4-7.6A5.5 5.5 0 0 0 6.8 9.6 4 4 0 0 0 7 17.5z"/><path d="M9 20.5l-.6 1.2M13 20.5l-.6 1.2M17 20.5l-.6 1.2"/></svg>',
+  };
+  const mostra = k => { const b = baloes[document.body.dataset.lugar]; if (b && emCasa()) b('gato', IC[k], 2); };
+  feliz.coracao = () => mostra('coracao');
+  feliz.nuvem = () => mostra('nuvem');
+  let antes = feliz.valor();
+  const confere = () => { const v = feliz.valor(); vivo.triste = v < .3; if (antes < .7 && v >= .7) feliz.coracao(); antes = v; };
+  addEventListener('feliz', confere); setTimeout(confere);   // depois do script inteiro (o vivo vem no 41)
+  new MutationObserver(() => { if (COMODOS.includes(document.body.dataset.lugar) && feliz.valor() < .3) setTimeout(feliz.nuvem, 600); })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
+  setInterval(() => {   // o jeito do corpo: no máximo uma vez a cada 30 s, só parado em casa
+    confere();
+    if (!emCasa() || telas.alguma() || document.body.classList.contains('armario') || vivo.estado.tipo || vivo.dorme || vivo.acariciando || Math.random() < .5) return;
+    const v = feliz.valor();
+    if (v > .7) Math.random() < .5 ? vivo.pula() : vivo.ronrona();
+    else if (v < .3) vivo.suspira();
+  }, 3e4);
+})();
 /* ---------- v138 (pedido do Gabriel): trilha sonora feita no próprio site (sem arquivo de música: o navegador toca as notas na hora).
    v139: só lo-fi (o Gabriel gostou muito da lo-fi): a de casa (piano elétrico, batida lenta e chiado de vinil) e mais versões,
    que se revezam. Começa baixinho no primeiro toque na página (o navegador não deixa antes); o botão de som no topo
@@ -4362,6 +4617,263 @@ const ratinho = (() => {
     naTela: () => naTela(g.position.clone().setY(3 * escala)),
     raioGato,
     tipo: t => trocaRato(t),   // escolher entre os jeitos de RATOS
+  };
+})();
+/* ---------- v260 (pedido do Daniel; desenho em docs/arquivo/specs/2026-12-11-brincar-felicidade-design.md): brinquedos do quarto ----------
+   Um botão no canto (igual aos de comer da cozinha) com a barrinha da felicidade; tocar abre um leque com laser, bolinha e pena (os não
+   comprados com cadeado: tocar pergunta se quer comprar). Brincando, o botão vira "fechar"; Esc fecha, e o brinquedo sai sozinho depois de
+   10 s sem mexer. O gato acompanha como no ratinho (43): olhos, corpo virando (até ±0,8) e bote quando o brinquedo passa perto.
+   O toque que começa em cima do gato continua sendo do gato (giro, carinho, pulinho); o que começa fora é do brinquedo.
+   Laser: no chão perto do gato (bote) ou na parede, longe ou acima do chão (o gato só olha e vira). No toque o ponto fica 60 px acima do dedo. */
+const IC_BRINQ = {
+  laser: '<svg viewBox="0 0 24 24"><path d="M3.5 17.5l9-9"/><rect x="2" y="16" width="6" height="3.4" rx="1.2" transform="rotate(-45 5 17.7)"/><circle class="f" cx="18" cy="6" r="1.8"/><path d="M18 2.5v1.2M21.5 6h-1.2M20.5 3.5l-.8.8"/></svg>',
+  bola: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5.5 8.5c4 1 8.5 4.5 10 11M9 4.6c1.5 3.5 6 6 10.7 5.6"/></svg>',
+  pena: '<svg viewBox="0 0 24 24"><path d="M4 20c3-3 6-7 7.5-12.5M11.5 7.5c2-3 5.5-4.5 8.5-4.5-.3 4-2 8.5-6 11-2 1.2-4.2 1.4-6 1.2"/><path d="M9.5 13.5l3-1.2M11 10.5l3.2-1"/></svg>',
+  cadeado: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+  fecha: '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+};
+const BRINQUEDOS = [   // item: o id em ITENS (62-carteira; null = de graça)
+  { id: 'laser', item: null, nome: 'laser' },
+  { id: 'bola', item: 'brinquedo-bola', nome: 'bolinha' },
+  { id: 'pena', item: 'brinquedo-pena', nome: 'pena na varinha' },
+];
+// v261: bolinha e pena na lojinha da vovó (no fim de ITENS; aqui, fora do site: a lojinha do site não mostra até o brinquedo ir para lá)
+queueMicrotask(() => ITENS.push(   // ITENS vem no 62-carteira, depois deste arquivo
+  { id: 'brinquedo-bola', tipo: 'brinquedo', nome: 'bolinha', preco: 30, desenho: () => '<svg class="brinq" viewBox="0 0 24 24">' + IC_BRINQ.bola.slice(IC_BRINQ.bola.indexOf('>') + 1) },
+  { id: 'brinquedo-pena', tipo: 'brinquedo', nome: 'pena na varinha', preco: 40, desenho: () => '<svg class="brinq" viewBox="0 0 24 24">' + IC_BRINQ.pena.slice(IC_BRINQ.pena.indexOf('>') + 1) },
+));
+const brinquedos = (() => {
+  const bar = document.createElement('div'); bar.id = 'brincar'; bar.hidden = true;
+  bar.innerHTML = `<div class="leque" hidden>${BRINQUEDOS.map(b => `<button class="dar" data-b="${b.id}" aria-label="${b.nome}">${IC_BRINQ[b.id]}<span class="cadeado" hidden>${IC_BRINQ.cadeado}</span></button>`).join('')}</div>`
+    + `<button class="dar abre" aria-label="Brincar com o gato">${IC_BRINQ.bola}<i class="nivel"><b></b></i></button>`;
+  document.body.append(bar);
+  const leque = bar.querySelector('.leque'), abreBt = bar.querySelector('.abre');
+  const ponto = Object.assign(document.createElement('div'), { id: 'laser-ponto', hidden: true }); document.body.append(ponto);
+  const CHAVE = 'tosco-brinquedo', agora = () => performance.now();
+  let ativo = null, dedo = null, pegou = null, toque = false, tAnt = 0, rastro = [], mexeu = 0, voltou = false, ultBote = 0, ultSegue = 0, ultTreme = 0, pxy = [0, 0];
+  const tem = b => !b.item || carteira.tem(b.item);
+  function leque_() {
+    let ult = null; try { ult = localStorage.getItem(CHAVE); } catch {}
+    for (const bt of leque.children) { const b = BRINQUEDOS.find(x => x.id === bt.dataset.b); bt.querySelector('.cadeado').hidden = tem(b); bt.classList.toggle('ultimo', b.id === ult); }
+  }
+  const barra = () => { abreBt.querySelector('.nivel b').style.width = Math.round(feliz.valor() * 100) + '%'; };
+  addEventListener('feliz', barra); addEventListener('carteira', leque_); setInterval(() => { if (!bar.hidden) barra(); }, 3e4);
+
+  // ---- a cena: o gato na tela, o chão
+  const ray = new THREE.Raycaster(), chao = new THREE.Plane(new V3(0, 1, 0), 0);
+  const escala = () => (lastSize ? lastSize.y : 50) / 50 * .72;   // a mesma do ratinho
+  const raioGato = () => ratinho.raioGato();
+  const naTela = p => { const q = p.clone().project(camera), b = canvas.getBoundingClientRect(); return [b.left + (q.x + 1) / 2 * b.width, b.top + (1 - q.y) / 2 * b.height, q]; };
+  const noChao = (x, y) => { const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera); return ray.ray.intersectPlane(chao, new V3()); };
+  const caixaGato = () => {   // o gato na tela (caixa dele projetada), como o retGato do banheiro
+    const b = new THREE.Box3().setFromObject(cat), xs = [], ys = [];
+    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const [u, v] = naTela(new V3(x, y, z)); xs.push(u); ys.push(v); }
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  };
+  const noGato = (x, y) => { const [x0, y0, x1, y1] = caixaGato(); return x > x0 && x < x1 && y > y0 && y < y1; };
+  const centroDoGato = () => { const [x0, y0, x1, y1] = caixaGato(); return [(x0 + x1) / 2, (y0 + y1) / 2]; };
+  const frente = () => 2 * Math.PI * Math.round(giro / (2 * Math.PI));
+  const vira = a => { alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); };
+  const olha = (x, y) => { const t = agora(); if (t - ultSegue < 110 || vivo.dorme || vivo.acariciando) return; ultSegue = t; vivo.segue(x, y); };
+  function bote() {
+    const t = agora(); if (t - ultBote < 1600 || !vivo.bote()) return;
+    ultBote = t; feliz.coracao(); dispatchEvent(new CustomEvent('cuidou', { detail: .05 }));
+  }
+  const noChaoOk = p => {   // dentro dos limites do ratinho: perto do gato e dentro da tela
+    if (!p || !lastSize || Math.hypot(p.x, p.z) > lastSize.y * 1.1) return false;
+    const q = naTela(p)[2]; return Math.abs(q.x) <= .92 && q.y >= -.95 && q.y <= .7;
+  };
+
+  // ---- bolinha (v261): massinha pelo motor dos toscos, como o ratinho; rola no chão com atrito e quica no gato, longe e na borda da tela
+  const BOLA_R = 3.2, BOLA_COR = 0xd9a441;   // num gato de 50 (a cor a escolher com print)
+  const bola = { grupo: new THREE.Group(), pos: new V3(), vel: new V3() };
+  bola.grupo.visible = false; scene.add(bola.grupo); naImagemNao.push(bola.grupo);
+  let bolaMalha = null;
+  const fazBola = () => {
+    const geo = mesh((x, y, z) => Math.hypot(x, y - BOLA_R, z) - BOLA_R + .06 * hammer(x, y, z, 1.1), { min: { x: -4, y: -1, z: -4 }, max: { x: 4, y: 7.5, z: 4 } }, .16);
+    bolaMalha = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: BOLA_COR, roughness: .62, metalness: 0 }));
+    bolaMalha.castShadow = bolaMalha.receiveShadow = true; bolaMalha.position.y = -BOLA_R;
+    const giro = new THREE.Group(); giro.position.y = BOLA_R; giro.add(bolaMalha); bola.grupo.add(giro); bola.giro = giro;   // gira em volta do centro
+  };
+  const redesenha = () => { renderer.shadowMap.needsUpdate = true; dirty = true; };
+  const raioBola = () => BOLA_R * escala();
+  const centroBola = () => bola.pos.clone().add(new V3(0, raioBola(), 0));
+  const pertoDaBola = (x, y) => { if (!bola.grupo.visible) return false; const [cx, cy] = naTela(centroBola()), [ax] = naTela(centroBola().add(new V3(raioBola(), 0, 0))); return Math.hypot(x - cx, y - cy) < Math.max(34, Math.abs(ax - cx) * 2); };
+  function limita(p, v) {   // dentro dos limites; v (opcional) quica: a parte contra a parede volta com 0,6
+    const R = raioGato() + raioBola() * .5, longe = lastSize.y * 1.1, d = Math.hypot(p.x, p.z) || 1e-6;
+    const bate = (nx, nz) => { if (!v) return; const vn = v.x * nx + v.z * nz; if (vn < 0) { v.x -= 1.6 * vn * nx; v.z -= 1.6 * vn * nz; } };
+    if (d < R && p.y < lastSize.y * .9) { p.x *= R / d;   // o gato é um cilindro: por cima dele a bolinha passa
+      p.z *= R / d; bate(p.x / R, p.z / R); }
+    else if (d > longe) { p.x *= longe / d; p.z *= longe / d; bate(-p.x / longe, -p.z / longe); }
+    for (let i = 0; i < 12; i++) {   // a borda da tela: volta para dentro aos poucos
+      const q = p.clone().setY(0).project(camera); if (Math.abs(q.x) <= .92 && q.y >= -.95 && q.y <= .7) break;
+      if (Math.abs(q.x) > .92) { p.x *= .95; if (v && v.x * Math.sign(p.x) > 0) v.x *= -.6; }
+      if (q.y < -.95) { p.z -= raioBola() * .5; if (v && v.z > 0) v.z *= -.6; }
+      if (q.y > .7) { p.z += raioBola() * .5; if (v && v.z < 0) v.z *= -.6; }
+    }
+  }
+  function bolaPasso(t) {
+    const dt = Math.min(.25, (t - (tAnt || t)) / 1000); tAnt = t;
+    const e = escala(); if (bola.grupo.scale.x !== e) { bola.grupo.scale.setScalar(e); redesenha(); }
+    if (pegou !== null || (bola.vel.lengthSq() === 0 && bola.pos.y === 0)) return;
+    if (bola.vel.length() > 400 * e) bola.vel.setLength(400 * e);   // o peteleco mais forte (o dedo mede velocidades absurdas num quadro lento)
+    // v265 (pedido do Daniel): bolinha de tênis: gravidade, quica no chão perdendo um terço da altura, rola com atrito quando assenta
+    const G = 9 * lastSize.y, ant = bola.pos.clone(), n = Math.min(40, Math.max(Math.ceil(dt * 60), Math.ceil(bola.vel.length() * dt / raioBola()), 1));   // passinhos de 1/60 s e no máximo um raio: o quique igual em qualquer celular, e forte não atravessa o gato
+    for (let i = 0; i < n; i++) {
+      const h = dt / n; if (bola.pos.y > 0 || bola.vel.y > 0) bola.vel.y -= G * h;   bola.pos.addScaledVector(bola.vel, h); limita(bola.pos, bola.vel);   // assentada no chão, a gravidade não a faz pular
+      if (bola.pos.y <= 0) {
+        bola.pos.y = 0;
+        if (bola.vel.y < -G * .04) { bola.vel.y *= -.65; bola.vel.x *= .85; bola.vel.z *= .85; bola.quiques = (bola.quiques || 0) + 1; }   // quique (bolinha de tênis: ~0,65)
+        else bola.vel.y = 0;   // assentou
+      }
+    }
+    if (bola.pos.y === 0 && bola.vel.y === 0) { bola.vel.multiplyScalar(.92 ** (dt * 60)); if (bola.vel.length() < .01) bola.vel.set(0, 0, 0); }
+    const dx = bola.pos.x - ant.x, dz = bola.pos.z - ant.z;
+    bola.giro.rotation.x += dz / raioBola(); bola.giro.rotation.z -= dx / raioBola();   // rola pelo caminho andado
+    bola.grupo.position.copy(bola.pos); redesenha(); mexeu = t; voltou = false;
+    const [sx, sy] = naTela(centroBola()); olha(sx, sy); vira(Math.atan2(bola.pos.x, bola.pos.z));
+    const d = Math.hypot(bola.pos.x, bola.pos.z);
+    if (d < raioGato() + 10 * e && bola.pos.y < lastSize.y * 1.1 && bola.vel.length() > 5 * e && t - ultBote > 1600) { const n0 = ultBote; bote(); if (ultBote !== n0) bola.vel.add(new V3(bola.pos.x / d, 0, bola.pos.z / d).multiplyScalar(60 * e)); }   // passou perto rolando: o gato bate nela e ela sai da frente dele
+  }
+  function bolaLeva(x, y) {   // segurando: a bolinha vai para o dedo num plano em pé (dá para levantar do chão), na profundidade onde foi pega
+    const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), camera);
+    const c = ray.ray.intersectPlane(new THREE.Plane(new V3(0, 0, 1), -bola.pos.z), new V3()); if (!c) return;
+    const p = new V3(c.x, Math.max(0, Math.min(lastSize.y * 1.6, c.y - raioBola())), bola.pos.z); limita(p);
+    bola.pos.copy(p); bola.grupo.position.copy(p); redesenha(); mexeu = agora(); voltou = false;
+    rastro.push([agora(), p.x, p.y, p.z]); while (rastro.length > 2 && agora() - rastro[0][0] > 100) rastro.shift();
+    const [sx, sy] = naTela(centroBola()); olha(sx, sy); vira(Math.atan2(p.x, p.z));
+  }
+  function bolaSolta() {   // soltar: sai com a velocidade dos últimos 100 ms (para cima, para o lado); parada no ar, só cai
+    const a = rastro[0], b = rastro[rastro.length - 1]; rastro = [];
+    if (a && b && b[0] - a[0] > 8) bola.vel.set(b[1] - a[1], b[2] - a[2], b[3] - a[3]).multiplyScalar(1000 / (b[0] - a[0]));
+    tAnt = 0;
+  }
+
+  // ---- pena na varinha (v262): a pena de massinha fica no ar, num plano em pé na frente do gato; a varinha e o fio são traços por cima da página
+  const pena = { grupo: new THREE.Group(), pos: new V3() };
+  pena.grupo.visible = false; scene.add(pena.grupo); naImagemNao.push(pena.grupo);
+  const varinha = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); varinha.id = 'varinha'; varinha.setAttribute('hidden', ''); varinha.innerHTML = '<path class="vara"/><path class="fio"/>'; document.body.append(varinha);
+  let penaMalha = null, soltou = 0;
+  const fazPena = () => {   // folha achatada, curvada pelo alto, creme com a ponta azul (num gato de 50: ~10 de comprimento)
+    const sdf = (x, y, z) => { const c = .05 * (y - 5) ** 2; return sdEll(x - c, y - 5, z, 1.5, 5, .45); };
+    const geo = mesh(sdf, { min: { x: -3, y: -.8, z: -1.2 }, max: { x: 4, y: 10.8, z: 1.2 } }, .14);
+    const P = geo.attributes.position.array, cor = new Float32Array(P.length), creme = new THREE.Color(0xf0e2c8), azul = new THREE.Color(0x5a7fb8), c = new THREE.Color();
+    for (let i = 0; i < P.length; i += 3) { c.copy(P[i + 1] > 7.2 ? azul : creme); if (Math.abs(P[i] - .05 * (P[i + 1] - 5) ** 2) < .18) c.multiplyScalar(.8); cor.set([c.r, c.g, c.b], i); }   // a haste no meio, mais escura
+    geo.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+    penaMalha = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, metalness: 0 })); penaMalha.castShadow = true;
+    penaMalha.rotation.z = Math.PI;   // de cabeça para baixo: pendurada pela base, onde o fio prende (a origem do grupo)
+    pena.grupo.add(penaMalha);
+  };
+  const zPena = () => raioGato() + 4 * escala();
+  function penaPara(p) {   // põe a pena em p (no plano), dentro dos limites; o gato acompanha e, perto da cabeça, dá o bote
+    const H = lastSize.y; p.z = zPena(); p.y = Math.max(H * .3, Math.min(H * 1.6, p.y));
+    for (let i = 0; i < 30 && Math.abs(p.clone().project(camera).x) > .75; i++) p.x *= .95;   // a pena tem largura: o meio fica longe da borda
+    for (let i = 0; i < 40 && p.clone().project(camera).y > .85 && p.y > H * .3; i++) p.y -= H * .03;   // nem sai por cima (o plano é perto da câmera)
+    pena.pos.copy(p); pena.grupo.position.copy(p); redesenha(); mexeu = agora(); voltou = false;
+    const [sx, sy] = naTela(p); olha(sx, sy); vira(Math.atan2(p.x, p.z));
+    if (Math.hypot(p.x, p.y - 5 * escala() - H * .95) < H * .35) bote();   // o meio da pena (ela pende uns 10 abaixo do fio)
+  }
+  function penaLeva(x, y) {
+    const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera);
+    const p = ray.ray.intersectPlane(new THREE.Plane(new V3(0, 0, 1), -zPena()), new V3()); if (p) penaPara(p);
+  }
+  function desenhaVarinha() {   // a vara vem do canto de baixo (do lado da pena) até um ponto acima da pena; o fio desce até ela
+    const [tx, ty] = naTela(pena.pos.clone()), b = canvas.getBoundingClientRect(), lado = tx < b.left + b.width / 2 ? b.left - 10 : b.right + 10;   // do mesmo lado da pena (do outro, a vara cruzava o gato)
+    const ax = tx + (lado - tx) * .25, ay = ty - (ty - b.top) * .4;
+    varinha.querySelector('.vara').setAttribute('d', `M${lado} ${b.bottom + 10} Q${(lado + ax) / 2} ${ay + (b.bottom - ay) * .35} ${ax} ${ay}`);
+    varinha.querySelector('.fio').setAttribute('d', `M${ax} ${ay} L${tx} ${ty}`);
+  }
+
+  // ---- laser
+  const mostraPonto = (x, y) => { pxy = [x, y]; ponto.style.left = x + 'px'; ponto.style.top = y + 'px'; ponto.hidden = false; };
+  function laserChao(p) {   // ponto no chão (já dentro dos limites): não entra no gato; o gato vira e, perto, dá o bote
+    const R = raioGato(), d = Math.hypot(p.x, p.z); if (d < R) p.multiplyScalar(R / (d || 1));
+    const [sx, sy] = naTela(p); mostraPonto(sx, sy); olha(sx, sy); vira(Math.atan2(p.x, p.z));
+    if (Math.hypot(p.x, p.z) < R + 10 * escala()) bote();
+  }
+  function laser(x, y) {   // (x, y): onde o ponto vai na tela
+    mexeu = agora(); voltou = false;
+    const p = noChao(x, y);
+    if (noChaoOk(p)) return laserChao(p);
+    mostraPonto(x, y); olha(x, y);   // na parede: só olha e vira (o gato não sai do lugar)
+    const [cx] = centroDoGato(), b = canvas.getBoundingClientRect(); vira((x - cx) / (b.width / 2) * .8);
+  }
+  const move = (x, y) => { if (ativo === 'laser') laser(x, toque ? y - 60 : y); else if (ativo === 'bola' && pegou !== null) bolaLeva(x, y); else if (ativo === 'pena') penaLeva(x, y); };
+
+  // ---- ligar e desligar
+  function abre(id) {
+    const b = BRINQUEDOS.find(x => x.id === id); if (!b) return;
+    if (!tem(b)) { pedeCompra(b.item).then(ok => { if (ok) abre(id); }); return; }
+    if (ativo) fecha();
+    ativo = id; mexeu = agora(); voltou = false; leque.hidden = true; ratinho.pausa = true;
+    try { localStorage.setItem(CHAVE, id); } catch {}
+    abreBt.innerHTML = IC_BRINQ.fecha + '<i class="nivel"><b></b></i>'; abreBt.setAttribute('aria-label', 'Parar de brincar'); barra(); leque_();
+    if (id === 'bola' && lastSize) {   // começa parada no chão, ao lado do gato
+      if (!bolaMalha) fazBola();
+      const R = raioGato(); let k = 1.4; while (k > .3 && !noChaoOk(new V3(-R * k, 0, R * .6))) k -= .1;
+      bola.pos.set(-R * k, 0, R * .6); bola.vel.set(0, 0, 0); bola.grupo.position.copy(bola.pos); bola.grupo.scale.setScalar(escala()); bola.grupo.visible = true; redesenha();
+    }
+    if (id === 'pena' && lastSize) {   // começa no ar, ao lado e acima do gato
+      if (!penaMalha) fazPena();
+      pena.grupo.scale.setScalar(escala()); pena.grupo.visible = true; varinha.removeAttribute('hidden');
+      penaPara(new V3(-raioGato() * 1.1, lastSize.y * .85, zPena())); soltou = agora();
+    }
+    if (id === 'laser' && lastSize) {   // começa no chão, ao lado do gato (no celular, mais perto: a tela é estreita)
+      const R = raioGato(); let k = 1.25; while (k > .3 && !noChaoOk(new V3(-R * k, 0, R * .55))) k -= .1; laserChao(new V3(-R * k, 0, R * .55));
+    }
+  }
+  function fecha() {
+    if (!ativo) return;
+    ativo = null; dedo = null; pegou = null; ponto.hidden = true; ratinho.pausa = false;
+    if (bola.grupo.visible) { bola.grupo.visible = false; bola.vel.set(0, 0, 0); redesenha(); }
+    if (pena.grupo.visible) { pena.grupo.visible = false; varinha.setAttribute('hidden', ''); redesenha(); }
+    abreBt.innerHTML = IC_BRINQ.bola + '<i class="nivel"><b></b></i>'; abreBt.setAttribute('aria-label', 'Brincar com o gato'); barra();
+    if (!document.body.classList.contains('armario')) alvo.giro = frente();
+  }
+  abreBt.addEventListener('click', () => { if (ativo) return fecha(); leque_(); leque.hidden = !leque.hidden; });
+  leque.addEventListener('click', e => { const bt = e.target.closest('[data-b]'); if (bt) abre(bt.dataset.b); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ativo) { fecha(); e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  new MutationObserver(() => { if (document.body.dataset.lugar !== 'quarto') { fecha(); leque.hidden = true; bar.hidden = true; } })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
+
+  // ---- toque: o que começa fora do gato é do brinquedo (antes do giro e do toque no gato, como o ratinho)
+  canvas.addEventListener('pointerdown', e => {
+    if (!ativo || !e.isPrimary || noGato(e.clientX, e.clientY)) return;
+    if (ativo === 'bola') { if (!pertoDaBola(e.clientX, e.clientY)) return; pegou = e.pointerId; bola.vel.set(0, 0, 0); rastro = []; }   // a bolinha: só quem pega nela
+    e.stopImmediatePropagation(); e.preventDefault(); dedo = e.pointerId; toque = e.pointerType !== 'mouse'; move(e.clientX, e.clientY);
+  }, true);
+  addEventListener('pointermove', e => {
+    if (dedo === e.pointerId) return move(e.clientX, e.clientY);
+    if (ativo === 'laser' && dedo === null && e.pointerType === 'mouse' && e.target === canvas && !noGato(e.clientX, e.clientY)) { toque = false; move(e.clientX, e.clientY); }
+  });
+  const solta = e => { if (dedo !== e.pointerId) return; dedo = null; soltou = agora(); if (pegou !== null) { pegou = null; bolaSolta(); } };
+  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+
+  // ---- a cada quadro (53-laco, pelo passosCasa)
+  function passo() {
+    const pode = emCasa() && lugares.atual.id === 'quarto' && !tela && !telas.alguma() && !document.body.classList.contains('armario') && !document.body.classList.contains('so-gato');
+    if (bar.hidden === pode) { bar.hidden = !pode; if (pode) barra(); }
+    if (!pode) { fecha(); leque.hidden = true; return; }
+    if (!ativo) return;
+    const t = agora();
+    if (ativo === 'bola') bolaPasso(t);
+    if (ativo === 'pena') {
+      desenhaVarinha();
+      const u = (t - soltou) / 2000;   // solta, a pena balança por 2 s e para
+      const rz = dedo === null && u < 1 ? .15 * Math.sin(u * 2 * Math.PI * 2.5) * (1 - u) : 0;
+      if (pena.grupo.rotation.z !== rz) { pena.grupo.rotation.z = rz; redesenha(); }
+    }
+    if (dedo !== null && ativo === 'laser' && t - ultTreme > 120) { ultTreme = t; ponto.style.left = pxy[0] + (Math.random() * 2 - 1) + 'px'; ponto.style.top = pxy[1] + (Math.random() * 2 - 1) + 'px'; }   // tremidinha de mão
+    if (dedo === null && t - mexeu > 4000 && !voltou) { voltou = true; alvo.giro = frente(); }
+    if (dedo === null && t - mexeu > 10000) fecha();
+  }
+  passosCasa.push(passo);
+  return {
+    get ativo() { return ativo; }, abre, fecha, passo,
+    pena: Object.assign(pena, { leva: (x, y) => { if (ativo === 'pena') penaLeva(x, y); } }),
+    bola: Object.assign(bola, { joga(vx, vz, vy = 0) { bola.vel.set(vx, vy, vz); mexeu = agora(); } }),
+    laserEm: (x, z) => { if (ativo !== 'laser') return; mexeu = agora(); voltou = false; laserChao(new V3(x, 0, z)); },
+    centroDoGato,
   };
 })();
 /* ---------- montar ---------- */
