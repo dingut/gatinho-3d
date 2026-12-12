@@ -278,17 +278,18 @@ body.so-gato #barra{justify-content:flex-end}
 #roda[data-d=vidro] .roda-item.agora{background:var(--claro);color:var(--escuro)}
 #roda[data-d=vidro] .roda-item.agora::after{display:none}
 /* v249: a cozinha (v255: e a barra do banheiro, #banho): botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
-:is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;padding:6px;transform:translateX(-50%);zoom:var(--ui,1);background:var(--vidro);border:1px solid var(--linha);border-radius:28px 32px 30px 26px/26px 28px 32px 28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:16px;padding:3px 3px 0;transform:translateX(-50%);zoom:var(--ui,1)}   /* v269 (pedido do Gabriel: mais discreto e fácil de entender): sem o painel; cada um é um botão redondo com um anel que mostra quanto falta e o nome embaixo */
 :is(#comer,#banho)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho){display:none}
-:is(#comer,#banho) .dar{display:grid;justify-items:center;align-content:center;gap:6px;width:64px;height:64px;padding:0;border:0;border-radius:var(--seixo);background:none;color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#comer,#banho) .dar{position:relative;display:grid;place-items:center;width:48px;height:48px;margin-bottom:28px;padding:0;border:0;border-radius:50%;background:var(--vidro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#comer,#banho) .dar::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--anel,var(--claro)) calc(var(--n,1) * 360deg),rgba(251,245,236,.2) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+:is(#comer,#banho) .dar small{position:absolute;top:100%;left:50%;margin-top:6px;transform:translateX(-50%);font:400 16px/1 Bristol,serif;color:var(--claro);text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap;pointer-events:none}
 :is(#comer,#banho) .dar:active{transform:scale(.9)}
-:is(#comer,#banho) .dar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho) .dar svg .f{fill:currentColor;stroke:none}
+:is(#comer,#banho) .dar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho) .dar svg .f{fill:currentColor;stroke:none}
 :is(#comer,#banho) .dar.cheia svg{opacity:.5}
 :is(#comer,#banho) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
 @keyframes pede{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
-:is(#comer,#banho) .nivel{display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-:is(#comer,#banho) .nivel b{display:block;height:100%;border-radius:3px;background:var(--claro);transition:width .6s}
-:is(#comer,#banho) .dar.pede .nivel b{background:#e0866f}
+:is(#comer,#banho) .nivel{display:none}   /* v269: virou o anel (--n, 0 a 1) */
+:is(#comer,#banho) .dar.pede{--anel:#e0866f}
 .balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 .balao-tigela[hidden]{display:none}
 .balao-tigela b{font-weight:400;font-size:26px}
@@ -306,7 +307,7 @@ body.so-gato #barra{justify-content:flex-end}
 .esponja.esfrega{animation:esfrega .22s ease-in-out infinite alternate}
 @keyframes esfrega{from{transform:translate(-50%,-50%) rotate(-18deg) scale(.95)}to{transform:translate(-50%,-50%) rotate(-4deg) scale(1.02)}}
 body.com-esponja canvas{cursor:none}
-#banho .dar.ativa{background:rgba(255,255,255,.16)}
+#banho .dar.ativa{background:var(--vidro-forte)}
 .bolha{position:fixed;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.22) 28%,rgba(185,225,255,.16) 62%,rgba(255,255,255,.75) 100%);animation:bolha 1.2s ease-out forwards}
 @keyframes bolha{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{opacity:1}82%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% - 60px)) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 68px)) scale(1.4)}}
 .ganhou{position:fixed;z-index:5;transform:translate(-50%,-100%);font:400 34px Bristol,serif;color:#ffd84a;text-shadow:0 2px 0 #2c1d10,0 0 10px rgba(0,0,0,.4);pointer-events:none;animation:ganhou 1.2s ease-out forwards}
@@ -323,6 +324,14 @@ svg.bola-ic{width:62%;height:62%}
 #jogo[hidden]{display:none}
 #jogoTela{display:block;image-rendering:crisp-edges;image-rendering:pixelated;outline:0;border-radius:6px;box-shadow:0 0 0 1px var(--linha),0 18px 60px rgba(0,0,0,.5)}
 #jogoFecha{position:absolute;top:14px;right:14px;cursor:pointer}
+/* v269 (pedido do Gabriel): o botão de chamar o tosco num cômodo sem ele, no chão onde ele costuma ficar (45-passeio põe left/top) */
+#chama{position:fixed;z-index:3;display:grid;place-items:center;width:60px;height:60px;margin:-30px 0 0 -30px;padding:0;border:1px solid var(--linha);border-radius:50%;background:var(--vidro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--claro);cursor:pointer;animation:chama 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#chama[hidden]{display:none}
+#chama svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round} #chama svg .f{fill:currentColor;stroke:none}
+#chama small{position:absolute;top:100%;left:50%;margin-top:7px;transform:translateX(-50%);font:400 18px/1 Bristol,serif;text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap}
+#chama:active{transform:scale(.92)}
+@keyframes chama{0%,100%{box-shadow:0 0 0 0 rgba(251,245,236,.28)}60%{box-shadow:0 0 0 12px rgba(251,245,236,0)}}
+@media (prefers-reduced-motion:reduce){#chama{animation:none}}
 /* v174: caderno de adesivos (versão C escolhida pelo Gabriel: quadriculado, espiral preta, etiqueta torta; adesivo com contorno fino) */
 #caderno{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(28,18,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:Bristol,serif;color:#3a2a1e;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;animation:cadAbre .22s ease-out}
 #caderno[hidden]{display:none}
@@ -3256,6 +3265,68 @@ lugar({ id: 'cozinha', nome: 'Cozinha', rotulo: 'Ir para a cozinha', ordem: 4, c
    Comida nova (peixe, atum...): uma linha em COMIDAS (dura = horas na tigela) e, se quiser, a cor dos grãos; o botão sai da lista. ---------- */
 const HORA = 36e5;
 const relogio = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+// v269 (pedido do Gabriel: a primeira troca de cômodo travava ~2 s): a malha das coisas dos cômodos (tigelas, caixinha) é feita aos pouquinhos,
+// umas fileiras da grade por vez, nas folgas entre um quadro e outro, logo depois que a página abre; quem chegar no cômodo antes de ficar
+// pronta apressa a fila (um pedaço por quadro) e as coisas aparecem um instante depois. meshPart/meshJoin: 24-malha (os mesmos dos gatos).
+const filaMalha = [];
+let filaRodando = false, filaPressa = false;
+function meshDevagar(sdf, box, h) {
+  return new Promise(res => { filaMalha.push({ sdf, box, h, j: 0, ny: grid(box, h)[1], parts: [], res }); rodaFila(); });
+}
+function rodaFila(pressa) {
+  if (pressa) filaPressa = true;
+  if (filaRodando || !filaMalha.length) return; filaRodando = true;
+  const vez = dl => {
+    const fim = performance.now() + (filaPressa ? 24 : Math.max(4, Math.min(10, dl?.timeRemaining ? dl.timeRemaining() : 6)));
+    do {
+      const t = filaMalha[0], j1 = Math.min(t.j + 1, t.ny - 1);
+      t.parts.push(meshPart(t.sdf, t.box, t.h, t.j, j1)); t.j = j1;
+      if (t.j >= t.ny - 1) { filaMalha.shift(); t.res(meshJoin(t.parts)); }
+    } while (filaMalha.length && performance.now() < fim);
+    if (!filaMalha.length) { filaRodando = filaPressa = false; return; }
+    if (filaPressa) requestAnimationFrame(() => vez());
+    else if (window.requestIdleCallback) requestIdleCallback(vez, { timeout: 400 }); else setTimeout(vez, 30);
+  };
+  vez();
+}
+// Com trabalhador (quase sempre): a malha inteira é feita num trabalhador só dela, longe da tela (a forma vai como texto, com as medidas que
+// ela usa em deps: números e listas vão como estão, funções como texto); a fila acima fica só para quando não há trabalhador.
+let obra = null, obraN = 0;
+const obraEspera = new Map();
+function meshLonge(sdf, deps, box, h) {
+  try {
+    if (obra === false) throw 0;
+    if (!obra) {
+      const src = document.querySelector('script[type=module]').textContent, a = src.indexOf('/* ---------- tintas'), b = src.indexOf('/* ---------- cena');
+      const three = JSON.parse(document.querySelector('script[type=importmap]').textContent).imports.three;
+      const code = `import * as THREE from '${three}';\nconst V3 = THREE.Vector3;\n${src.slice(a, b)}
+onmessage = ({ data: t }) => {
+  const __d = t.deps;   // eval direto: enxerga o motor (smax, hammer...), que no módulo não é global
+  const sdf = eval('(() => { ' + Object.keys(__d).map(n => 'const ' + n + ' = ' + (__d[n] && __d[n].fn ? '(' + __d[n].fn + ')' : '__d.' + n) + ';').join(' ') + ' return (' + t.src + '); })()');
+  const r = meshPart(sdf, t.box, t.h, 0, grid(t.box, t.h)[1] - 1);
+  postMessage({ id: t.id, ...r }, [r.keys.buffer, r.pos.buffer, r.nor.buffer, r.idx.buffer]);
+};`;
+      const w = obra = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })), { type: 'module' });
+      obra.onmessage = ({ data }) => { const e = obraEspera.get(data.id); obraEspera.delete(data.id); e?.res(meshJoin([data])); };
+      obra.onerror = e => {   // o trabalhador quebrou: o que faltava é feito aqui, aos pouquinhos
+        console.warn('trabalhador dos cômodos parou', e.message || e); w.terminate(); if (obra === w) obra = false;
+        for (const p of obraEspera.values()) meshDevagar(p.sdf, p.box, p.h).then(p.res);
+        obraEspera.clear();
+      };
+    }
+    const d = {}; for (const [k, v] of Object.entries(deps)) d[k] = typeof v === 'function' ? { fn: v.toString() } : v;
+    return new Promise(res => { const id = ++obraN; obraEspera.set(id, { res, sdf, box, h }); obra.postMessage({ id, src: sdf.toString(), deps: d, box, h }); });
+  } catch (e) { obra = false; return meshDevagar(sdf, box, h); }
+}
+// v269 (pedido do Gabriel: afastar as tigelas e a caixinha do gato no celular): na tela estreita não cabe nada do lado do gato (ele ocupa ~64%
+// da largura) e atrás o corpo cobre; então a coisa vai um pouco para a frente dele (sem encostar: a beirada de trás fica à frente dos pés)
+// e para o lado, o mais para fora que der sem sair da tela. Devolve [x, z] no chão. Usa a câmera já montada (casaCam chama o arruma no fim).
+function doLado(lado, raio, frente = .1) {
+  const h = lastSize.y, z = lastSize.z / 2 + raio + h * frente, tx = x => new V3(x, 0, z).project(camera).x * lado;
+  let x = lastSize.x * .3 + raio; while (x > raio * .5 && tx(lado * (x + raio)) > .97) x -= h * .02;
+  while (tx(lado * (x + h * .02 + raio)) < .97 && x < h * 2) x += h * .02;
+  return [lado * x, z];
+}
 // o balão creme que segue uma coisa da cena (tigela, caixinha, gato) enquanto aparece; ponto(k) = [x, y] na tela. v255: o banheiro usa o mesmo
 function fazBalao(lugarId, ponto) {
   const bal = Object.assign(document.createElement('p'), { className: 'balao-tigela', hidden: true }); bal.setAttribute('aria-live', 'polite'); document.body.append(bal);
@@ -3310,7 +3381,7 @@ const comer = (() => {
     return d < 1 ? d + .04 * hammer(x, y, z, 1.1) : d;
   };
   const peixe = (x, y) => { const u = x, v = y - 2.9; if ((u / 2.4) ** 2 + (v / 1.25) ** 2 < 1) return Math.hypot(u + 1.1, v - .25) < .38 ? 'o' : 'p'; if (u > 2 && u < 3.6 && Math.abs(v) < (u - 2) * .85) return 'p'; return null; };
-  const fazTigela = () => massa(pinta(mesh(tigela, { min: { x: -12, y: -1, z: -12 }, max: { x: 12, y: 10, z: 12 } }, .22), (x, y, z, c) => {
+  const fazTigela = geo => massa(pinta(geo, (x, y, z, c) => {
     c.copy(CREME); if (y > TG.H - 1.3 || (z < -6.5 && y > TG.H)) c.copy(AZUL);
     if (z < -6.5 && y > TG.H + .6 && Math.abs(Math.abs(x) - 5) < .7 && z > -8.2) c.copy(ROSA);   // dentro da orelha
     const p = z > 5 && y < TG.H - 1.5 && peixe(x, y); if (p) c.copy(p === 'o' ? CREME : AZUL);
@@ -3322,7 +3393,7 @@ const comer = (() => {
     const dome = sdEll(x, y - TG.fundo, z, 7.6, TG.H + 2.4 - TG.fundo, 7.6); if (dome > 1.6) return dome;
     let d = dome + .5; for (const [a, b, c] of GRAOS) d = Math.min(d, sdEll(x - a, y - b, z - c, 1.05, .75, 1.05)); return d;
   };
-  const fazRacao = () => massa(pinta(mesh(racao, { min: { x: -9, y: 0, z: -9 }, max: { x: 9, y: 11, z: 9 } }, .2).translate(0, -TG.fundo, 0), (x, y, z, c) => { c.copy(GRAO).multiplyScalar(.7 + .45 * Math.abs(Math.sin(x * 3.1 + z * 2.3 + y * 1.7))); }), .75);
+  const fazRacao = geo => massa(pinta(geo.translate(0, -TG.fundo, 0), (x, y, z, c) => { c.copy(GRAO).multiplyScalar(.7 + .45 * Math.abs(Math.sin(x * 3.1 + z * 2.3 + y * 1.7))); }), .75);
   // bebedouro: pratinho com um colar no meio, onde entra a garrafa de cabeça para baixo (vidro); a água fica na garrafa
   const BB = { R: 8.4, H: 3.6, gy: 1.6, gr: 4.6, gc: 13 };   // gy: onde o gargalo começa; gr, gc: raio e altura do corpo da garrafa
   const prato = (x, y, z) => {
@@ -3331,7 +3402,7 @@ const comer = (() => {
     d = smin(d, smax(smax(rev(x, z) - 2.6, -y, .5), y - BB.H - 1.2, .6), .8);   // colar do gargalo
     return d < 1 ? d + .04 * hammer(x, y, z, 1.1) : d;
   };
-  const fazPrato = () => massa(pinta(mesh(prato, { min: { x: -10, y: -1, z: -10 }, max: { x: 10, y: 6, z: 10 } }, .22), (x, y, z, c) => {
+  const fazPrato = geo => massa(pinta(geo, (x, y, z, c) => {
     c.copy(AZUL); if (y > BB.H - .9 && rev(x, z) > 3.4) c.copy(CREME);
     if (z > 5 && y < BB.H - 1) { const u = x, v = y - 1.6; if ((u / .85) ** 2 + ((v + .2) / .8) ** 2 < 1 || (Math.abs(u) < .85 * (1.4 - v) / 1.4 && v > 0 && v < 1.4)) c.copy(BRANCO); }   // gotinha branca
   }), .45);
@@ -3346,20 +3417,26 @@ const comer = (() => {
     comida: { k: 'comida', lado: 1, raio: TG.R, alto: TG.H + 3, g: new THREE.Group() },
     agua: { k: 'agua', lado: -1, raio: BB.R, alto: topo, g: new THREE.Group() },
   };
-  let feito = false;
-  const faz = () => {   // a primeira vez que a cozinha abre
-    feito = true;
-    const r = fazRacao(); pecas.comida.cheio = r; pecas.comida.g.add(fazTigela(), r);
-    pecas.agua.g.add(fazPrato(), gargalo, agua, garrafa);
+  let feito = false, fazendo = null;
+  const faz = () => fazendo || (fazendo = Promise.all([   // v269: num trabalhador, logo depois que a página abre (antes: tudo de uma vez ao abrir a cozinha, travava)
+    meshLonge(tigela, { rev, TG }, { min: { x: -12, y: -1, z: -12 }, max: { x: 12, y: 10, z: 12 } }, .22),
+    meshLonge(racao, { TG, GRAOS }, { min: { x: -9, y: 0, z: -9 }, max: { x: 9, y: 11, z: 9 } }, .2),
+    meshLonge(prato, { rev, BB }, { min: { x: -10, y: -1, z: -10 }, max: { x: 10, y: 6, z: 10 } }, .22),
+  ]).then(([gt, gr, gp]) => {   // (com trabalhador a fila nem é usada)
+    const r = fazRacao(gr); pecas.comida.cheio = r; pecas.comida.g.add(fazTigela(gt), r);
+    pecas.agua.g.add(fazPrato(gp), gargalo, agua, garrafa);
     for (const p of Object.values(pecas)) { p.g.traverse(o => { o.userData.k = p.k; }); g.add(p.g); }
-  };
+    feito = true; arruma();
+  }));
+  setTimeout(faz, 2500);
   function arruma() {   // casaCam chama (o gato mudou de tamanho, ou a tigela mudou)
     if (!lastSize || casaNome !== 'cozinha') return;
-    if (!feito) faz();
-    const h = lastSize.y, s = h / 50, cel = matchMedia('(max-width: 820px)').matches;   // celular: a tela é estreita, as tigelas encostam no gato (a ração na frente, a água atrás)
+    if (!feito) { faz(); rodaFila(true); return; }
+    const h = lastSize.y, s = h / 50, cel = matchMedia('(max-width: 820px)').matches;   // celular: a tela é estreita (v269: as tigelas vão para onde cabem, longe do gato)
     for (const p of Object.values(pecas)) {
       p.g.scale.setScalar(s);
-      p.g.position.set(p.lado * (cel ? lastSize.x * .36 + p.raio * s : lastSize.x / 2 + p.raio * s + h * .08), 0, h * (p.lado > 0 ? (cel ? .3 : .1) : (cel ? -.2 : -.04)));
+      if (cel) { p.g.scale.setScalar(s * .8); const [x, z] = doLado(p.lado, p.raio * s * .8); p.g.position.set(x, 0, z); }   // v269: na frente e longe do gato, um pouco menores (antes encostavam nele)
+      else p.g.position.set(p.lado * (lastSize.x / 2 + p.raio * s + h * .08), 0, h * (p.lado > 0 ? .1 : -.04));
     }
     const rc = resta('comida'), m = pecas.comida.cheio; m.visible = rc > 0; m.position.y = TG.fundo; m.scale.y = Math.max(.02, Math.sqrt(rc));   // o montinho baixa até o fundo (a borda esconde o fim; raiz: pela metade ainda aparece um pouco acima da borda)
     const ra = resta('agua'); agua.visible = gargalo.visible = ra > 0; agua.position.y = ombro; agua.scale.y = Math.max(.01, ra * (BB.gc - 1.8));
@@ -3373,7 +3450,7 @@ const comer = (() => {
 
   // ---- a interface: dois botões embaixo (ração e água), cada um com a barrinha da fome ou da sede
   const bar = document.createElement('div'); bar.id = 'comer'; bar.hidden = true;
-  bar.innerHTML = COMIDAS.map(c => `<button class="dar" data-c="${c.id}" aria-label="Pôr ${c.nome.toLowerCase()}">${c.icone}<i class="nivel"><b></b></i></button>`).join('');
+  bar.innerHTML = COMIDAS.map(c => `<button class="dar" data-c="${c.id}" aria-label="Pôr ${c.nome.toLowerCase()}">${c.icone}<i class="nivel"><b></b></i><small>${c.nome.toLowerCase()}</small></button>`).join('');
   document.body.append(bar);
   const balao = fazBalao('cozinha', naTela);
   const horas = ms => { const m = Math.round(ms / 6e4), h = Math.floor(m / 60); return h ? h + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; };
@@ -3385,7 +3462,7 @@ const comer = (() => {
   function atualiza() {
     for (const b of bar.querySelectorAll('.dar')) {
       const k = comida(b.dataset.c).tigela, n = nivel(k), cheia = resta(k) > .55;
-      b.querySelector('.nivel b').style.width = Math.round((1 - n) * 100) + '%';
+      b.querySelector('.nivel b').style.width = Math.round((1 - n) * 100) + '%'; b.style.setProperty('--n', (1 - n).toFixed(3));   // v269: o anel em volta
       b.classList.toggle('pede', n > .5); b.title = `${TIGELAS[k].barra}: ${n < .05 ? 'nenhuma' : n < .5 ? 'um pouco' : 'muita'}`;
       b.classList.toggle("cheia", cheia); b.setAttribute('aria-disabled', cheia);
     }
@@ -3485,27 +3562,33 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     for (let i = 0; i < P.length; i += 3) { f(P[i], P[i + 1], P[i + 2], c); cor.set([c.r, c.g, c.b], i); } geo.setAttribute('color', new THREE.BufferAttribute(cor, 3)); return geo; };
   const massa = (geo, rough = .6) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: 0 })); m.castShadow = m.receiveShadow = true; return m; };
   const pinga = (x, y, z) => Math.abs(Math.sin(x * 7.3 + z * 5.1) * Math.sin(z * 6.7 - y * 3.9));   // pontinhos da areia
-  const fazCaixa = () => massa(pinta(mesh(caixa, { min: { x: -14, y: -1, z: -10 }, max: { x: 14, y: 7, z: 10 } }, .22), (x, y, z, c) => {
+  const fazCaixa = geo => massa(pinta(geo, (x, y, z, c) => {
     const dentro = rr(x, z, CX.L - 1.3 + y * .15, CX.P - 1.3 + y * .15, 2.6) < .3 && y < CX.areia + .9;
     if (dentro) { c.copy(AREIA).multiplyScalar(pinga(x, y, z) > .93 ? .72 : .95 + .1 * pinga(x * 2, y, z)); return; }
     c.copy(y > CX.H - 1.2 ? CREME : VERDE);
   }), .7);
   const torrao = (x, y, z) => { const d = sdEll(x, y, z, 2.2, 1.5, 2); return d < 1 ? d + .18 * hammer(x, y, z, .55) : d; };
-  const fazTorrao = () => pinta(mesh(torrao, { min: { x: -3.4, y: -2.8, z: -3.2 }, max: { x: 3.4, y: 2.8, z: 3.2 } }, .14), (x, y, z, c) => { c.copy(TORRAO).multiplyScalar(pinga(x, y, z) > .9 ? .75 : .92 + .12 * pinga(x * 3, y, z)); });
+  const fazTorrao = geo => pinta(geo, (x, y, z, c) => { c.copy(TORRAO).multiplyScalar(pinga(x, y, z) > .9 ? .75 : .92 + .12 * pinga(x * 3, y, z)); });
   const VAGAS = [[-5.5, -2.2, .4], [4.8, 2.4, 2.1], [-1.2, 3.1, 4.4], [6.2, -3, 1.2]];   // x, z, giro de cada lugar na areia
   const torroes = [], peca = new THREE.Group(); peca.rotation.y = -.35; g.add(peca);
-  let feito = false;
-  const faz = () => {   // a primeira vez que o banheiro abre (a malha demora um pouco)
-    feito = true; peca.add(fazCaixa());
-    const geo = fazTorrao(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 });
+  let feito = false, fazendo = null;
+  const faz = () => fazendo || (fazendo = Promise.all([   // v269: num trabalhador, logo depois que a página abre (meshLonge, 35-cozinha)
+    meshLonge(caixa, { CX, rr }, { min: { x: -14, y: -1, z: -10 }, max: { x: 14, y: 7, z: 10 } }, .22),
+    meshLonge(torrao, {}, { min: { x: -3.4, y: -2.8, z: -3.2 }, max: { x: 3.4, y: 2.8, z: 3.2 } }, .14),
+  ]).then(([gc, gt]) => {
+    peca.add(fazCaixa(gc));
+    const geo = fazTorrao(gt), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 });
     for (const [x, z, a] of VAGAS) { const m = new THREE.Mesh(geo, mat); m.position.set(x, CX.areia + 1, z); m.rotation.y = a; m.castShadow = true; torroes.push(m); peca.add(m); }
-  };
+    feito = true; arruma();
+  }));
+  setTimeout(faz, 3000);
   function arruma() {   // casaCam chama (o gato mudou de tamanho), e o relógio
     if (!lastSize || casaNome !== 'banheiro') return;
-    if (!feito) faz();
+    if (!feito) { faz(); rodaFila(true); return; }
     const h = lastSize.y, s = h / 50, cel = matchMedia('(max-width: 820px)').matches, raio = 13;
     g.scale.setScalar(s);
-    g.position.set(cel ? lastSize.x * .36 + raio * s : lastSize.x / 2 + raio * s + h * .08, 0, h * (cel ? .3 : .1));
+    if (cel) { g.scale.setScalar(s * .7); const [x, z] = doLado(1, raio * s * .7, .2); g.position.set(x, 0, z); }   // v269: na frente e longe do gato, um pouco menor (antes encostava nele)
+    else g.position.set(lastSize.x / 2 + raio * s + h * .08, 0, h * .1);
     torroes.forEach((m, i) => { m.visible = tem(i); });
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
@@ -3518,15 +3601,15 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
 
   // ---- a barra: esponja (com a barrinha da limpeza) e caixinha (barrinha das bolinhas na areia)
   const bar = document.createElement('div'); bar.id = 'banho'; bar.hidden = true;
-  bar.innerHTML = `<button class="dar" data-b="esponja" aria-label="Pegar a esponja"><svg viewBox="0 0 24 24"><path d="M3.5 10.5c0-1.7 1.3-3 3-3h11c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-11c-1.7 0-3-1.3-3-3z"/><path d="M3.5 12h17"/><circle class="f" cx="8" cy="15.5" r="1"/><circle class="f" cx="12.5" cy="16.3" r=".9"/><circle class="f" cx="16.3" cy="15" r=".8"/><circle cx="18.6" cy="3.9" r="1.6"/><circle cx="14.7" cy="3.2" r="1"/></svg><i class="nivel"><b></b></i></button>`
-    + `<button class="dar" data-b="caixinha" aria-label="Caixinha de areia"><svg viewBox="0 0 24 24"><path d="M2.5 11.5h19l-1.6 6.8a2 2 0 0 1-1.9 1.5H6a2 2 0 0 1-1.9-1.5z"/><circle class="f" cx="9" cy="9.4" r="1.7"/><circle class="f" cx="13.8" cy="9.8" r="1.3"/></svg><i class="nivel"><b></b></i></button>`;
+  bar.innerHTML = `<button class="dar" data-b="esponja" aria-label="Pegar a esponja"><svg viewBox="0 0 24 24"><path d="M3.5 10.5c0-1.7 1.3-3 3-3h11c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-11c-1.7 0-3-1.3-3-3z"/><path d="M3.5 12h17"/><circle class="f" cx="8" cy="15.5" r="1"/><circle class="f" cx="12.5" cy="16.3" r=".9"/><circle class="f" cx="16.3" cy="15" r=".8"/><circle cx="18.6" cy="3.9" r="1.6"/><circle cx="14.7" cy="3.2" r="1"/></svg><i class="nivel"><b></b></i><small>banho</small></button>`
+    + `<button class="dar" data-b="caixinha" aria-label="Caixinha de areia"><svg viewBox="0 0 24 24"><path d="M2.5 11.5h19l-1.6 6.8a2 2 0 0 1-1.9 1.5H6a2 2 0 0 1-1.9-1.5z"/><circle class="f" cx="9" cy="9.4" r="1.7"/><circle class="f" cx="13.8" cy="9.8" r="1.3"/></svg><i class="nivel"><b></b></i><small>areia</small></button>`;
   document.body.append(bar);
   const btE = bar.querySelector('[data-b=esponja]'), btC = bar.querySelector('[data-b=caixinha]');
   function atualiza() {
     const s = sujo(), n = bolinhas();
-    btE.querySelector('b').style.width = Math.round((1 - s) * 100) + '%'; btE.classList.toggle('pede', s > .5); 
+    btE.querySelector('b').style.width = Math.round((1 - s) * 100) + '%'; btE.style.setProperty('--n', (1 - s).toFixed(3)); btE.classList.toggle('pede', s > .5); 
     btE.title = `Limpeza: ${s < .05 ? 'limpinho' : s < .5 ? 'um pouco sujo' : 'muito sujo'}`;
-    btC.querySelector('b').style.width = Math.round(n / 4 * 100) + '%'; btC.classList.toggle('pede', n >= 3); btC.classList.toggle('cheia', !n);
+    btC.querySelector('b').style.width = Math.round(n / 4 * 100) + '%'; btC.style.setProperty('--n', (1 - n / 4).toFixed(3));   // v269: o anel é o quanto está limpa btC.classList.toggle('pede', n >= 3); btC.classList.toggle('cheia', !n);
     btC.title = n ? `${n} bolinha${n > 1 ? 's' : ''} na areia` : 'Areia limpinha';
     if (document.body.dataset.lugar === 'banheiro') arruma();
   }
@@ -4816,7 +4899,18 @@ const brinquedos = (() => {
    saem com ele no meio, de frente (posa). Nos testes (Chrome sem janela) ele começa parado por 10 min: passeio.solta() libera. */
 const passeio = (() => {
   const agora = () => performance.now(), H = () => (lastSize ? lastSize.y : 50);
-  const NOME = { quarto: 'no quarto', cozinha: 'na cozinha', banheiro: 'no banheiro' }, NOME2 = { quarto: 'para o quarto', cozinha: 'para a cozinha', banheiro: 'para o banheiro' };
+  const NOME = { quarto: 'no quarto', cozinha: 'na cozinha', banheiro: 'no banheiro' };
+  // v269 (pedido do Gabriel: um símbolo em vez do aviso escrito): num cômodo sem ele, um botão redondo com o rostinho dele no chão, onde ele
+  // costuma ficar; tocar (nele ou em qualquer lugar da tela) chama
+  const bt = document.createElement('button'); bt.id = 'chama'; bt.hidden = true;
+  bt.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5.2 9.6 5.6 4.3l4 2.9h4.8l4-2.9.4 5.3c.7 1 1.1 2.2 1.1 3.5 0 3.9-3.5 6.5-7.9 6.5S4.1 17 4.1 13.1c0-1.3.4-2.5 1.1-3.5z"/><circle class="f" cx="9.3" cy="12.6" r="1.1"/><circle class="f" cx="14.7" cy="12.6" r="1.1"/><path d="M11 15.3h2l-1 1z"/></svg><small>chamar</small>';
+  bt.addEventListener('click', () => { if (!visto() && aqui()) { chama(); bt.hidden = true; } });
+  document.body.append(bt);
+  function botao() {
+    const L = aqui(), cl = document.body.classList, mostra = !!L && !visto() && !tela && !telas.alguma() && !cl.contains('armario') && !cl.contains('so-gato');
+    if (bt.hidden === mostra) { bt.hidden = !mostra; if (mostra) bt.setAttribute('aria-label', `Chamar o tosco (ele está ${NOME[comodo] || 'passeando'})`); }
+    if (mostra && lastSize) { const p = new V3(0, lastSize.y * .35, 0).project(camera), b = canvas.getBoundingClientRect(); bt.style.left = b.left + (p.x + 1) / 2 * b.width + 'px'; bt.style.top = b.top + (1 - p.y) / 2 * b.height + 'px'; }
+  }
   const FICA = 20000;   // quanto fica parado no meio depois de chamado (renova a cada toque)
   let comodo = 'quarto', modo = 'parado', ate = agora() + (/Headless/.test(navigator.userAgent) ? 6e5 : 25000);
   let alvoP = null, rota = [], destino = null, rapido = false, rumoSenta = 0, viuAqui = null, voltas = 0;   // voltas: passeios desde que chegou no cômodo (só sai depois de 3)
@@ -4881,7 +4975,6 @@ const passeio = (() => {
     if (sai) {
       destino = comodo !== 'quarto' && Math.random() < .85 && comodos().some(l => l.id === 'quarto') ? 'quarto' : outros[Math.floor(Math.random() * outros.length)];
       modo = 'sai'; alvoP = foraDaTela(pos.x < 0 ? -1 : 1, Math.max(-H() * .3, Math.min(H() * .3, pos.z)));
-      if (visto()) setTimeout(() => { if (!visto() && aqui()) avisa(`o tosco foi ${NOME2[comodo] || 'passear'}`); }, 2600);
       return;
     }
     modo = 'anda'; alvoP = escolhe();
@@ -4932,7 +5025,7 @@ const passeio = (() => {
     const t = agora(), dt = Math.min(.1, (t - (tAnt || t)) / 1000); tAnt = t;
     if (tela) return;   // fazendo a imagem de compartilhar (posa)
     const L = aqui();
-    if (!emCasa() || !L) { if (cat.position.x || cat.position.z || !cat.visible) { cat.position.x = cat.position.z = 0; cat.visible = true; gatoXZ = [0, 0]; } return; }
+    if (!emCasa() || !L) { if (!bt.hidden) bt.hidden = true; if (cat.position.x || cat.position.z || !cat.visible) { cat.position.x = cat.position.z = 0; cat.visible = true; gatoXZ = [0, 0]; } return; }
     const b = document.body.classList;
     if (b.contains('armario') || b.contains('so-gato') || vivo.dorme || vivo.acariciando) {   // montando, só o gato, carinho, dormindo: no meio, na hora
       if (comodo !== L || modo !== 'parado' || pos.x || pos.z) { comodo = L; para(true); }
@@ -4940,10 +5033,9 @@ const passeio = (() => {
     }
     if (L !== viuAqui) {   // entrou num cômodo
       viuAqui = L; tAnt = t;
-      if (comodo !== L) setTimeout(() => { if (aqui() === L && comodo !== L) avisa(`o tosco está ${NOME[comodo] || 'passeando'}. toque na tela para chamar`); }, 700);
     }
     if (!telas.alguma()) anda(t, dt);
-    mostra();
+    mostra(); botao();
   }
   passosCasa.push(passo);
   return {
