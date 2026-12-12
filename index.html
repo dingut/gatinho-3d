@@ -2943,7 +2943,8 @@ const lojaFundo = fazFundo(LOJA), fliperFundo = fazFundo(FLIPER);
 let tela = null;
 const telaW = () => tela ? tela.w : canvas.clientWidth || 1, telaH = () => tela ? tela.h : canvas.clientHeight || 1;
 let studio = false, giro = 0, giroV = 0, zoom = 1, zLonge = 1;   // v127: zLonge = o mais longe que dá no modo só o gato (a foto inteira)
-const alvo = { zoom: null, giro: null };   // v119: câmera de cada aba (focar), seguida no laço de desenho
+const alvo = { zoom: null, giro: null };
+let gatoXZ = [0, 0];   // v268: onde o gato está no chão do cômodo (45-passeio); a sombra acompanha (sombraSegue)   // v119: câmera de cada aba (focar), seguida no laço de desenho
 const emCasa = () => !raw && !studio;
 // troca casa/estúdio: fundo, luzes, câmera
 function modo() {
@@ -3011,13 +3012,22 @@ function casaCam() {
   base.pos.copy(camera.position); base.quat.copy(camera.quaternion); base.piv.set(0, lastSize.y * .45, 0); base.vo = [W, H, ox, oy, Vw, Vh];
   aplicaPar();
   // sol da janela (atrás, à esquerda): a sombra cai para a frente e para a direita, como as faixas de sol no tapete da foto
-  const m = Math.max(lastSize.x, lastSize.y, lastSize.z), dir = new V3(...casaAtual().luz.dir).normalize();
-  key.target.position.set(0, lastSize.y * .4, 0); key.position.copy(key.target.position).addScaledVector(dir, m * 3);
-  const sb = m * casaAtual().luz.sombraLonga;   // v182: luz baixa (abajur) faz sombra comprida: a caixa da sombra cresce para não cortar a ponta
-  Object.assign(key.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: m * 6 }); key.shadow.camera.updateProjectionMatrix();
+  const m = Math.max(lastSize.x, lastSize.y, lastSize.z);
+  sombraSegue();
   frente.position.set(...casaAtual().luz.fPos.map(v => v * m));
   const r = Math.max(lastSize.x, lastSize.z) * 1.1; contato.scale.set(r, r, 1);
   casaAtual().arruma?.();   // v249: as tigelas da cozinha acompanham o tamanho do gato
+}
+// v268: a caixa da sombra do sol fica entre o meio do cômodo (tigelas, bolinha) e o gato passeando (gatoXZ), e cresce com a distância entre os dois;
+// a sombra de contato vai embaixo do gato
+function sombraSegue() {
+  if (!lastSize || !emCasa()) return;
+  const m = Math.max(lastSize.x, lastSize.y, lastSize.z), dir = new V3(...casaAtual().luz.dir).normalize(), [x, z] = gatoXZ;
+  key.target.position.set(x / 2, lastSize.y * .4, z / 2); key.position.copy(key.target.position).addScaledVector(dir, m * 3); key.target.updateMatrixWorld();
+  const sb = m * casaAtual().luz.sombraLonga + Math.hypot(x, z) / 2;   // v182: luz baixa (abajur) faz sombra comprida: a caixa da sombra cresce para não cortar a ponta
+  Object.assign(key.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: m * 6 }); key.shadow.camera.updateProjectionMatrix();
+  contato.position.x = x; contato.position.z = z;
+  renderer.shadowMap.needsUpdate = true;
 }
 // giro do gato: arrastar gira (com embalo), roda do mouse e pinça aproximam
 /* ---------- brilho (v106, pedido do Gabriel): bloom leve, como na imagem de referência (luz do sol "estourando" em volta do gato).
@@ -3355,7 +3365,8 @@ const comer = (() => {
     const ra = resta('agua'); agua.visible = gargalo.visible = ra > 0; agua.position.y = ombro; agua.scale.y = Math.max(.01, ra * (BB.gc - 1.8));
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
-  CASAS.cozinha.arruma = arruma; CASAS.cozinha.celGato = .42;
+  CASAS.cozinha.obst = () => feito ? Object.values(pecas).map(p => [p.g.position.x, p.g.position.z, p.raio * p.g.scale.x]) : [];   // v268: o gato passeando desvia (45-passeio)
+  CASAS.cozinha.arruma = arruma;   // v268 (pedido do Gabriel): sem o celGato da v249: o gato do mesmo tamanho e lugar do quarto
   // ponto da tela em cima da tigela (para o balão)
   const naTela = k => { const p = pecas[k], v = new V3(0, p.alto * p.g.scale.y, 0).add(p.g.position).project(camera), b = canvas.getBoundingClientRect();
     return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
@@ -3498,7 +3509,8 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     torroes.forEach((m, i) => { m.visible = tem(i); });
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
-  CASAS.banheiro.arruma = arruma; CASAS.banheiro.celGato = .42;
+  CASAS.banheiro.obst = () => feito ? [[g.position.x, g.position.z, 13 * g.scale.x]] : [];   // v268: o gato passeando desvia da caixinha (45-passeio)
+  CASAS.banheiro.arruma = arruma;   // v268 (pedido do Gabriel): sem o celGato: o gato do mesmo tamanho e lugar do quarto
   const tela2d = v => { v.project(camera); const b = canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
   const pontoTorrao = i => tela2d(torroes[i].getWorldPosition(new V3()));
   const naTela = k => k === 'caixinha' ? tela2d(new V3(0, (CX.H + 2) * g.scale.y, 0).add(g.position)) : tela2d(new V3(0, (lastSize?.y || 50) * 1.04, 0));
@@ -4254,6 +4266,7 @@ const vivo = (() => {
         else rz = .012 * Math.sin(t / 1000 * 2 * Math.PI * 11) * Math.sin(Math.PI * u);   // ronrono: tremidinha
         dirty = true;
       }
+      const pg = passeio.ginga; if (pg.k > .001) { rz += pg.rz; sy *= pg.sy; dirty = true; }   // v268: o gingado de quem anda (45-passeio)
       if (gx !== giroX) { giroX = gx; dirty = true; }
       corpo(y, sy, rz, sx);
     },
@@ -4535,7 +4548,7 @@ const ratinho = (() => {
   const vaiEmbora = () => { const z = g.position.z, lado = g.position.x < 0 ? -1 : 1; rota = [{ x: foraDaTela(lado, z), z }]; estado = 'anda'; motor.liga(); };
   const some = () => { estado = 'fora'; rota = []; motor.desliga(); prox = agora() + 20000 + Math.random() * 25000; if (g.visible) { g.visible = false; redesenha(); } };
   const gatoOlha = t => {   // o gato segue o ratinho com os olhos, vira para ele e, se passar bem perto, dá o bote
-    if (t - ultSegue < 110 || vivo.dorme || vivo.acariciando) return; ultSegue = t; mexeu = t;   // v252: dormindo ou no carinho, não liga
+    if (t - ultSegue < 110 || vivo.dorme || vivo.acariciando || !passeio.noLugar) return; ultSegue = t; mexeu = t;   // v268: passeando, o gato não liga   // v252: dormindo ou no carinho, não liga
     const [sx, sy] = naTela(g.position.clone().setY(3 * escala)); vivo.segue(sx, sy);
     if (!montando()) alvo.giro = frente() + Math.max(-.8, Math.min(.8, Math.atan2(g.position.x, g.position.z)));
   };
@@ -4551,10 +4564,14 @@ const ratinho = (() => {
     const t = agora();
     if (Math.hypot(p.x, p.z) < R + 10 * escala && t - ultBote > 1600 && vivo.bote()) { ultBote = t; if (arrasta !== null) dispatchEvent(new CustomEvent('cuidou', { detail: .05 })); }   // chegou perto: bote (v258: arrastado pela pessoa, conta para a felicidade)
   };
-  canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho) e do toque no gato (41-vivo): quem pega o ratinho não gira nem cutuca
+  // v268 (pedido do Gabriel): tocar no ratinho dá 1 moeda e ele some (antes, v244–v267, pegava e arrastava)
+  canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho) e do toque no gato (41-vivo): o toque no ratinho não gira nem cutuca
     if (!g.visible || !e.isPrimary || !emCima(e.clientX, e.clientY)) return;
-    e.stopImmediatePropagation(); e.preventDefault(); arrasta = e.pointerId; canvas.style.cursor = 'grabbing';
-    estado = 'pego'; motor.desliga(); g.position.y = 0; g.rotation.z = 0;
+    e.stopImmediatePropagation(); e.preventDefault();
+    carteira.ganha(1);
+    const m = document.createElement('b'); m.className = 'ganhou'; m.textContent = '+1'; Object.assign(m.style, { left: e.clientX + 'px', top: e.clientY + 'px' });
+    m.addEventListener('animationend', () => m.remove()); document.body.append(m);
+    musica.moeda?.(); navigator.vibrate?.(18); some();
   }, true);
   addEventListener('pointermove', e => {
     if (arrasta === e.pointerId) { const p = noChao(e.clientX, e.clientY); if (p) leva(p); vivo.segue(e.clientX, e.clientY); return; }
@@ -4580,13 +4597,13 @@ const ratinho = (() => {
         } else { g.position.x += dx / d * v; g.position.z += dz / d * v; alvoYaw = Math.atan2(dx, dz); }
         g.position.y = .12 * escala * Math.abs(Math.sin(t / 38)); g.rotation.z = .035 * Math.sin(t / 22);   // tremidinha de motor
         redesenha();
-        const R = raioGato(); if (Math.hypot(g.position.x, g.position.z) < R + 8 * escala && t - ultBote > 5000 && vivo.bote()) ultBote = t;   // passou bem pertinho: bote
+        const R = raioGato(); if (passeio.noLugar && Math.hypot(g.position.x, g.position.z) < R + 8 * escala && t - ultBote > 5000 && vivo.bote()) ultBote = t;   // passou bem pertinho: bote
       } else if (g.position.y || g.rotation.z) { g.position.y = 0; g.rotation.z = 0; redesenha(); }
       if (estado === 'anda' || estado === 'parado') gatoOlha(t);
       let dy = alvoYaw - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
       if (Math.abs(dy) > .01) { yaw += dy * .25; redesenha(); }
       if (g.rotation.y !== yaw) g.rotation.y = yaw;
-      if (!arrasta && mexeu && t - mexeu > 4000) { mexeu = 0; if (!montando()) alvo.giro = frente(); }   // foi embora ou largou: o gato volta para a frente
+      if (!arrasta && mexeu && t - mexeu > 4000) { mexeu = 0; if (!montando() && passeio.noLugar) alvo.giro = frente(); }   // foi embora ou largou: o gato volta para a frente
     },
     get pausa() { return pausado; }, set pausa(v) { pausado = !!v; },   // v260
     get estado() { return estado; },   // para os testes (testes/ratinho.js)
@@ -4635,10 +4652,10 @@ const brinquedos = (() => {
   };
   const centroDoGato = () => { const [x0, y0, x1, y1] = caixaGato(); return [(x0 + x1) / 2, (y0 + y1) / 2]; };
   const frente = () => 2 * Math.PI * Math.round(giro / (2 * Math.PI));
-  const vira = a => { if (!montando()) alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); };
+  const vira = a => { if (!montando() && passeio.noLugar) alvo.giro = frente() + Math.max(-.8, Math.min(.8, a)); };   // v268: passeando (45), o gato não vira para ela
   const olha = (x, y) => { const t = agora(); if (t - ultSegue < 110 || vivo.dorme || vivo.acariciando) return; ultSegue = t; vivo.segue(x, y); };
   function bote() {
-    const t = agora(); if (montando() || t - ultBote < 1600 || !vivo.bote()) return;
+    const t = agora(); if (montando() || !passeio.noLugar || t - ultBote < 1600 || !vivo.bote()) return;
     ultBote = t; feliz.coracao(); dispatchEvent(new CustomEvent('cuidou', { detail: .05 }));
   }
   const noChaoOk = p => {   // dentro dos limites do ratinho: perto do gato e dentro da tela
@@ -4697,8 +4714,9 @@ const brinquedos = (() => {
   function limita(p, v) {   // dentro dos limites; v (opcional) quica: a parte contra a parede volta com 0,6
     const R = raioGato() + raioBola() * .5, longe = lastSize.y * 1.1, d = Math.hypot(p.x, p.z) || 1e-6;
     const bate = (nx, nz) => { if (!v) return; const vn = v.x * nx + v.z * nz; if (vn < 0) { v.x -= 1.6 * vn * nx; v.z -= 1.6 * vn * nz; } };
-    if (d < R && p.y < lastSize.y * .9) { p.x *= R / d;   // o gato é um cilindro: por cima dele a bolinha passa
-      p.z *= R / d; bate(p.x / R, p.z / R); }
+    const gx = cat.position.x, gz = cat.position.z, dg = Math.hypot(p.x - gx, p.z - gz) || 1e-6;   // v268: o gato pode estar passeando (45)
+    if (cat.visible && dg < R && p.y < lastSize.y * .9) { p.x = gx + (p.x - gx) * R / dg;   // o gato é um cilindro: por cima dele a bolinha passa
+      p.z = gz + (p.z - gz) * R / dg; bate((p.x - gx) / R, (p.z - gz) / R); }
     else if (d > longe) { p.x *= longe / d; p.z *= longe / d; bate(-p.x / longe, -p.z / longe); }
     for (let i = 0; i < 12; i++) {   // a borda da tela: volta para dentro aos poucos
       const q = p.clone().setY(0).project(camera); if (Math.abs(q.x) <= .92 && q.y >= -.95 && q.y <= .7) break;
@@ -4769,7 +4787,7 @@ const brinquedos = (() => {
     }
     if (!aqui || telas.alguma()) { tAnt = 0; return; }
     const t = agora(); bolaPasso(t);
-    if (dedo === null && t - mexeu > 4000 && !voltou) { voltou = true; if (!montando()) alvo.giro = frente(); }
+    if (dedo === null && t - mexeu > 4000 && !voltou) { voltou = true; if (!montando() && passeio.noLugar) alvo.giro = frente(); }
   }
   passosCasa.push(passo);
 
@@ -4786,6 +4804,161 @@ const brinquedos = (() => {
   return {
     passo, centroDoGato, veste, roupa,
     bola: Object.assign(bola, { joga(vx, vz, vy = 0) { bola.vel.set(vx, vy, vz); mexeu = agora(); voltou = false; } }),
+  };
+})();
+/* ---------- v268 (pedido do Gabriel): o tosco passeia pelos cômodos ----------
+   O gato anda solto pelo chão do cômodo, sem pular: um gingado de bonequinho (balança de um pé para o outro, torce um pouco o corpo e
+   amassa de leve a cada passo), vira para onde vai e, chegando, senta uns segundos meio de frente para quem olha. Fica a maior parte do
+   tempo no quarto; de vez em quando sai pela beirada da tela para a cozinha ou o banheiro e, de lá, logo volta.
+   Tocar nele enquanto passeia: ele vem para o meio (o lugar de sempre) e fica um tempinho parado, de frente, para girar, fazer carinho,
+   brincar; cada toque renova o tempo. Num cômodo sem ele, um toque na tela o chama: ele entra pela beirada e vem para o meio.
+   Fica parado no meio (e vem na hora) com o armário aberto, no só o gato, no carinho e dormindo; a imagem de compartilhar e os adesivos
+   saem com ele no meio, de frente (posa). Nos testes (Chrome sem janela) ele começa parado por 10 min: passeio.solta() libera. */
+const passeio = (() => {
+  const agora = () => performance.now(), H = () => (lastSize ? lastSize.y : 50);
+  const NOME = { quarto: 'no quarto', cozinha: 'na cozinha', banheiro: 'no banheiro' }, NOME2 = { quarto: 'para o quarto', cozinha: 'para a cozinha', banheiro: 'para o banheiro' };
+  const FICA = 20000;   // quanto fica parado no meio depois de chamado (renova a cada toque)
+  let comodo = 'quarto', modo = 'parado', ate = agora() + (/Headless/.test(navigator.userAgent) ? 6e5 : 25000);
+  let alvoP = null, rota = [], destino = null, rapido = false, rumoSenta = 0, viuAqui = null, voltas = 0;   // voltas: passeios desde que chegou no cômodo (só sai depois de 3)
+  let pos = new V3(), rumo = 0, fase = 0, tAnt = 0;
+  const ginga = { k: 0, rz: 0, sy: 1, yaw: 0 };
+  const aqui = () => (lugares.atual?.casa ? lugares.atual.id : null);
+  const angulo = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const frenteDe = g => 2 * Math.PI * Math.round(g / (2 * Math.PI));
+  const gatoR = () => (lastSize ? Math.max(lastSize.x, lastSize.z) * .5 : 15);
+  const visto = () => comodo === aqui();   // a câmera de agora é a do cômodo onde ele está
+  const obst = () => (visto() && casaAtual().obst?.()) || [];
+  const livreDe = (x, z, folga) => obst().every(([ox, oz, r]) => Math.hypot(x - ox, z - oz) > r + folga);
+  const ndc = (x, y, z) => new V3(x, y, z).project(camera);
+  function cabe(x, z) {   // um lugar bom para ele ficar: perto do meio, inteiro na tela, no chão de verdade e longe das tigelas e da caixinha
+    const h = H(); if (Math.hypot(x, z) > h * 1.15) return false;
+    if (!visto()) return Math.abs(x) < h * .9 && Math.abs(z) < h * .5;
+    const p = ndc(x, 0, z), lx = Math.abs(ndc(x + gatoR(), 0, z).x - p.x);
+    return Math.abs(p.x) + lx < .88 && p.y > -.62 && p.y < .45 && ndc(x, h, z).y < .92 && livreDe(x, z, gatoR() * .9);
+  }
+  const caminhoLivre = (x, z) => { for (let i = 1; i <= 8; i++) { const u = i / 8; if (!livreDe(pos.x + (x - pos.x) * u, pos.z + (z - pos.z) * u, gatoR() * .8)) return false; } return true; };
+  function escolhe() {
+    const h = H();
+    for (let i = 0; i < 50; i++) {
+      const x = (Math.random() * 2 - 1) * h * 1.1, z = (Math.random() * .95 - .7) * h;   // mais para o fundo que para a frente (na frente ele cresce e cobre a tela)
+      if (Math.hypot(x - pos.x, z - pos.z) > h * .35 && cabe(x, z) && caminhoLivre(x, z)) return new V3(x, 0, z);
+    }
+    return new V3(0, 0, 0);
+  }
+  function foraDaTela(lado, z) {   // um ponto no chão fora da beirada da tela (lado -1 esquerda, 1 direita)
+    const h = H(); let x = lado * h * .6;
+    if (!visto()) return new V3(lado * h * 2, 0, z);
+    for (let i = 0; i < 80 && ndc(x - lado * gatoR(), 0, z).x * lado < 1.08; i++) x += lado * h * .08;
+    return new V3(x, 0, z);
+  }
+  function rotaCasa() {   // para o meio; com tigelas dos lados, entra pela frente
+    const o = obst(); if (!o.length || caminhoLivre(0, 0)) return [new V3(0, 0, 0)];
+    const zf = Math.max(...o.map(([, oz, r]) => oz + r)) + gatoR();
+    return [new V3(pos.x * .3, 0, zf), new V3(0, 0, zf), new V3(0, 0, 0)];
+  }
+  function para(jaNoMeio) {   // fica parado no meio (o lugar de sempre), de frente
+    modo = 'parado'; ate = agora() + FICA; alvoP = null; rota = []; rapido = false;
+    if (jaNoMeio) { pos.set(0, 0, 0); giro = frenteDe(giro); alvo.giro = null; giroV = 0; dirty = true; }
+    else alvo.giro = frenteDe(giro);
+    rumo = frenteDe(giro);
+  }
+  function vem() { modo = 'vem'; rapido = true; rota = rotaCasa(); alvoP = rota.shift(); }
+  function chama() {   // num cômodo sem ele: entra pela beirada e vem para o meio
+    comodo = aqui(); voltas = 0; const lado = Math.random() < .5 ? -1 : 1, h = H();
+    pos.copy(foraDaTela(lado, h * .15)); rumo = giro = frenteDe(giro) - lado * Math.PI / 2; vem();
+  }
+  function muda(dest) {   // chegou na beirada: troca de cômodo
+    comodo = dest; destino = null; rota = []; voltas = 0;
+    if (visto()) {   // a pessoa está lá: entra pela beirada
+      const lado = Math.random() < .5 ? -1 : 1; pos.copy(foraDaTela(lado, H() * .1)); rumo = giro = frenteDe(giro) - lado * Math.PI / 2;
+      modo = 'anda'; alvoP = escolhe();
+    } else { pos.set((Math.random() - .5) * H(), 0, (Math.random() - .5) * H() * .6); alvoP = null; modo = 'senta'; ate = agora() + 3000 + Math.random() * 5000; }
+  }
+  function decide() {   // acabou de sentar ou de ficar no meio: anda de novo ou sai do cômodo
+    const outros = comodos().map(l => l.id).filter(id => id !== comodo);
+    const sai = outros.length && ++voltas > 3 && (comodo === 'quarto' ? Math.random() < .07 : Math.random() < .35);
+    rapido = false; rota = [];
+    if (sai) {
+      destino = comodo !== 'quarto' && Math.random() < .85 && comodos().some(l => l.id === 'quarto') ? 'quarto' : outros[Math.floor(Math.random() * outros.length)];
+      modo = 'sai'; alvoP = foraDaTela(pos.x < 0 ? -1 : 1, Math.max(-H() * .3, Math.min(H() * .3, pos.z)));
+      if (visto()) setTimeout(() => { if (!visto() && aqui()) avisa(`o tosco foi ${NOME2[comodo] || 'passear'}`); }, 2600);
+      return;
+    }
+    modo = 'anda'; alvoP = escolhe();
+  }
+  function chegou() {
+    if (rota.length) { alvoP = rota.shift(); return; }
+    alvoP = null;
+    if (modo === 'vem') return para(false);
+    if (modo === 'sai') return muda(destino);
+    modo = 'senta'; ate = agora() + 2500 + Math.random() * 4500;
+    rumoSenta = rumo + angulo(frenteDe(rumo) + (Math.random() - .5) * 1.3 - rumo);   // meio de frente para quem olha
+  }
+  function anda(t, dt) {
+    const h = H(); let move = 0;
+    if ((modo === 'parado' || modo === 'senta') && t > ate) decide();
+    if (alvoP) {
+      const dx = alvoP.x - pos.x, dz = alvoP.z - pos.z, d = Math.hypot(dx, dz);
+      if (d < 1e-6) chegou();
+      else {
+        const dif = angulo(Math.atan2(dx, dz) - rumo); rumo += dif * Math.min(1, dt * 6);
+        const v = h * (rapido ? .7 : .34) * dt * (Math.abs(dif) < .6 ? 1 : .15);   // virando muito: quase no lugar
+        if (d <= v) { pos.x = alvoP.x; pos.z = alvoP.z; chegou(); } else { pos.x += dx / d * v; pos.z += dz / d * v; }
+        move = Math.max(v, h * .06 * dt);
+      }
+    } else if (modo === 'senta') rumo += angulo(rumoSenta - rumo) * Math.min(1, dt * 4);
+    // o gingado: um passo a cada ~0,1 da altura andada (meio ciclo por passo); começa e para devagar
+    fase += move / (h * .1) * Math.PI;
+    ginga.k += ((move ? 1 : 0) - ginga.k) * Math.min(1, dt * 7);
+    const s = Math.sin(fase), k = calmo.matches ? 0 : ginga.k;
+    ginga.rz = .075 * s * k; ginga.sy = 1 - .03 * k * (1 - Math.abs(s)); ginga.yaw = .1 * s * k;
+    if (modo !== 'parado') { const g = rumo + ginga.yaw; if (giro !== g) { giro = g; giroV = 0; alvo.giro = null; dirty = true; } }
+  }
+  function mostra() {
+    const vis = visto();
+    if (cat.visible !== vis) { cat.visible = vis; contato.visible = vis; renderer.shadowMap.needsUpdate = true; dirty = true; }
+    if (cat.position.x !== pos.x || cat.position.z !== pos.z) { cat.position.x = pos.x; cat.position.z = pos.z; gatoXZ = [pos.x, pos.z]; sombraSegue(); dirty = true; }
+  }
+  const noGato = (x, y) => { const b = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera); return ray.ray.intersectsBox(new THREE.Box3().setFromObject(cat)); };
+  // o toque: antes do giro (33-brilho) e do toque no gato (41-vivo); o ratinho e a bolinha pegam o toque deles antes (43, 44)
+  canvas.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || !emCasa() || !lastSize || tela || !aqui()) return;
+    if (!visto()) { e.stopImmediatePropagation(); e.preventDefault(); chama(); return; }
+    if (modo === 'parado') { ate = Math.max(ate, agora() + FICA); return; }
+    if (modo !== 'vem' && noGato(e.clientX, e.clientY)) { e.stopImmediatePropagation(); e.preventDefault(); vem(); vivo.pisca(); }
+  }, true);
+  function passo() {   // a cada quadro (53-laco, pelo passosCasa)
+    if (!lastSize) return;
+    const t = agora(), dt = Math.min(.1, (t - (tAnt || t)) / 1000); tAnt = t;
+    if (tela) return;   // fazendo a imagem de compartilhar (posa)
+    const L = aqui();
+    if (!emCasa() || !L) { if (cat.position.x || cat.position.z || !cat.visible) { cat.position.x = cat.position.z = 0; cat.visible = true; gatoXZ = [0, 0]; } return; }
+    const b = document.body.classList;
+    if (b.contains('armario') || b.contains('so-gato') || vivo.dorme || vivo.acariciando) {   // montando, só o gato, carinho, dormindo: no meio, na hora
+      if (comodo !== L || modo !== 'parado' || pos.x || pos.z) { comodo = L; para(true); }
+      ate = Math.max(ate, t + FICA);
+    }
+    if (L !== viuAqui) {   // entrou num cômodo
+      viuAqui = L; tAnt = t;
+      if (comodo !== L) setTimeout(() => { if (aqui() === L && comodo !== L) avisa(`o tosco está ${NOME[comodo] || 'passeando'}. toque na tela para chamar`); }, 700);
+    }
+    if (!telas.alguma()) anda(t, dt);
+    mostra();
+  }
+  passosCasa.push(passo);
+  return {
+    passo, ginga,
+    get noLugar() { return modo === 'parado' && visto(); },   // no meio, parado, no cômodo que se vê (o ratinho e a bolinha só mexem nele assim)
+    get estado() { return { comodo, modo, x: pos.x, z: pos.z, destino }; },
+    fica(ms = FICA) { comodo = aqui() || comodo; para(true); ate = agora() + ms; },   // para os testes e prints
+    solta() { if (modo === 'parado') ate = 0; },   // libera para passear já
+    sai(dest) { destino = dest; modo = 'sai'; rota = []; alvoP = foraDaTela(1, 0); },   // para os testes: sai para um cômodo
+    chama, vem,
+    posa() {   // a imagem de compartilhar e os adesivos: no meio, visível, de frente se estava andando (53-laco devolve depois)
+      const era = { x: cat.position.x, z: cat.position.z, vis: cat.visible, g: cat.rotation.y, gxz: gatoXZ };
+      cat.position.x = cat.position.z = 0; gatoXZ = [0, 0]; cat.visible = true; if (modo !== 'parado') cat.rotation.y = frenteDe(cat.rotation.y);
+      return () => { cat.position.x = era.x; cat.position.z = era.z; cat.visible = era.vis; cat.rotation.y = era.g; gatoXZ = era.gxz; sombraSegue(); };
+    },
   };
 })();
 /* ---------- montar ---------- */
@@ -5420,9 +5593,10 @@ const STORIES = { w: 1080, h: 1920, cima: 250, baixo: 520 };
 function desenhaNoQuadro(w, h, fn, { cima = 0, baixo = 0 } = {}) {
   const pr = renderer.getPixelRatio(), pos = camera.position.clone(), alvo = controls.target.clone();
   const viam = naImagemNao.map(g => g.visible);
+  const volta0 = passeio.posa();   // v268: o gato passeando sai na imagem em casa, de frente
   tela = { w, h, cima, baixo }; ratinho.grupo.visible = false; for (const g of naImagemNao) g.visible = false; renderer.setPixelRatio(1); renderer.setSize(w, h, false); brilho.resize(w, h);   // v244: o ratinho não sai na imagem (v263: o comentário engolia o tamanho); v261: nem os brinquedos (44)
   const volta = () => {
-    tela = null; naImagemNao.forEach((g, i) => { g.visible = viam[i]; }); renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
+    tela = null; volta0(); naImagemNao.forEach((g, i) => { g.visible = viam[i]; }); renderer.setPixelRatio(pr); renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); brilho.resize(canvas.width, canvas.height);
     fit(); if (!emCasa()) { camera.position.copy(pos); controls.target.copy(alvo); controls.update(); }
     desenha();
   };
