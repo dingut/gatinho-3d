@@ -3015,7 +3015,8 @@ function casaCam() {
   if (z1 === 1) zLonge = Math.min(1, Math.max(.3, alto * H / (Vh * .64 * livreH)));   // zoom em que o recorte vira a foto inteira   // v120: com o gato inteiro, ele ocupa ~64% da altura livre (destaque); antes ficava menor que a metade
   s = Math.min(1, Math.max(Math.min(s, sAlvo), sMin, .6)); Vw *= s; Vh *= s;
   // v121: a foto tem pouco chão embaixo do gato; no celular ela pode acabar atrás da faixa de vidro (borrada, não se vê o fim): assim o gato sobe inteiro, pés acima da faixa
-  const fundoFaixa = cheio === .64 ? Vh * lB / telaH() * .92 : 0;   // v251: na cozinha do celular (gato menor) a foto já vai até embaixo; passar dela mostrava o chão esticado
+  const fundoFaixa = cheio === .64 && !casaAtual().semFaixa ? Vh * lB / telaH() * .92 : 0;   // v251: na cozinha do celular (gato menor) a foto já vai até embaixo; passar dela mostrava o chão esticado
+  // v270 (print do Gabriel): cozinha e banheiro (semFaixa) não têm vidro embaixo: a foto vai até o fim da tela, sem a última linha esticada
   const ox = cl(gx - Vw * (.5 + dc), 0, W - Vw), oy = cl(gy - Vh * (.5 + dv), 0, H - Vh + fundoFaixa);
   sala.montar(camera);   // v113: quarto 3D com a foto projetada desta câmera
   base.pos.copy(camera.position); base.quat.copy(camera.quaternion); base.piv.set(0, lastSize.y * .45, 0); base.vo = [W, H, ox, oy, Vw, Vh];
@@ -3443,7 +3444,7 @@ const comer = (() => {
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
   CASAS.cozinha.obst = () => feito ? Object.values(pecas).map(p => [p.g.position.x, p.g.position.z, p.raio * p.g.scale.x]) : [];   // v268: o gato passeando desvia (45-passeio)
-  CASAS.cozinha.arruma = arruma;   // v268 (pedido do Gabriel): sem o celGato da v249: o gato do mesmo tamanho e lugar do quarto
+  CASAS.cozinha.arruma = arruma; CASAS.cozinha.semFaixa = true;   // v268 (pedido do Gabriel): sem o celGato da v249: o gato do mesmo tamanho e lugar do quarto
   // ponto da tela em cima da tigela (para o balão)
   const naTela = k => { const p = pecas[k], v = new V3(0, p.alto * p.g.scale.y, 0).add(p.g.position).project(camera), b = canvas.getBoundingClientRect();
     return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
@@ -3593,7 +3594,7 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
   CASAS.banheiro.obst = () => feito ? [[g.position.x, g.position.z, 13 * g.scale.x]] : [];   // v268: o gato passeando desvia da caixinha (45-passeio)
-  CASAS.banheiro.arruma = arruma;   // v268 (pedido do Gabriel): sem o celGato: o gato do mesmo tamanho e lugar do quarto
+  CASAS.banheiro.arruma = arruma; CASAS.banheiro.semFaixa = true;   // v268 (pedido do Gabriel): sem o celGato: o gato do mesmo tamanho e lugar do quarto
   const tela2d = v => { v.project(camera); const b = canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
   const pontoTorrao = i => tela2d(torroes[i].getWorldPosition(new V3()));
   const naTela = k => k === 'caixinha' ? tela2d(new V3(0, (CX.H + 2) * g.scale.y, 0).add(g.position)) : tela2d(new V3(0, (lastSize?.y || 50) * 1.04, 0));
