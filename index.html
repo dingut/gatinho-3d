@@ -277,6 +277,7 @@ body.so-gato #barra{justify-content:flex-end}
 #roda[data-d=vidro] .roda-item{filter:none}
 #roda[data-d=vidro] .roda-item.agora{background:var(--claro);color:var(--escuro)}
 #roda[data-d=vidro] .roda-item.agora::after{display:none}
+.roda-item.pede::before{content:'';position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#e0866f;box-shadow:0 0 0 1.5px rgba(0,0,0,.4)}   /* v277: o cômodo pede cuidado (a mesma cor do anel que pede, 35-cozinha.css) */
 /* v249: a cozinha (v255: e a barra do banheiro, #banho): botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
 :is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:16px;padding:3px 3px 0;transform:translateX(-50%);zoom:var(--ui,1)}   /* v269 (pedido do Gabriel: mais discreto e fácil de entender): sem o painel; cada um é um botão redondo com um anel que mostra quanto falta e o nome embaixo */
 :is(#comer,#banho)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho){display:none}
@@ -318,6 +319,7 @@ body.com-esponja canvas{cursor:none}
 .balao-tigela .ic-coracao{fill:#e3a0a0}
 /* v267: o botão de brincar, o leque, o laser e a pena saíram (a bolinha fica sempre no quarto, 44-brinquedos); as roupas dela na lojinha */
 svg.bola-ic{width:62%;height:62%}
+.balao-tigela .ic-pede{margin:0 auto} .balao-tigela .ic-pede .f{fill:#2c1d10;stroke:none}   /* v277: o aviso do que o gato precisa */
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
 #jogo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(12,9,8,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
@@ -590,6 +592,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
   #lojinha .vovo-balao{max-width:170px;font-size:19px;padding:8px 12px 10px}
 }
 @media(prefers-reduced-motion:reduce){#lojinha .caixa{animation:none}}
+.balao-pedir::after{left:calc(50% + var(--cauda,0px))} body.armario .balao-pedir,body.so-gato .balao-pedir{display:none}   /* v280: o balão do pedir (o desenho é o .balao-tigela, 35-cozinha.css) */
 /* v203 (pedido do Gabriel; escolhas dele entre opções): fliperama, a porta dos jogos. Foto do fliperama à noite com a paralaxe da loja,
    painel de vidro escuro (sem o papelão da loja, sem neon), um cartão por jogo e o moço que fala por balão (molde da vovó). */
 #fliperama{position:fixed;inset:0;z-index:7;display:grid;justify-items:start;color:var(--claro)}
@@ -3379,22 +3382,30 @@ function fazBalao(lugarId, ponto) {
   return balao;
 }
 const COMIDAS = [
-  { id: 'racao', nome: 'Ração', tigela: 'comida', dura: 8,
+  { id: 'racao', nome: 'Ração', tigela: 'comida', dura: 4, preco: 2,
     icone: '<svg viewBox="0 0 24 24"><path d="M3.5 12.5h17c0 4.4-3.8 7.5-8.5 7.5s-8.5-3.1-8.5-7.5z"/><circle class="f" cx="8.5" cy="10" r="1.7"/><circle class="f" cx="12" cy="8.6" r="1.7"/><circle class="f" cx="15.5" cy="10" r="1.7"/><circle class="f" cx="10.3" cy="5.6" r="1.5"/><circle class="f" cx="13.8" cy="5.8" r="1.4"/></svg>' },
-  { id: 'agua', nome: 'Água', tigela: 'agua', dura: 12,
+  { id: 'agua', nome: 'Água', tigela: 'agua', dura: 5,
     icone: '<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7.4 6 10.6a6 6 0 0 1-12 0C6 10.9 9 7.5 12 3.5z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.4 2.6"/></svg>' },
 ];
 // fome (comida) e sede (água): 0 = satisfeito; sobe de 0 a 1 em `sobe` horas depois que a tigela esvazia
-const TIGELAS = { comida: { sobe: 16, barra: 'Fome' }, agua: { sobe: 10, barra: 'Sede' } };
+// v277 (pedido do Daniel: ritmo rápido, de voltar várias vezes ao dia): ração 4 h, água 5 h, fome 6 h, sede 4 h (eram 8, 12, 16 e 10).
+// Cada toque põe um punhado (PUNHADO da tigela cheia), a qualquer hora, até encher. A água fica velha VELHA horas depois do último punhado
+// (turva): o gato não bebe água velha, então a sede sobe dali; tocar troca a água inteira.
+// v278 (pedido do Daniel): a ração custa `preco` moedas por punhado (a água é de graça, da torneira). Sem moedas e com a tigela vazia, um
+// punhado sai de graça ("por conta da casa"): o gato nunca fica sem comer por falta de moeda.
+const TIGELAS = { comida: { sobe: 6, barra: 'Fome' }, agua: { sobe: 4, barra: 'Sede' } }, PUNHADO = .25, VELHA = 3;
 const comer = (() => {
   const CHAVE = 'tosco-comer', agora = () => Date.now();
-  // guardado: { comida: { id, t }, agua: { id, t } } (t = quando encheu). Primeira vez: tigelas vazias e o gato com um pouco de fome
+  // guardado: { comida: { id, t, q }, agua: { id, t, q } } (t = o último punhado, q = quanto tinha na tigela logo depois; sem q = cheia, como
+  // até a v276). Primeira vez: tigelas vazias e o gato com um pouco de fome e de sede
   const st = (() => { try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s?.comida && s?.agua) return s; } catch {}
-    return { comida: { id: 'racao', t: agora() - 14 * HORA }, agua: { id: 'agua', t: agora() - 15 * HORA } }; })();
+    return { comida: { id: 'racao', q: 1, t: agora() - 6.5 * HORA }, agua: { id: 'agua', q: .4, t: agora() - 3.2 * HORA } }; })();
   const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
   const comida = id => COMIDAS.find(c => c.id === id);
-  const resta = k => { const c = comida(st[k].id); return Math.max(0, 1 - (agora() - st[k].t) / (c.dura * HORA)); };   // quanto tem na tigela (1 = cheia)
-  const nivel = k => { const c = comida(st[k].id), fim = st[k].t + c.dura * HORA; return Math.min(1, Math.max(0, (agora() - fim) / (TIGELAS[k].sobe * HORA))); };   // fome ou sede
+  const resta = k => { const c = comida(st[k].id); return Math.max(0, (st[k].q ?? 1) - (agora() - st[k].t) / (c.dura * HORA)); };   // quanto tem na tigela (1 = cheia)
+  const velha = () => resta('agua') > 0 && agora() - st.agua.t > VELHA * HORA;
+  const nivel = k => { const c = comida(st[k].id); let fim = st[k].t + (st[k].q ?? 1) * c.dura * HORA; if (k === 'agua') fim = Math.min(fim, st[k].t + VELHA * HORA);   // água velha: o gato não bebe
+    return Math.min(1, Math.max(0, (agora() - fim) / (TIGELAS[k].sobe * HORA))); };   // fome ou sede
 
   // ---- v250 (pedido do Daniel: "3D como o gato e o rato"): a tigela de ração e o bebedouro são massinha pelo motor dos toscos, como o ratinho
   // (43-ratinho): mesma luz, sombra e câmera do gato, então a perspectiva bate com o chão sozinha. Medidas num gato de 50 (como o ratinho).
@@ -3473,42 +3484,87 @@ const comer = (() => {
       if (cel) { p.g.scale.setScalar(s * .8); const [x, z] = doLado(p.lado, p.raio * s * .8); p.g.position.set(x, 0, z); }   // v269: na frente e longe do gato, um pouco menores (antes encostavam nele)
       else p.g.position.set(p.lado * (lastSize.x / 2 + p.raio * s + h * .08), 0, h * (p.lado > 0 ? .1 : -.04));
     }
-    const rc = resta('comida'), m = pecas.comida.cheio; m.visible = rc > 0; m.position.y = TG.fundo; m.scale.y = Math.max(.02, Math.sqrt(rc));   // o montinho baixa até o fundo (a borda esconde o fim; raiz: pela metade ainda aparece um pouco acima da borda)
-    const ra = resta('agua'); agua.visible = gargalo.visible = ra > 0; agua.position.y = ombro; agua.scale.y = Math.max(.01, ra * (BB.gc - 1.8));
+    const rc = vis.comida ?? resta('comida'), m = pecas.comida.cheio; m.visible = rc > 0; m.position.y = TG.fundo; m.scale.y = Math.max(.02, Math.sqrt(rc));   // o montinho baixa até o fundo (a borda esconde o fim; raiz: pela metade ainda aparece um pouco acima da borda)
+    const ra = vis.agua ?? resta('agua'); agua.visible = gargalo.visible = ra > 0; agua.position.y = ombro; agua.scale.y = Math.max(.01, ra * (BB.gc - 1.8));
+    const cor = velha() ? 0x76824a : 0x3d8fc8; if (agua.material.color.getHex() !== cor) agua.material.color.setHex(cor);   // v277: água velha fica turva
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
   CASAS.cozinha.obst = () => feito ? Object.values(pecas).map(p => [p.g.position.x, p.g.position.z, p.raio * p.g.scale.x]) : [];   // v268: o gato passeando desvia (45-passeio)
   for (const c of [CASAS.cozinha, CASAS.cozinhaNoite]) Object.assign(c, { arruma, semFaixa: true, obst: CASAS.cozinha.obst });   // v268 (pedido do Gabriel): sem o celGato da v249: o gato do mesmo tamanho e lugar do quarto
+  // v277: o punhado. Grãos caem do alto na tigela e o montinho sobe devagar; na água, bolhas sobem na garrafa e o nível sobe devagar.
+  // vis[k]: o que aparece enquanto anima (null = o de verdade, resta(k)).
+  const vis = { comida: null, agua: null }, parts = [];
+  const graoGeo = new THREE.SphereGeometry(1, 8, 6).scale(1.05, .75, 1.05), graoMat = new THREE.MeshStandardMaterial({ color: GRAO, roughness: .75 });
+  const bolhaGeo = new THREE.SphereGeometry(.6, 10, 8), bolhaMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .6, roughness: .1, depthWrite: false });
+  let animando = 0, tA = 0;
+  function joga(k, de, ate) {
+    vis[k] = de;
+    if (feito && !calmo.matches) for (let i = 0; i < (k === 'comida' ? 9 : 6); i++) {
+      const a = Math.random() * 6.283, q = Math.sqrt(Math.random());
+      if (k === 'comida') {
+        const m = new THREE.Mesh(graoGeo, graoMat); m.castShadow = true; m.position.set(Math.cos(a) * q * 5, TG.H + 12 + Math.random() * 10, Math.sin(a) * q * 5); m.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+        pecas.comida.g.add(m); parts.push({ m, v: 0, fim: TG.fundo + 7 * Math.sqrt(ate) - .5 });
+      } else {
+        const m = new THREE.Mesh(bolhaGeo, bolhaMat); m.renderOrder = 3; m.position.set(Math.cos(a) * q * (BB.gr - 1.5), BB.gy + 1 - i * 1.2, Math.sin(a) * q * (BB.gr - 1.5)); m.scale.setScalar(.6 + Math.random() * .7);
+        pecas.agua.g.add(m); parts.push({ m, v: 14 + Math.random() * 8, fim: ombro + ate * (BB.gc - 1.8) - .5 });
+      }
+    }
+    if (!animando) animando = requestAnimationFrame(anima);
+  }
+  function anima(t) {
+    const dt = Math.min(.05, (t - (tA || t)) / 1000); tA = t; animando = 0; let mais = false;
+    for (const k in vis) if (vis[k] !== null) { const d = resta(k) - vis[k]; if (Math.abs(d) < .004) vis[k] = null; else { vis[k] += d * Math.min(1, dt * 3.5); mais = true; } }
+    for (let i = parts.length; i--;) {
+      const p = parts[i];
+      if (p.v > 0) { p.m.position.y += p.v * dt; if (p.m.position.y < p.fim) continue; }   // bolha sobe até a água de cima
+      else { p.v -= 160 * dt; p.m.position.y += p.v * dt; if (p.m.position.y > p.fim) continue; }   // grão cai até o montinho
+      p.m.removeFromParent(); parts.splice(i, 1);
+    }
+    arruma();
+    if (mais || parts.length) animando = requestAnimationFrame(anima); else tA = 0;
+  }
   // ponto da tela em cima da tigela (para o balão)
   const naTela = k => { const p = pecas[k], v = new V3(0, p.alto * p.g.scale.y, 0).add(p.g.position).project(camera), b = canvas.getBoundingClientRect();
     return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
 
   // ---- a interface: dois botões embaixo (ração e água), cada um com a barrinha da fome ou da sede
   const bar = document.createElement('div'); bar.id = 'comer'; bar.hidden = true;
-  bar.innerHTML = COMIDAS.map(c => `<button class="dar" data-c="${c.id}" aria-label="Pôr ${c.nome.toLowerCase()}">${c.icone}<i class="nivel"><b></b></i><small>${c.nome.toLowerCase()}</small></button>`).join('');
+  const rotulo = c => c.nome.toLowerCase() + (c.preco ? ' · ' + c.preco : '');   // v278: o preço embaixo do botão
+  bar.innerHTML = COMIDAS.map(c => `<button class="dar" data-c="${c.id}" aria-label="Pôr ${c.nome.toLowerCase()}${c.preco ? ` (${c.preco} moedas)` : ''}">${c.icone}<i class="nivel"><b></b></i><small>${rotulo(c)}</small></button>`).join('');
   document.body.append(bar);
   const balao = fazBalao('cozinha', naTela);
   const horas = ms => { const m = Math.round(ms / 6e4), h = Math.floor(m / 60); return h ? h + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; };
   function conta(k) {   // o que o balão diz ao tocar na tigela
     const c = comida(st[k].id), r = resta(k), n = nivel(k);
+    if (k === 'agua' && velha()) return 'Água velha!<small>toque na água para trocar</small>';
     if (r > 0) return `${c.nome}: faltam <b>${horas(r * c.dura * HORA)}</b><small>acaba às ${relogio(st[k].t + c.dura * HORA)}</small>`;
     return k === 'agua' ? `Sem água! ${n > .5 ? 'Com muita sede' : 'Com sede'}` : `Tigela vazia! ${n > .5 ? 'Com muita fome' : 'Com fome'}`;
   }
   function atualiza() {
     for (const b of bar.querySelectorAll('.dar')) {
-      const k = comida(b.dataset.c).tigela, n = nivel(k), cheia = resta(k) > .55;
+      const k = comida(b.dataset.c).tigela, n = nivel(k), v = k === 'agua' && velha(), cheia = !v && resta(k) > .95;
       b.querySelector('.nivel b').style.width = Math.round((1 - n) * 100) + '%'; b.style.setProperty('--n', (1 - n).toFixed(3));   // v269: o anel em volta
-      b.classList.toggle('pede', n > .5); b.title = `${TIGELAS[k].barra}: ${n < .05 ? 'nenhuma' : n < .5 ? 'um pouco' : 'muita'}`;
+      b.classList.toggle('pede', n > .5 || v); b.querySelector('small').textContent = v ? 'trocar' : rotulo(comida(b.dataset.c)); b.title = `${TIGELAS[k].barra}: ${n < .05 ? 'nenhuma' : n < .5 ? 'um pouco' : 'muita'}`;
       b.classList.toggle("cheia", cheia); b.setAttribute('aria-disabled', cheia);
     }
     if (document.body.dataset.lugar === 'cozinha') arruma();
   }
-  function dar(id) {
-    const c = comida(id), k = c.tigela;
-    if (resta(k) > .55) return balao(k, conta(k));   // ainda cheia
-    st[k] = { id, t: agora() }; grava(); atualiza(); dispatchEvent(new CustomEvent('cuidou', { detail: .1 }));   // v258: felicidade (37-feliz)
-    vivo.pula(); musica.pulo();
-    balao(k, `${c.nome} para <b>${horas(c.dura * HORA)}</b><small>até as ${relogio(agora() + c.dura * HORA)}</small>`, 4);
+  function dar(id) {   // v277: um punhado por toque (ou, com a água velha, troca a água inteira)
+    const c = comida(id), k = c.tigela, r = resta(k), troca = k === 'agua' && velha();
+    if (!troca && r > .95) return balao(k, `Cheia!<small>dura até as ${relogio(st[k].t + (st[k].q ?? 1) * c.dura * HORA)}</small>`);
+    let casa = false;   // v278: a ração custa; sem moedas e com a tigela vazia, sai de graça
+    if (c.preco && !troca && !carteira.gasta(c.preco)) {
+      if (r > 0) return balao(k, `Faltam moedas<small>${c.nome.toLowerCase()} custa ${c.preco}: cate a areia ou jogue a navinha</small>`, 4);
+      casa = true;
+    }
+    const q = troca ? 1 : Math.min(1, r + PUNHADO);
+    st[k] = { id, q, t: agora() }; grava(); joga(k, troca ? 0 : r, q); atualiza();
+    dispatchEvent(new CustomEvent('cuidou', { detail: troca || r === 0 ? .1 : .02 }));   // v258: felicidade (37-feliz); cheia de vez só com a tigela vazia ou água trocada
+    musica.plop?.();
+    const fim = agora() + q * c.dura * HORA;
+    const pago = c.preco && !troca ? (casa ? ' · por conta da casa' : ` · −${c.preco} moedas`) : '';
+    balao(k, troca ? `Água fresquinha!<small>até as ${relogio(agora() + VELHA * HORA)}</small>` : `${q > .95 ? 'Cheia! ' : ''}${c.nome} para <b>${horas(q * c.dura * HORA)}</b><small>até as ${relogio(fim)}${pago}</small>`, 4);
+    if (feito) { const p = pecas[k]; passeio.vaiComer(p.g.position.x, p.g.position.z, p.raio * p.g.scale.x, k === 'agua' ? 'lep lep' : 'nham'); }   // v277: o gato vem comer ou beber
   }
   bar.addEventListener('click', e => { const b = e.target.closest('.dar'); if (b) dar(b.dataset.c); });
   // tocar na tigela: o balão diz quanto falta
@@ -3523,7 +3579,7 @@ const comer = (() => {
   return {
     mostra() { bar.hidden = false; atualiza(); },
     esconde() { bar.hidden = true; balao(); },
-    nivel, resta, dar, get st() { return st; },
+    nivel, resta, velha, dar, get st() { return st; },
   };
 })();
 /* ---------- v255 (fase A do roteiro, pedido do Daniel): o banheiro, com o gato. Entra pela roda de cômodos (55-roda), depois da cozinha. Foto, câmera e luz: CASAS.banheiro (31-casas).
@@ -3539,11 +3595,11 @@ lugar({ id: 'banheiro', nome: 'Banheiro', rotulo: 'Ir para o banheiro', ordem: 5
 
 const banho = (() => {
   const CHAVE = 'tosco-banho', agora = () => Date.now();
-  const SUJA = 48, BOLINHA = 4, MOEDAS = 3, LIMPA = 4;   // horas de limpo a muito sujo; uma bolinha a cada 4 h (4 lugares na areia); moedas por bolinha; segundos esfregando para tirar toda a sujeira (v255, Daniel)
+  const SUJA = 24, BOLINHA = 2, MOEDAS = 3, LIMPA = 4;   // horas de limpo a muito sujo; uma bolinha a cada 2 h (4 lugares na areia); moedas por bolinha; segundos esfregando para tirar toda a sujeira (v255, Daniel; v277: ritmo rápido, eram 48 h e 4 h)
   // guardado: { limpo: quando estava limpo (a sujeira conta dali), bolas: [quando cada lugar da areia ganha a bolinha] }
-  // primeira vez: um pouco sujo e duas bolinhas na areia (as outras vêm a cada 4 h)
+  // primeira vez: um pouco sujo e a areia cheia (v278, pedido do Daniel: quem chega cata as 4 bolinhas e já tem moedas para a ração)
   const st = (() => { try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s?.limpo && s?.bolas?.length === 4) return s; } catch {}
-    const t = agora(); return { limpo: t - .35 * SUJA * HORA, bolas: [t - 1, t - 1, t + BOLINHA * HORA, t + 2 * BOLINHA * HORA] }; })();
+    const t = agora(); return { limpo: t - .35 * SUJA * HORA, bolas: [t - 1, t - 1, t - 1, t - 1] }; })();
   const grava = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
   const sujo = () => Math.min(1, Math.max(0, (agora() - st.limpo) / (SUJA * HORA)));
   const tem = i => agora() >= st.bolas[i], bolinhas = () => st.bolas.filter((_, i) => tem(i)).length;
@@ -3644,7 +3700,8 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     const s = sujo(), n = bolinhas();
     btE.querySelector('b').style.width = Math.round((1 - s) * 100) + '%'; btE.style.setProperty('--n', (1 - s).toFixed(3)); btE.classList.toggle('pede', s > .5); 
     btE.title = `Limpeza: ${s < .05 ? 'limpinho' : s < .5 ? 'um pouco sujo' : 'muito sujo'}`;
-    btC.querySelector('b').style.width = Math.round(n / 4 * 100) + '%'; btC.style.setProperty('--n', (1 - n / 4).toFixed(3));   // v269: o anel é o quanto está limpa btC.classList.toggle('pede', n >= 3); btC.classList.toggle('cheia', !n);
+    btC.querySelector('b').style.width = Math.round(n / 4 * 100) + '%'; btC.style.setProperty('--n', (1 - n / 4).toFixed(3));
+    btC.classList.toggle('pede', n >= 3); btC.classList.toggle('cheia', !n);   // v269: o anel é o quanto está limpa (v278: estas duas tinham ficado dentro do comentário)
     btC.title = n ? `${n} bolinha${n > 1 ? 's' : ''} na areia` : 'Areia limpinha';
     if (document.body.dataset.lugar === 'banheiro') arruma();
   }
@@ -3686,7 +3743,7 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     grava(); atualiza(); vivo.pula(); musica.pulo();   // a esponja continua na mão (limpo, ainda dá para esfregar e fazer bolhas)
     for (let i = 0; i < 14; i++) { const [x0, y0, x1, y1] = retGato(); bolha(x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0)); }
     dispatchEvent(new CustomEvent('cuidou', { detail: .1 }));   // v258: felicidade (37-feliz)
-    balao('gato', 'Limpinho!<small>até ficar sujo de novo: uns 2 dias</small>', 3.5);
+    balao('gato', 'Limpinho!<small>até ficar sujo de novo: um dia</small>', 3.5);
   }
   canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho), do toque no gato (41-vivo) e do ratinho: com a esponja, arrastar esfrega
     if (!esponja.on || !e.isPrimary) return;
@@ -3710,7 +3767,7 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     carteira.ganha(MOEDAS); dispatchEvent(new Event('carteira'));
     const m = document.createElement('b'); m.className = 'ganhou'; m.textContent = '+' + MOEDAS; Object.assign(m.style, { left: x + 'px', top: y + 'px' });
     m.addEventListener('animationend', () => m.remove()); document.body.append(m);
-    musica.moeda?.(); atualiza();
+    musica.moeda?.(); atualiza(); rodaComodos.marca();   // v277: o pontinho da roda
   }
   canvas.addEventListener('click', e => {
     if (!g.visible || esponja.on || !feito) return;
@@ -3779,6 +3836,27 @@ const feliz = (() => {
   const confere = () => { const v = feliz.valor(); vivo.triste = v < .3; if (antes < .7 && v >= .7) feliz.coracao(); antes = v; };
   addEventListener('feliz', confere); setTimeout(confere);   // depois do script inteiro (o vivo vem no 41)
   new MutationObserver(() => { if (COMODOS.includes(document.body.dataset.lugar) && feliz.valor() < .3) setTimeout(feliz.nuvem, 600); })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
+  // v277 (pedido do Daniel): o aviso fora do cômodo. O que o gato precisa (fome, sede, banho, areia) aparece num balão em cima dele, de vez
+  // em quando, nos outros cômodos, e a roda de cômodos marca com um pontinho onde cuidar (55-roda).
+  const icone = s => s.replace('<svg ', '<svg class="ic-feliz ic-pede" ');
+  feliz.cuidados = () => {
+    const l = [];
+    if (comer.resta('comida') === 0) l.push({ comodo: 'cozinha', txt: 'com fome', ic: COMIDAS[0].icone });
+    if (comer.resta('agua') === 0 || comer.velha()) l.push({ comodo: 'cozinha', txt: comer.velha() ? 'água velha' : 'com sede', ic: COMIDAS[1].icone });
+    if (banho.sujo() > .5) l.push({ comodo: 'banheiro', txt: 'sujinho', ic: document.querySelector('#banho [data-b=esponja] svg')?.outerHTML || '' });
+    if (banho.bolinhas() >= 3) l.push({ comodo: 'banheiro', txt: 'areia cheia', ic: document.querySelector('#banho [data-b=caixinha] svg')?.outerHTML || '' });
+    return l.filter(c => comodos().some(L => L.id === c.comodo));   // só cômodos que existem (no site, todos)
+  };
+  let vezAviso = 0;
+  feliz.avisa = () => {   // mostra uma das necessidades (as de outro cômodo), girando entre elas
+    const aqui = document.body.dataset.lugar, b = baloes[aqui], l = feliz.cuidados().filter(c => c.comodo !== aqui);
+    if (!b || !l.length || !emCasa() || !cat.visible || telas.alguma() || document.body.classList.contains('armario')) return false;
+    const c = l[vezAviso++ % l.length]; b('gato', icone(c.ic) + `<small>${c.txt}</small>`, 3); return true;
+  };
+  setInterval(() => { rodaComodos.marca(); if (Math.random() < .6) feliz.avisa(); }, 4e4);
+  addEventListener('cuidou', () => setTimeout(() => rodaComodos.marca()));
+  new MutationObserver(() => { if (document.body.dataset.lugar === 'quarto') setTimeout(feliz.avisa, 1500); })
     .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
   setInterval(() => {   // o jeito do corpo: no máximo uma vez a cada 30 s, só parado em casa
     confere();
@@ -4194,6 +4272,7 @@ const musica = (() => {
   return {
     ronrono() { if (pronto()) toca(g, 'ronrono', 0, g.c.currentTime + .01, 0, .75, { eco: .05, saida: g.efeitos }); },
     pulo() { if (!pronto()) return; const t = g.c.currentTime; toca(g, 'boing', 0, t + .1, 0, .3, { eco: .2, saida: g.efeitos }); toca(g, 'plop', 0, t + .48, 0, .4, { eco: .1, saida: g.efeitos }); },
+    plop() { if (pronto()) toca(g, 'plop', 0, g.c.currentTime + .02, 0, .3, { eco: .1, saida: g.efeitos }); },   // v277: o punhado na tigela
     moeda() { if (!pronto()) return; const t = g.c.currentTime; [84, 91].forEach((n, k) => toca(g, 'rhodes', n, t + .02 + k * .08, .25, .32, { eco: .3, saida: g.efeitos })); },   // v255: plim de duas notas (bolinha da caixinha)
     bravo(tipo) {   // v151: bufa = chiado; costas = duas bufadinhas (junto com as do corpo); pé = rosnado
       if (!pronto()) return; const t = g.c.currentTime, o = { eco: .08, saida: g.efeitos };
@@ -4315,9 +4394,10 @@ const vivo = (() => {
     if (!t || toques.size || Math.hypot(e.clientX - t[0], e.clientY - t[1]) > 8 || performance.now() - t[2] > 400) return;
     if (noGato(e.clientX, e.clientY)) reage();
   });
-  const corpo = (y, sy, rz, sx = 1 / Math.sqrt(sy)) => {   // pulo (y, mm), amassado (sy), tremida (rz) e largura (sx; v151: arrepiado estufa) do gato inteiro
-    if (cat.position.y === y && cat.scale.y === sy && cat.scale.x === sx && cat.rotation.z === rz) return;
-    cat.position.y = y; cat.scale.set(sx, sy, sx); cat.rotation.z = rz;
+  const corpo = (y, sy, rz, sx = 1 / Math.sqrt(sy), px = 0) => {   // pulo (y, mm), amassado (sy), tremida (rz), largura (sx; v151: arrepiado estufa) e inclinado para a frente (px; v277: comendo) do gato inteiro
+    if (cat.position.y === y && cat.scale.y === sy && cat.scale.x === sx && cat.rotation.z === rz && cat.rotation.x === px) return;
+    cat.rotation.order = 'YXZ';   // x depois do giro: inclina para a frente do gato (com x = 0 dá o mesmo que antes)
+    cat.position.y = y; cat.scale.set(sx, sy, sx); cat.rotation.z = rz; cat.rotation.x = px;
     contato.material.opacity = .6 * (1 - Math.min(.6, y / ((lastSize ? lastSize.y : 50) * .3)));
     renderer.shadowMap.needsUpdate = true; dirty = true;
   };
@@ -4351,7 +4431,7 @@ const vivo = (() => {
       if (sono) { fimFecha = t + 200; proxPisca = t + 1500; duplo = 0; if (t >= sono.prox) { sono.prox = t + 3000; fala('zzz', 7, 13); } }
       if (t >= fimBravo && !cari?.ativo && !sono) olhos(t);
       desenhaRosto();
-      let y = 0, sy = 1, rz = 0, sx, gx = 0;
+      let y = 0, sy = 1, rz = 0, sx, gx = 0, px = 0;
       if (!anim && !calmo.matches) {
         if (cari?.ativo) { rz = .008 * Math.sin(t / 1000 * 2 * Math.PI * 11); dirty = true; }   // tremidinha do ronrono
         else if (sono) { const r = Math.round(t / 60) * 60; sy = 1 + .014 * Math.sin(r / 3400 * 2 * Math.PI); }   // respira devagar (muda a cada 60 ms: leve no celular)
@@ -4361,6 +4441,10 @@ const vivo = (() => {
         const suave = w => w < .5 ? 2 * w * w : 1 - (2 - 2 * w) ** 2 / 2;
         if (u >= 1) anim = null;
         else if (calmo.matches) {}
+        else if (anim.tipo === 'come') {   // v277: abaixa para a tigela e mastiga (ou lambe), e levanta
+          const e = suave(Math.min(1, u * 7, (1 - u) * 7)); px = .22 * e; sy = 1 - .04 * e - .03 * e * Math.abs(Math.sin(ms / 1000 * Math.PI * 3.2));
+          if (anim.falas.length && ms > anim.falas[0]) { anim.falas.shift(); fala(anim.txt); }
+        }
         else if (anim.tipo === 'suspiro') sy = 1 - .07 * Math.sin(Math.PI * u);   // v259: amassa devagar e volta
         else if (anim.tipo === 'bufa') {   // v151: encolhe, arrepia (estufa e treme seco) e desinfla
           if (u < .12) sy = 1 - .1 * Math.sin(u / .12 * Math.PI / 2);
@@ -4386,7 +4470,7 @@ const vivo = (() => {
       }
       const pg = passeio.ginga; if (pg.k > .001) { rz += pg.rz; sy *= pg.sy; dirty = true; }   // v268: o gingado de quem anda (45-passeio)
       if (gx !== giroX) { giroX = gx; dirty = true; }
-      corpo(y, sy, rz, sx);
+      corpo(y, sy, rz, sx, px);
     },
     quieto() {   // fora da casa e antes da imagem de compartilhar
       anim = null; cari = null; sono = null; fimFecha = 0; duplo = 0; atencao = null; sac = null; olho = [0, 0]; fimBravo = 0; batidas = []; giroX = 0; corpo(0, 1, 0); desenhaRosto();
@@ -4404,6 +4488,7 @@ const vivo = (() => {
     get acariciando() { return !!cari?.ativo; },
     get dorme() { return !!sono; },
     get triste() { return triste; }, set triste(v) { triste = !!v; },   // v259 (37-feliz)
+    come(dur = 3000, txt = 'nham') { anim = { tipo: 'come', t0: performance.now(), dur, txt, falas: [450, 1700] }; },   // v277 (45-passeio)
     suspira() { anim = { tipo: 'suspiro', t0: performance.now(), dur: 1400 }; },
     ronrona() { const t = performance.now(); anim = { tipo: 'ronrona', t0: t, dur: 1300 }; fimFecha = t + 1150; musica.ronrono(); fala('rrr'); },
   };
@@ -4991,6 +5076,15 @@ const passeio = (() => {
     else alvo.giro = frenteDe(giro);
     rumo = frenteDe(giro);
   }
+  // v277: pôs ração ou água (35-cozinha): ele vem até a tigela (do meio, ou chamado de outro cômodo), vira para ela e come uns segundos
+  let prato = null;
+  function vaiComer(x, z, raio, txt) {
+    if (!lastSize || !aqui()) return;
+    if (modo === 'come') { ate = Math.max(ate, agora() + 2500); return; }
+    if (!visto()) chama();
+    const d = Math.hypot(x, z), r = raio + gatoR() * .8, u = d > r ? (d - r) / d : 0;   // do lado da tigela que dá para o meio
+    prato = { x, z, txt }; modo = 'vai'; rapido = true; rota = []; alvoP = new V3(x * u, 0, z * u);
+  }
   function vem() { modo = 'vem'; rapido = true; rota = rotaCasa(); alvoP = rota.shift(); }
   function chama() {   // num cômodo sem ele: entra pela beirada e vem para o meio
     comodo = aqui(); voltas = 0; const lado = Math.random() < .5 ? -1 : 1, h = H();
@@ -5017,6 +5111,7 @@ const passeio = (() => {
   function chegou() {
     if (rota.length) { alvoP = rota.shift(); return; }
     alvoP = null;
+    if (modo === 'vai') { modo = 'come'; ate = agora() + 3300; rumoSenta = rumo + angulo(Math.atan2(prato.x - pos.x, prato.z - pos.z) - rumo); vivo.come(3000, prato.txt); return; }   // v277: chegou na tigela
     if (modo === 'vem') return para(false);
     if (modo === 'sai') return muda(destino);
     modo = 'senta'; ate = agora() + 2500 + Math.random() * 4500;
@@ -5025,6 +5120,7 @@ const passeio = (() => {
   function anda(t, dt) {
     const h = H(); let move = 0;
     if ((modo === 'parado' || modo === 'senta') && t > ate) decide();
+    if (modo === 'come' && t > ate) vem();   // comeu: volta para o meio
     if (alvoP) {
       const dx = alvoP.x - pos.x, dz = alvoP.z - pos.z, d = Math.hypot(dx, dz);
       if (d < 1e-6) chegou();
@@ -5034,7 +5130,7 @@ const passeio = (() => {
         if (d <= v) { pos.x = alvoP.x; pos.z = alvoP.z; chegou(); } else { pos.x += dx / d * v; pos.z += dz / d * v; }
         move = Math.max(v, h * .06 * dt);
       }
-    } else if (modo === 'senta') rumo += angulo(rumoSenta - rumo) * Math.min(1, dt * 4);
+    } else if (modo === 'senta' || modo === 'come') rumo += angulo(rumoSenta - rumo) * Math.min(1, dt * 4);
     // o gingado: um passo a cada ~0,1 da altura andada (meio ciclo por passo); começa e para devagar
     fase += move / (h * .1) * Math.PI;
     ginga.k += ((move ? 1 : 0) - ginga.k) * Math.min(1, dt * 7);
@@ -5080,7 +5176,7 @@ const passeio = (() => {
     fica(ms = FICA) { comodo = aqui() || comodo; para(true); ate = agora() + ms; },   // para os testes e prints
     solta() { if (modo === 'parado') ate = 0; },   // libera para passear já
     sai(dest) { destino = dest; modo = 'sai'; rota = []; alvoP = foraDaTela(1, 0); },   // para os testes: sai para um cômodo
-    chama, vem,
+    chama, vem, vaiComer,
     posa() {   // a imagem de compartilhar e os adesivos: no meio, visível, de frente se estava andando (53-laco devolve depois)
       const era = { x: cat.position.x, z: cat.position.z, vis: cat.visible, g: cat.rotation.y, gxz: gatoXZ };
       cat.position.x = cat.position.z = 0; gatoXZ = [0, 0]; cat.visible = true; if (modo !== 'parado') cat.rotation.y = frenteDe(cat.rotation.y);
@@ -5774,6 +5870,7 @@ const avisaCom = (t, rotulo, acao) => {   // v176: recado com um botão, por 5 s
 var armarioEl = document.getElementById('armarioBtn');
 var celular = () => matchMedia('(max-width: 820px)').matches;
 function armario(abre) {
+  if (abre && lugares.atual?.casa && lugares.atual.id !== 'quarto') lugares.vai('quarto');   // v279 (pedido do Daniel): noutro cômodo, o gato volta ao quarto para se trocar
   if (!abre) abreAmbientes(false);   // v237: fechar o armário fecha a escolha de ambiente (63-ambiente)
   document.body.classList.toggle('armario', abre);
   armarioEl.setAttribute('aria-expanded', abre);
@@ -5839,12 +5936,13 @@ const rodaComodos = (() => {
     });
   };
   const desenha = () => {
+    const pede = new Set(feliz.cuidados().map(c => c.comodo));   // v277: um pontinho no cômodo que pede cuidado (37-feliz)
     disco.setAttribute('transform', `rotate(${(-rot * PASSO * 57.3).toFixed(2)})`);
     bots.forEach((b, i) => {
       const a = (i - rot) * PASSO, perto = Math.max(0, 1 - Math.abs(i - rot)), fora = Math.abs(a) > 1.3;
       b.style.transform = `translate(${(RAIO * Math.sin(a)).toFixed(1)}px, ${(-RAIO * Math.cos(a)).toFixed(1)}px) translate(-50%, -50%) rotate(${(a * 57.3).toFixed(1)}deg) scale(${(.78 + .3 * perto).toFixed(3)})`;
       b.style.opacity = fora ? 0 : (.72 + .28 * perto).toFixed(3); b.style.pointerEvents = fora ? 'none' : '';
-      b.classList.toggle('agora', lista[i] === lugares.atual);
+      b.classList.toggle('agora', lista[i] === lugares.atual); b.classList.toggle('pede', pede.has(lista[i].id));
     });
   };
   const passo = () => {
@@ -5883,6 +5981,7 @@ const rodaComodos = (() => {
       desenha();
     },
     get el() { return el; },
+    marca: () => desenha(),   // v277: o relógio das necessidades (37-feliz)
     design(d) { el.dataset.d = d; },   // pontos · telefone · vidro (para os prints de escolher)
   };
 })();
@@ -6017,6 +6116,25 @@ document.getElementById('compartilhar').addEventListener('click', async () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000); avisa('imagem baixada');
   }
 });
+
+/* ---------- v280 (pedido do Daniel): de tempos em tempos, um balão em cima do botão pedir com uma frase para pedir o gato; as frases se
+   alternam. Aparece 20 s depois de abrir e depois a cada 45 s, por 4 s, só com o botão à vista (some com o armário, telas e só o gato). ---------- */
+const balaoPedir = (() => {
+  const FRASES = ['quero virar de verdade', 'peça o seu tosco', 'a partir de R$ 29,90', 'me leva pra casa?'];
+  const bt = document.getElementById('pedirBtn');
+  const el = Object.assign(document.createElement('p'), { className: 'balao-tigela balao-pedir', hidden: true }); el.setAttribute('aria-live', 'polite'); document.body.append(el);
+  let vez = 0, fim = 0;
+  function mostra() {
+    if (!bt.getClientRects().length || document.hidden || telas.alguma() || document.body.classList.contains('armario')) return false;
+    el.textContent = FRASES[vez++ % FRASES.length]; el.hidden = false; el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula');
+    const b = bt.getBoundingClientRect(), x = b.left + b.width / 2, m = el.offsetWidth / 2 + 8, xc = Math.min(innerWidth - m, Math.max(m, x));
+    el.style.left = xc + 'px'; el.style.top = b.top + 'px'; el.style.setProperty('--cauda', (x - xc) + 'px');   // a ponta do balão aponta para o botão
+    clearTimeout(fim); fim = setTimeout(() => { el.hidden = true; }, 4000);
+    return true;
+  }
+  setTimeout(() => { mostra(); setInterval(mostra, 45e3); }, 20e3);
+  return { mostra, el, FRASES };
+})();
 /* ---------- v173: caderno de adesivos (pedido do Gabriel; desenho em docs/superpowers/specs/2026-12-07-caderno-adesivos-design.md) ----------
    Cada gato colado vira uma figurinha 2D leve (fundo transparente, borda branca) guardada só neste aparelho, no IndexedDB.
    Dois depósitos: 'adesivos' (figurinha, código, nome, data, página, posição, giro: lidos ao abrir o caderno) e 'stories'
@@ -6521,6 +6639,7 @@ const carteira = (() => {
   return {
     get moedas() { return moedas; }, get ok() { return ok; }, recarrega,
     ganha(n) { fresco(); moedas += Math.max(0, Math.floor(n)); grava(); },
+    gasta(n) { fresco(); if (moedas < n) return false; moedas -= n; grava(); return true; },   // v278: a ração (35-cozinha)
     tem: id => itens.has(id),
     compra(id) {
       const it = item(id); fresco();
