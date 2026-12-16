@@ -651,7 +651,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
 #lojinha .fecha{position:fixed;top:18px;right:18px}
 #lojinha :is(.vovo,.guaxinim){position:fixed;z-index:1;padding:0;border:0;border-radius:40%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #lojinha :is(.vovo,.guaxinim):focus-visible{outline:2px dashed rgba(251,244,228,.8);outline-offset:-6px}
-#lojinha :is(.vovo-balao,.guaxinim-balao){position:fixed;left:0;top:0;z-index:2;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 23px/1.12 Bristol,serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+#lojinha :is(.vovo-balao,.guaxinim-balao){position:fixed;left:0;top:0;z-index:2;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:500 15px/1.3 system-ui,sans-serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 #lojinha :is(.vovo-balao,.guaxinim-balao) .rabo{position:absolute;width:26px;height:22px}
 #lojinha :is(.vovo-balao,.guaxinim-balao).baixo .rabo{left:30px;bottom:-23px;transform:rotate(90deg)}
 #lojinha :is(.vovo-balao,.guaxinim-balao).lado .rabo{right:-22px;bottom:14px}
@@ -664,7 +664,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
   #lojinha{align-content:end}
   #lojinha::before{background:linear-gradient(180deg,rgba(20,10,5,0) 30vh,#24140c 46vh)}
   #lojinha .caixa{width:calc(100vw - 20px);height:calc(100dvh - 37vh);margin:0 10px 10px}
-  #lojinha :is(.vovo-balao,.guaxinim-balao){max-width:170px;font-size:19px;padding:8px 12px 10px}
+  #lojinha :is(.vovo-balao,.guaxinim-balao){max-width:170px;font-size:15px;padding:8px 12px 10px}
 }
 @media(prefers-reduced-motion:reduce){#lojinha .caixa{animation:none}}
 .balao-pedir::after{left:calc(50% + var(--cauda,0px))} body.armario .balao-pedir,body.so-gato .balao-pedir{display:none}   /* v280: o balão do pedir (o desenho é o .balao-tigela, 35-cozinha.css) */
@@ -703,7 +703,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
 #fliperama .fecha svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #fliperama .moco{position:fixed;z-index:1;padding:0;border:0;border-radius:40%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fliperama .moco:focus-visible{outline:2px dashed rgba(251,244,228,.8);outline-offset:-6px}
-#fliperama .moco-balao{position:fixed;left:0;top:0;z-index:3;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 23px/1.12 Bristol,serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+#fliperama .moco-balao{position:fixed;left:0;top:0;z-index:3;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:500 15px/1.3 system-ui,sans-serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 #fliperama .moco-balao .rabo{position:absolute;width:26px;height:22px}
 #fliperama .moco-balao.baixo .rabo{left:30px;bottom:-23px;transform:rotate(90deg)}
 #fliperama .moco-balao.lado .rabo{right:-22px;bottom:14px}
@@ -716,7 +716,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
   #fliperama .caixa{width:calc(100vw - 20px);max-height:calc(100dvh - 37vh);align-self:end;margin:0 10px 10px;padding:18px 14px 14px}
   #fliperama .jogo{height:150px}
   body #fliperama .caixa{max-height:calc(58dvh - 10px - env(safe-area-inset-bottom))}   /* v281: com 3 jogos o painel não sobe por cima do moço (topo abaixo de 40% da tela); a lista rola */
-  #fliperama .moco-balao{max-width:170px;font-size:19px;padding:8px 12px 10px}
+  #fliperama .moco-balao{max-width:170px;font-size:15px;padding:8px 12px 10px}
 }
 @media(prefers-reduced-motion:reduce){#caderno,#caderno .livro,#caderno img.adesivo.colou,#caderno .grande,#caderno .gfig{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -3343,10 +3343,11 @@ function poeCasa(nome) {   // v182: troca foto, câmera, paralaxe e luzes sem re
   const L = CASAS[nome].luz; brilho.cfg.rim = L.rim[1]; rimU.rimCol.value.setRGB(...L.rim[0]);
   modo();
 }
-// v287: peça paga só provada fica no provador (quarto e loja): nos outros cômodos o gato sai sem ela e na volta ao quarto ela volta
+// v287: peça paga só provada fica no provador (quarto e loja): nos outros cômodos o gato sai sem ela e na volta ao quarto ela volta. v306 (pedido do Gabriel):
+// a peça do pedido (podeReais) anda por todos os cômodos, com a etiqueta (71); o provador só tira a que não vai no pedido (da noite, que o link e o caderno já tiram)
 const provador = {
   guardado: null,
-  sai() { const t = travado(S); if (!t.length || provador.guardado) return; provador.guardado = [S.acc, S.accB]; if (t.includes(ACC[S.acc])) S.acc = 0; if (t.includes(ACC[S.accB])) S.accB = 0; build(); },
+  sai() { const t = travado(S).filter(n => !podeReais(n)); if (!t.length || provador.guardado) return; provador.guardado = [S.acc, S.accB]; if (t.includes(ACC[S.acc])) S.acc = 0; if (t.includes(ACC[S.accB])) S.accB = 0; build(); },
   volta() { const g = provador.guardado; if (!g) return; provador.guardado = null; if (!S.acc) S.acc = g[0]; if (!S.accB) S.accB = g[1]; build(); },
 };
 // v302 (revisão final): o gato inteiro, com as peças que o provador tirou da cena: é o que vai no pedido, no caderno e no gato salvo (o que o gato veste é o que você leva)
@@ -5809,7 +5810,14 @@ const pecaDoLink = /^peca=/i.test(location.hash.slice(1)) ? location.hash.slice(
 const inicioSalvo = !!pecaDoLink || !location.hash.slice(1);   // v302: o gato de abertura veio do aparelho (tosco-ultimo-gato), não de um link
 const hashInicial = (h => { try { return decodeURIComponent(h); } catch { return h; } })((pecaDoLink ? '' : location.hash.slice(1)) || (() => { try { return localStorage.getItem('tosco-ultimo-gato') || ''; } catch { return ''; } })());   // v240: sem link, o último gato guardado   // v208: link com % cortado (acento pela metade) derrubava a página   // v126: lido antes do primeiro sync, que reescreve o endereço (desde a v119 o link com código abria o gato padrão)
 montaAba();
-function openCode(c) { const v = decode(c); if (!v) { msg.textContent = 'Código inválido: confira as letras.'; return false; } Object.assign(S, v); msg.textContent = ''; refit = true; build(); avisaTravado(); return true; }
+function openCode(c) { const v = decode(c); if (!v) { msg.textContent = 'Código inválido: confira as letras.'; return false; } Object.assign(S, v); msg.textContent = ''; refit = true; if (avisoPronto) tiraDaNoite(); build(); avisaTravado(); return true; }
+// v306 (pedido do Gabriel): peça da noite (só sai com tampinhas) não vem por link, caderno nem código: fica só no gato de quem comprou. Na carga roda no 71
+// (podeReais precisa da carteira); depois, em cada openCode
+function tiraDaNoite() {
+  const fora = travado(S).filter(n => !podeReais(n)); if (!fora.length) return;
+  if (fora.includes(ACC[S.acc])) S.acc = 0; if (fora.includes(ACC[S.accB])) S.accB = 0; build();
+  avisa(`${fora.map(comArtigo).join(' e ')} ${ehPlural(fora) ? 'são' : 'é'} da loja de noite: só com tampinhas`);
+}
 let avisoPronto = false;   // v197: o openCode do link roda antes do 'avisa' existir (typeof dele travava a carga); o aviso sai depois, na linha do temItem
 function avisaTravado() {   // v183; v285: peça paga vai no pedido em reais; v288: só a que pode (vitrine do dia ou provada de dia); a da noite só sai com tampinhas
   const tr = travado(S); if (!tr.length || !avisoPronto) return;
@@ -7626,7 +7634,7 @@ const noPedido = acc => !!acc && travado(S).includes(acc);   // a peça paga que
 // v295: o botão de preço (tocar no cartão já veste; de novo, tira)
 const botaoItem = it => {
   if (carteira.tem(it.id)) return '<button class="b" data-a="agora">usar agora</button>';   // v288: a loja só vende; o que é seu se usa no lugar dele
-  if (ladoLoja === 'dia') { const r = FAIXAS[it.faixa]?.reais; return r ? `<button class="b reais" data-a="selo" aria-label="R$ ${r} com o seu tosco">${CAIXA_SVG}R$ ${r}</button>` : ''; }   // v300: o gatinho = vem com o seu tosco
+  if (ladoLoja === 'dia') { const r = FAIXAS[it.faixa]?.reais; if (!r) return ''; return noPedido(it.acc) ? `<button class="b reais" data-a="selo" aria-label="no pedido: tirar ${comArtigo(it.acc)}">${CAIXA_SVG}no pedido</button>` : `<button class="b reais" data-a="selo" aria-label="R$ ${r} com o seu tosco">${CAIXA_SVG}R$ ${r}</button>`; }   // v306 (pedido do Gabriel): vestida, "no pedido" no lugar do valor   // v300: o gatinho = vem com o seu tosco
   const falta = it.preco - carteira.moedas;
   return falta > 0 ? `<button class="b" data-a="falta" aria-disabled="true">${TAMPINHA_SVG}${it.preco}</button>` : `<button class="b preco" data-a="compra">${TAMPINHA_SVG}${it.preco}</button>`;
 };
@@ -7727,7 +7735,7 @@ mostraProvando = tr => {
 };
 temItem = id => carteira.tem(id); precoItem = id => ITENS.find(i => i.id === id)?.preco ?? 100; addEventListener('carteira', () => sync()); sync(); avisoPronto = true;
 // v302: o gato salvo no aparelho (não o do link) perde a peça da noite que só estava provada: a loja não veste mais peça da noite (a do dia segue, no pedido)
-if (inicioSalvo) { const fora = travado(S).filter(n => !podeReais(n)); if (fora.length) { if (fora.includes(ACC[S.acc])) S.acc = 0; if (fora.includes(ACC[S.accB])) S.accB = 0; build(); } }
+tiraDaNoite();   // v302: do gato salvo; v306 (pedido do Gabriel): também do link (peça da noite só fica no gato de quem comprou com tampinhas)
 avisaTravado();   // v183: trava dos acessórios pagos
 // v185: a vovó (dona da lojinha) fala por balão: ao abrir (hora e saldo), nas compras, na falta de tampinhas, ao passar o mouse ou tocar num item e ao tocar nela.
 // v293: de dia só ela fala (o pedido do tosco, em reais); de noite quem atende é o guaxinim (GUAXI, abaixo), com as mesmas partes
