@@ -283,29 +283,24 @@ body.so-gato #barra{justify-content:flex-end}
 #roda[data-d=vidro] .roda-item.agora{background:var(--claro);color:var(--escuro)}
 #roda[data-d=vidro] .roda-item.agora::after{display:none}
 .roda-item.pede::before{content:'';position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#e0866f;box-shadow:0 0 0 1.5px rgba(0,0,0,.4)}   /* v277: o cômodo pede cuidado (a mesma cor do anel que pede, 35-cozinha.css) */
-/* v249: a cozinha (v255: e a barra do banheiro, #banho): botões de dar ração e água (com a barrinha da fome e da sede) e o balão em cima da tigela */
-:is(#comer,#banho){position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:16px;padding:3px 3px 0;transform:translateX(-50%);zoom:var(--ui,1)}   /* v269 (pedido do Gabriel: mais discreto e fácil de entender): sem o painel; cada um é um botão redondo com um anel que mostra quanto falta e o nome embaixo */
-:is(#comer,#banho)[hidden],body:is(.so-gato,.armario) :is(#comer,#banho),body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden]),#oficina:not([hidden])) :is(#comer,#banho){display:none}
-:is(#comer,#banho) .dar{position:relative;display:grid;place-items:center;width:48px;height:48px;margin-bottom:28px;padding:0;border:0;border-radius:50%;background:var(--vidro);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--claro);cursor:pointer;-webkit-tap-highlight-color:transparent}
-:is(#comer,#banho) .dar::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--anel,var(--claro)) calc(var(--n,1) * 360deg),rgba(251,245,236,.2) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
-:is(#comer,#banho) .dar small{position:absolute;top:100%;left:50%;margin-top:6px;transform:translateX(-50%);font:400 16px/1 Bristol,serif;color:var(--claro);text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap;pointer-events:none}
-:is(#comer,#banho) .dar:active{transform:scale(.9)}
-:is(#comer,#banho) .dar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} :is(#comer,#banho) .dar svg .f{fill:currentColor;stroke:none}
-:is(#comer,#banho) .dar.cheia svg{opacity:.5}
-:is(#comer,#banho) .dar.pede svg{animation:pede 1.6s ease-in-out infinite}
-@keyframes pede{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-6deg)}}
-:is(#comer,#banho) .nivel{display:none}   /* v269: virou o anel (--n, 0 a 1) */
-:is(#comer,#banho) .dar.pede{--anel:#e0866f}
-.balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+/* v249: a cozinha (v255: e o banheiro): o balão creme em cima das coisas da cena (v307: os botões de cuidar saíram; tocar no objeto dá) */
+.balao-tigela{position:fixed;z-index:5;margin:0;padding:9px 14px 10px;transform:translate(-50%,calc(-100% - 14px));background:#fbf4e4;border:0;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:400 22px/1.1 Bristol,serif;color:#2c1d10;text-align:center;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 .balao-tigela[hidden]{display:none}
 .balao-tigela b{font-weight:400;font-size:26px}
 .balao-tigela small{display:block;margin-top:3px;font:13px system-ui,sans-serif;opacity:.7}
-.balao-tigela::after{content:'';position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-8px;background:#fbf4e4;border:solid #2c1d10;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);border-radius:0 0 4px 0}
+.balao-tigela::after{content:'';position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-8px;background:#fbf4e4;border:0;transform:rotate(45deg);border-radius:0 0 4px 0}
+/* v307: balão de pensamento (37-feliz): nuvem torta, sem a pontinha; duas bolinhas descem até a cabeça do gato */
+.balao-tigela.pensa{padding:6px 9px;border-radius:38px 32px 36px 30px/30px 36px 28px 34px;transform:translate(-30%,calc(-100% - 34px))}
+.balao-tigela.pensa::before,.balao-tigela.pensa::after{content:"";position:absolute;background:#fbf4e4;border:0;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);transform:none;margin:0}
+.balao-tigela.pensa::before{left:22%;bottom:-17px;width:11px;height:11px}
+.balao-tigela.pensa::after{left:14%;bottom:-28px;width:7px;height:7px}
 .balao-tigela.pula{animation:balao .28s ease-out}
-/* v254 (pedido do Gabriel: nos cômodos o HUD fica todo): o armário e a roda ocupam o meio de baixo e o topo tem nome, moedas e ☰. No computador
-   os botões de comer (e os do banheiro, #banho) vão para o canto de baixo à esquerda; no celular, logo abaixo do nome. */
-@media (min-width:821px){:is(#comer,#banho){left:24px;bottom:24px;transform:none}}
-@media (max-width:820px){:is(#comer,#banho){top:calc(118px + env(safe-area-inset-top));bottom:auto;left:16px;transform:none}}
+
+/* v307: a ração paga: tampinhas voam do cofrinho até a tigela; faltam tampinhas: o cofrinho treme */
+.tampinha-voa{position:fixed;left:0;top:0;z-index:6;width:26px;height:26px;pointer-events:none}
+.tampinha-voa svg{width:100%;height:100%}
+#cofrinho.treme{animation:treme .5s ease-in-out}
+@keyframes treme{0%,100%{translate:0}20%{translate:-4px 0}40%{translate:4px 0}60%{translate:-3px 0}80%{translate:2px 0}}
 /* v255: o banheiro: a esponja que segue o dedo, as bolhas de sabão e o +3 das bolinhas da caixinha (a barra #banho usa o estilo da cozinha) */
 .esponja{position:fixed;z-index:5;width:66px;height:52px;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .esponja[hidden]{display:none}
@@ -313,17 +308,26 @@ body.so-gato #barra{justify-content:flex-end}
 .esponja.esfrega{animation:esfrega .22s ease-in-out infinite alternate}
 @keyframes esfrega{from{transform:translate(-50%,-50%) rotate(-18deg) scale(.95)}to{transform:translate(-50%,-50%) rotate(-4deg) scale(1.02)}}
 body.com-esponja canvas{cursor:none}
-#banho .dar.ativa{background:var(--vidro-forte)}
 .bolha{position:fixed;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.22) 28%,rgba(185,225,255,.16) 62%,rgba(255,255,255,.75) 100%);animation:bolha 1.2s ease-out forwards}
 @keyframes bolha{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{opacity:1}82%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% - 60px)) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 68px)) scale(1.4)}}
 .ganhou{position:fixed;z-index:5;transform:translate(-50%,-100%);font:400 34px Bristol,serif;color:#ffd84a;text-shadow:0 2px 0 #2c1d10,0 0 10px rgba(0,0,0,.4);pointer-events:none;animation:ganhou 1.2s ease-out forwards}
 @keyframes ganhou{from{opacity:1;transform:translate(-50%,-100%)}to{opacity:0;transform:translate(-50%,-260%)}}
 @media (prefers-reduced-motion:reduce){.esponja.esfrega{animation:none}}
+
+/* v307: a caixinha com bolinhas brilha (estrelinhas presas em cima dela; catar dá tampinha) */
+.brilho-areia{position:fixed;z-index:4;width:150px;height:70px;transform:translate(-50%,-95%);pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,240,190,.9))}
+.brilho-areia[hidden]{display:none}
+.brilho-areia svg{width:100%;height:100%;fill:#fffbe8;overflow:visible}
+.brilho-areia :is(path,circle){transform-box:fill-box;transform-origin:center;animation:brilha 1.6s ease-in-out infinite}
+.brilho-areia :nth-child(2){animation-delay:-.5s}.brilho-areia :nth-child(3){animation-delay:-1s}.brilho-areia :nth-child(4){animation-delay:-.3s}.brilho-areia :nth-child(5){animation-delay:-1.2s}
+@keyframes brilha{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.brilho-areia :is(path,circle){animation:none}}
 /* v259: o ícone do balão da felicidade (37-feliz): coração ou nuvenzinha, de traço, sem texto */
 .balao-tigela .ic-feliz{display:block;width:30px;height:30px;fill:none;stroke:#2c1d10;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .balao-tigela .ic-coracao{fill:#e3a0a0}
 /* v267: o botão de brincar, o leque, o laser e a pena saíram (a bolinha fica sempre no quarto, 44-brinquedos); as roupas dela na lojinha */
 svg.bola-ic{width:62%;height:62%}
+.balao-tigela .ic-pensa{display:block;width:32px;height:32px}   /* v307: o que o gato pensa (fome, sede, sujo), com as cores do desenho */
 .balao-tigela .ic-pede{margin:0 auto} .balao-tigela .ic-pede .f{fill:#2c1d10;stroke:none}   /* v277: o aviso do que o gato precisa */
 /* v147: navinha (tosco no espaço), aberta com 3 toques no logo; v281: o tosco nas alturas usa a mesma caixa */
 .logo{-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:default}
@@ -487,7 +491,7 @@ body.so-gato #etiquetas,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#
 #etiquetas .cima .papel{transform:rotate(8deg)}#etiquetas .baixo .papel{transform:rotate(-8deg)}
 #etiquetas .papel::before{content:"";position:absolute;left:5px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#5a3f26}
 #etiquetas .papel svg{width:20px;height:20px}
-#etiquetas .balao{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;padding:8px 8px 8px 14px;white-space:nowrap;border-radius:14px;background:#fbf4e4;color:#2c1d10;border:2px solid #2c1d10;font:600 15px system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#etiquetas .balao{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;padding:8px 8px 8px 14px;white-space:nowrap;border-radius:14px;background:#fbf4e4;color:#2c1d10;border:0;font:600 15px system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 #etiquetas .balao[hidden]{display:none}#etiquetas .balao p{display:flex;gap:10px;margin:0}#etiquetas .balao span{color:#5a4630;font-weight:500}
 #etiquetas .balao button{padding:6px 12px;border:2px solid #3a2a1e;border-radius:16px;background:#3a2a1e;color:#f3e6cc;font:600 14px system-ui,sans-serif;cursor:pointer}
 @media(max-width:820px){#etiquetas .balao{font-size:14px;gap:12px}#etiquetas .balao p{flex-direction:column;gap:2px}}   /* no celular: o nome em cima, o preço embaixo */
@@ -651,8 +655,8 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
 #lojinha .fecha{position:fixed;top:18px;right:18px}
 #lojinha :is(.vovo,.guaxinim){position:fixed;z-index:1;padding:0;border:0;border-radius:40%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #lojinha :is(.vovo,.guaxinim):focus-visible{outline:2px dashed rgba(251,244,228,.8);outline-offset:-6px}
-#lojinha :is(.vovo-balao,.guaxinim-balao){position:fixed;left:0;top:0;z-index:2;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:500 15px/1.3 system-ui,sans-serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
-#lojinha :is(.vovo-balao,.guaxinim-balao) .rabo{position:absolute;width:26px;height:22px}
+#lojinha :is(.vovo-balao,.guaxinim-balao){position:fixed;left:0;top:0;z-index:2;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:0;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:500 15px/1.3 system-ui,sans-serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+#lojinha :is(.vovo-balao,.guaxinim-balao) .rabo{position:absolute;width:26px;height:22px} #lojinha :is(.vovo-balao,.guaxinim-balao) .rabo path{stroke:none}   /* v308: balões sem contorno */
 #lojinha :is(.vovo-balao,.guaxinim-balao).baixo .rabo{left:30px;bottom:-23px;transform:rotate(90deg)}
 #lojinha :is(.vovo-balao,.guaxinim-balao).lado .rabo{right:-22px;bottom:14px}
 #lojinha :is(.vovo-balao,.guaxinim-balao).pula{animation:balao .28s ease-out}
@@ -703,8 +707,8 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
 #fliperama .fecha svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #fliperama .moco{position:fixed;z-index:1;padding:0;border:0;border-radius:40%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fliperama .moco:focus-visible{outline:2px dashed rgba(251,244,228,.8);outline-offset:-6px}
-#fliperama .moco-balao{position:fixed;left:0;top:0;z-index:3;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:2.5px solid #2c1d10;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:500 15px/1.3 system-ui,sans-serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
-#fliperama .moco-balao .rabo{position:absolute;width:26px;height:22px}
+#fliperama .moco-balao{position:fixed;left:0;top:0;z-index:3;margin:0;max-width:250px;padding:10px 15px 12px;background:#fbf4e4;border:0;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;font:500 15px/1.3 system-ui,sans-serif;color:#2c1d10;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+#fliperama .moco-balao .rabo{position:absolute;width:26px;height:22px} #fliperama .moco-balao .rabo path{stroke:none}   /* v308: balões sem contorno */
 #fliperama .moco-balao.baixo .rabo{left:30px;bottom:-23px;transform:rotate(90deg)}
 #fliperama .moco-balao.lado .rabo{right:-22px;bottom:14px}
 #fliperama .moco-balao.pula{animation:balao .28s ease-out}
@@ -3440,7 +3444,7 @@ lugar({ id: 'cozinha', nome: 'Cozinha', rotulo: 'Ir para a cozinha', ordem: 4, c
 
 /* ---------- v249 (pedido do Daniel): fome e sede. A tigela de ração e o bebedouro ficam no chão, dos lados do gato
    (v250: em 3D de massinha, ver abaixo). Pôr ração ou água enche a tigela,
-   e um balão em cima dela diz quanto tempo dura. A tigela esvazia com o tempo (o gato come); vazia, a fome (ou a sede) do gato sobe.
+   (v307: tocando nela; sem botões nem balão de texto). A tigela esvazia com o tempo (o gato come); vazia, a fome (ou a sede) do gato sobe.
    Tudo guardado no aparelho, pela hora: fechar o site não para o relógio.
    Comida nova (peixe, atum...): uma linha em COMIDAS (dura = horas na tigela) e, se quiser, a cor dos grãos; o botão sai da lista. ---------- */
 const HORA = 36e5;
@@ -3508,8 +3512,9 @@ function doLado(lado, raio, frente = .1) {
   return [lado * x, z];
 }
 // o balão creme que segue uma coisa da cena (tigela, caixinha, gato) enquanto aparece; ponto(k) = [x, y] na tela. v255: o banheiro usa o mesmo
-function fazBalao(lugarId, ponto) {
-  const bal = Object.assign(document.createElement('p'), { className: 'balao-tigela', hidden: true }); bal.setAttribute('aria-live', 'polite'); document.body.append(bal);
+// v307: pensa = balão de pensamento (nuvem com bolinhas, só ícone: o gato pensa no que precisa, 37-feliz)
+function fazBalao(lugarId, ponto, pensa = false) {
+  const bal = Object.assign(document.createElement('p'), { className: 'balao-tigela' + (pensa ? ' pensa' : ''), hidden: true }); bal.setAttribute('aria-live', 'polite'); document.body.append(bal);
   let quem = null, ate = 0;
   function segue() {
     if (quem === null) return;
@@ -3665,69 +3670,93 @@ const comer = (() => {
     arruma();
     if (mais || parts.length) animando = requestAnimationFrame(anima); else tA = 0;
   }
-  // ponto da tela em cima da tigela (para o balão)
-  const naTela = k => { const p = pecas[k], v = new V3(0, p.alto * p.g.scale.y, 0).add(p.g.position).project(camera), b = canvas.getBoundingClientRect();
-    return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
+  // ponto da tela no meio da peça; raioTela: o raio dela na tela (para achar o toque com folga)
+  const tela = v => { v.project(camera); const b = canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
+  const ponto = k => { const p = pecas[k]; return tela(new V3(0, p.alto * p.g.scale.y / 2, 0).add(p.g.position)); };
+  const raioTela = k => { const p = pecas[k], [x0] = ponto(k), [x1] = tela(new V3(p.raio * p.g.scale.x, p.alto * p.g.scale.y / 2, 0).add(p.g.position)); return Math.abs(x1 - x0); };
+  const mira = new THREE.Raycaster(), mxy = new THREE.Vector2();
+  const acha = (x, y) => {   // a peça mais perto do toque, dentro do raio dela com folga (no celular a tigela é pequena)
+    if (!feito || !g.visible) return null; let melhor = null, dm = Infinity;
+    for (const k in pecas) { const [px, py] = ponto(k), d = Math.hypot(px - x, py - y); if (d < Math.max(28, raioTela(k) * 1.3) && d < dm) { dm = d; melhor = k; } }
+    if (!melhor) return null;
+    // v307 (revisão): no celular as peças encostam no gato; na folga, se o raio pega o gato antes (ou sem) pegar a peça, o toque é do gato
+    const b = canvas.getBoundingClientRect(); mxy.set((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2); mira.setFromCamera(mxy, camera);
+    const p = mira.intersectObject(pecas[melhor].g, true)[0]; if (p) return melhor;
+    return cat.visible && mira.intersectObject(cat, true).length ? null : melhor;
+  };
 
-  // ---- a interface: dois botões embaixo (ração e água), cada um com a barrinha da fome ou da sede
-  const bar = document.createElement('div'); bar.id = 'comer'; bar.hidden = true;
-  const rotulo = c => c.nome.toLowerCase() + (c.preco ? ' · ' + c.preco : '');   // v278: o preço embaixo do botão
-  bar.innerHTML = COMIDAS.map(c => `<button class="dar" data-c="${c.id}" aria-label="Pôr ${c.nome.toLowerCase()}${c.preco ? ` (${c.preco} tampinhas)` : ''}">${c.icone}<i class="nivel"><b></b></i><small>${rotulo(c)}</small></button>`).join('');
-  document.body.append(bar);
-  const balao = fazBalao('cozinha', naTela);
-  const horas = ms => { const m = Math.round(ms / 6e4), h = Math.floor(m / 60); return h ? h + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; };
-  function conta(k) {   // o que o balão diz ao tocar na tigela
-    const c = comida(st[k].id), r = resta(k), n = nivel(k);
-    if (k === 'agua' && velha()) return 'Água velha!<small>toque na água para trocar</small>';
-    if (r > 0) return `${c.nome}: faltam <b>${horas(r * c.dura * HORA)}</b><small>acaba às ${relogio(st[k].t + c.dura * HORA)}</small>`;
-    return k === 'agua' ? `Sem água! ${n > .5 ? 'Com muita sede' : 'Com sede'}` : `Tigela vazia! ${n > .5 ? 'Com muita fome' : 'Com fome'}`;
+  // ---- v307 (pedido do Gabriel: nos testes as pessoas tocavam na tigela e nada acontecia; ninguém via as barrinhas): sem botões e sem texto.
+  // Tocar na tigela ou no bebedouro dá (um punhado; a água velha é trocada inteira); a peça que precisa (vazia, ou água velha) balança de
+  // tempos em tempos; o gato pensa no que falta (37-feliz). A ração paga: duas tampinhas voam do cofrinho até a tigela; sem tampinhas e com
+  // ração na tigela, o cofrinho treme e nada acontece. Cheia: o toque não faz nada.
+  const precisa = k => resta(k) === 0 || (k === 'agua' && velha());
+  function cofrinhoTreme() {
+    const c = document.getElementById('cofrinho'); if (!c || calmo.matches) return;
+    c.classList.remove('treme'); void c.offsetWidth; c.classList.add('treme'); setTimeout(() => c.classList.remove('treme'), 600);
   }
-  function atualiza() {
-    for (const b of bar.querySelectorAll('.dar')) {
-      const k = comida(b.dataset.c).tigela, n = nivel(k), v = k === 'agua' && velha(), cheia = !v && resta(k) > .95;
-      b.querySelector('.nivel b').style.width = Math.round((1 - n) * 100) + '%'; b.style.setProperty('--n', (1 - n).toFixed(3));   // v269: o anel em volta
-      b.classList.toggle('pede', n > .5 || v); b.querySelector('small').textContent = v ? 'trocar' : rotulo(comida(b.dataset.c)); b.title = `${TIGELAS[k].barra}: ${n < .05 ? 'nenhuma' : n < .5 ? 'um pouco' : 'muita'}`;
-      b.classList.toggle("cheia", cheia); b.setAttribute('aria-disabled', cheia);
+  function tampinhasVoam(n) {   // do cofrinho até a tigela da ração, em arco
+    const c = document.getElementById('cofrinho'); if (!c || calmo.matches || !feito) return;
+    const r = c.getBoundingClientRect(), [x1, y1] = ponto('comida'), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+    for (let i = 0; i < n; i++) {
+      const t = document.createElement('i'); t.className = 'tampinha-voa'; t.innerHTML = TAMPINHA_SVG; document.body.append(t);
+      const a = t.animate([{ transform: `translate(${x0}px, ${y0}px) translate(-50%, -50%) scale(1)` },
+        { transform: `translate(${(x0 + x1) / 2 + 30}px, ${Math.min(y0, y1) - 40}px) translate(-50%, -50%) scale(1.15)`, offset: .45 },
+        { transform: `translate(${x1}px, ${y1}px) translate(-50%, -50%) scale(.6)`, opacity: .2 }], { duration: 650, delay: i * 120, easing: 'ease-in', fill: 'backwards' });
+      a.onfinish = () => t.remove();
     }
-    if (document.body.dataset.lugar === 'cozinha') arruma();
   }
-  function dar(id) {   // v277: um punhado por toque (ou, com a água velha, troca a água inteira)
+  function dar(id) {   // v277: um punhado por toque (ou, com a água velha, troca a água inteira). Devolve 'pos', 'cheia' ou 'sem' (faltam tampinhas)
     const c = comida(id), k = c.tigela, r = resta(k), troca = k === 'agua' && velha();
-    if (!troca && r > .95) return balao(k, `Cheia!<small>dura até as ${relogio(st[k].t + (st[k].q ?? 1) * c.dura * HORA)}</small>`);
-    let casa = false;   // v278: a ração custa; sem tampinhas e com a tigela vazia, sai de graça
-    if (c.preco && !troca && !carteira.gasta(c.preco)) {
-      if (r > 0) return balao(k, `Faltam tampinhas<small>${c.nome.toLowerCase()} custa ${c.preco}: cate a areia ou jogue a navinha</small>`, 4);
-      casa = true;
-    }
+    if (!troca && r > .95) return 'cheia';
+    let pagou = false;   // v278: a ração custa; sem tampinhas e com a tigela vazia, sai de graça
+    if (c.preco && !troca) { pagou = carteira.gasta(c.preco); if (!pagou && r > 0) { cofrinhoTreme(); return 'sem'; } }
     const q = troca ? 1 : Math.min(1, r + PUNHADO);
-    st[k] = { id, q, t: agora() }; grava(); joga(k, troca ? 0 : r, q); atualiza();
+    st[k] = { id, q, t: agora() }; grava(); joga(k, troca ? 0 : r, q); arruma();
+    if (pagou) tampinhasVoam(c.preco);
     dispatchEvent(new CustomEvent('cuidou', { detail: troca || r === 0 ? .1 : .02 }));   // v258: felicidade (37-feliz); cheia de vez só com a tigela vazia ou água trocada
     musica.plop?.();
-    const fim = agora() + q * c.dura * HORA;
-    const pago = c.preco && !troca ? (casa ? ' · por conta da casa' : ` · −${c.preco} tampinhas`) : '';
-    balao(k, troca ? `Água fresquinha!<small>até as ${relogio(agora() + VELHA * HORA)}</small>` : `${q > .95 ? 'Cheia! ' : ''}${c.nome} para <b>${horas(q * c.dura * HORA)}</b><small>até as ${relogio(fim)}${pago}</small>`, 4);
     if (feito) { const p = pecas[k]; passeio.vaiComer(p.g.position.x, p.g.position.z, p.raio * p.g.scale.x, k === 'agua' ? 'lep lep' : 'nham'); }   // v277: o gato vem comer ou beber
+    return 'pos';
   }
-  bar.addEventListener('click', e => { const b = e.target.closest('.dar'); if (b) dar(b.dataset.c); });
-  // tocar na tigela: o balão diz quanto falta
-  const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
-  canvas.addEventListener('click', e => {
-    if (!g.visible) return; const b = canvas.getBoundingClientRect();
-    pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(pt, camera);
-    const hit = ray.intersectObject(g, true)[0];
-    if (hit?.object.userData.k) balao(hit.object.userData.k, conta(hit.object.userData.k));
+  const toca = (x, y) => { const k = acha(x, y); if (k) dar(st[k].id); return k; };
+  // o toque: no pointerdown, antes do giro (33-brilho) e do toque no gato (41-vivo), como o ratinho; dá no pointerup se não arrastou
+  let aperto = null;
+  canvas.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return; const k = acha(e.clientX, e.clientY); if (!k) return;
+    e.stopImmediatePropagation(); e.preventDefault(); aperto = { id: e.pointerId, k, x: e.clientX, y: e.clientY };
+  }, true);
+  addEventListener('pointerup', e => {
+    const a = aperto; if (!a || a.id !== e.pointerId) return; aperto = null;
+    if (Math.hypot(e.clientX - a.x, e.clientY - a.y) <= 8 && g.visible) dar(st[a.k].id);
   });
-  setInterval(() => { if (!bar.hidden) atualiza(); }, 3e4);
+  addEventListener('pointercancel', () => { aperto = null; });
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && g.visible && !aperto) canvas.style.cursor = acha(e.clientX, e.clientY) ? 'pointer' : ''; });
+  // o balanço: a cada 2,5 s, quem precisa balança 0,7 s (gira de leve em volta do pé, como massinha empurrada)
+  let balanca = 0, rodando = false;
+  function passo(t) {
+    const u = (t - balanca) / 700;
+    for (const [k, p] of Object.entries(pecas)) {
+      const on = u < 1 && precisa(k) && g.visible && !calmo.matches, s = on ? (1 - u) : 0;
+      p.g.rotation.z = .12 * Math.sin(u * Math.PI * 6) * s; p.g.rotation.x = .05 * Math.sin(u * Math.PI * 6 + 1.3) * s;
+    }
+    dirty = true; renderer.shadowMap.needsUpdate = true;
+    if (u < 1) requestAnimationFrame(passo); else rodando = false;
+  }
+  setInterval(() => {
+    if (rodando || !feito || !g.visible || calmo.matches || !Object.keys(pecas).some(precisa)) return;
+    rodando = true; balanca = performance.now(); requestAnimationFrame(passo);
+  }, 2500);
+  setInterval(() => { if (document.body.dataset.lugar === 'cozinha') arruma(); }, 3e4);
   return {
-    mostra() { bar.hidden = false; atualiza(); },
-    esconde() { bar.hidden = true; balao(); },
-    nivel, resta, velha, dar, get st() { return st; },
+    mostra() { arruma(); },
+    esconde() { aperto = null; canvas.style.cursor = ''; },
+    nivel, resta, velha, dar, toca, acha, ponto, precisa, giro: k => pecas[k].g.rotation.z, get st() { return st; },
   };
 })();
 /* ---------- v255 (fase A do roteiro, pedido do Daniel): o banheiro, com o gato. Entra pela roda de cômodos (55-roda), depois da cozinha. Foto, câmera e luz: CASAS.banheiro (31-casas).
    Duas coisas para cuidar (desenho em docs/superpowers/specs/2026-12-10-cozinha-banheiro-design.md, seção Banheiro):
    - sujeira: o gato vai sujando com o tempo (manchas marrons e depois escuras na própria massinha, das patas para cima); no banheiro
-     pega-se a esponja e esfrega o gato: saem bolhas de sabão e a sujeira baixa por inteiro (não precisa passar em cada lugar).
+     pega-se a esponja (v307: no chão, sem botão) e esfrega o gato: saem bolhas de sabão e a sujeira baixa por inteiro (não precisa passar em cada lugar).
      A sujeira só aparece em casa (quarto, cozinha, banheiro): nunca no armário, nas imagens, no caderno nem no pedido.
    - caixinha de areia (massinha 3D, no chão ao lado do gato): de tempos em tempos aparece uma bolinha; tocar nela cata e dá tampinhas.
    Tudo guardado no aparelho, pela hora, como a fome e a sede (35-cozinha). ---------- */
@@ -3779,7 +3808,9 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
   };
 
   // ---- a caixinha de areia: bandeja retangular de massinha (verde-água, borda creme), areia com pontinhos; as bolinhas são torrões de areia
-  const g = new THREE.Group(); g.visible = false; scene.add(g); CASAS.banheiro.coisas = g;
+  // v307: raiz = as coisas do banheiro (a caixinha, g, e a esponja do chão, gs); a paralaxe mostra e esconde a raiz
+  const raiz = new THREE.Group(); raiz.visible = false; scene.add(raiz); CASAS.banheiro.coisas = raiz;
+  const g = new THREE.Group(), gs = new THREE.Group(); raiz.add(g, gs); CASAS.banheiro.esponja = gs;
   const C = h => new THREE.Color(h), VERDE = C(0x78b3a4), CREME = C(0xeadcc0), AREIA = C(0xdcc69c), TORRAO = C(0xa48a62);
   const CX = { L: 11, P: 7.5, H: 4.2, areia: 3.2 };   // baixinha: a câmera do banheiro vê a areia e as bolinhas por cima da borda
   const rr = (x, z, a, b, r) => { const qx = Math.abs(x) - a + r, qz = Math.abs(z) - b + r; return Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - r; };
@@ -3802,14 +3833,22 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
   }), .7);
   const torrao = (x, y, z) => { const d = sdEll(x, y, z, 2.2, 1.5, 2); return d < 1 ? d + .18 * hammer(x, y, z, .55) : d; };
   const fazTorrao = geo => pinta(geo, (x, y, z, c) => { c.copy(TORRAO).multiplyScalar(pinga(x, y, z) > .9 ? .75 : .92 + .12 * pinga(x * 3, y, z)); });
+  // v307: a esponja do chão (massinha: metade de baixo amarela com furinhos, a de cima verde), deitada à esquerda do gato
+  const ES = { L: 6.5, P: 4.2, H: 5, verde: 3.3 };
+  const esponjaF = (x, y, z) => { const d = smax(smax(rr(x, z, ES.L, ES.P, 1.8), -y, 1), y - ES.H, 1); return d < 1 ? d + .05 * hammer(x, y, z, .9) : d; };
+  const fazEsponja = geo => massa(pinta(geo, (x, y, z, c) => {
+    if (y > ES.verde) { c.set(0x6aa86a); return; }
+    c.set(0xf2c84b); if (pinga(x * .6, y * .6, z * .6) > .9) c.set(0xd6a42c);
+  }), .8);
   const VAGAS = [[-5.5, -2.2, .4], [4.8, 2.4, 2.1], [-1.2, 3.1, 4.4], [6.2, -3, 1.2]];   // x, z, giro de cada lugar na areia
   const torroes = [], peca = new THREE.Group(); peca.rotation.y = -.35; g.add(peca);
   let feito = false, fazendo = null;
   const faz = () => fazendo || (fazendo = Promise.all([   // v269: num trabalhador, logo depois que a página abre (meshLonge, 35-cozinha)
     meshLonge(caixa, { CX, rr }, { min: { x: -14, y: -1, z: -10 }, max: { x: 14, y: 7, z: 10 } }, .22),
     meshLonge(torrao, {}, { min: { x: -3.4, y: -2.8, z: -3.2 }, max: { x: 3.4, y: 2.8, z: 3.2 } }, .14),
-  ]).then(([gc, gt]) => {
-    peca.add(fazCaixa(gc));
+    meshLonge(esponjaF, { ES, rr }, { min: { x: -8, y: -1, z: -6 }, max: { x: 8, y: 7, z: 6 } }, .2),
+  ]).then(([gc, gt, ge]) => {
+    peca.add(fazCaixa(gc)); const me = fazEsponja(ge); me.rotation.y = .45; gs.add(me);
     const geo = fazTorrao(gt), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 });
     for (const [x, z, a] of VAGAS) { const m = new THREE.Mesh(geo, mat); m.position.set(x, CX.areia + 1, z); m.rotation.y = a; m.castShadow = true; torroes.push(m); peca.add(m); }
     feito = true; arruma();
@@ -3822,38 +3861,48 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     g.scale.setScalar(s);
     if (cel) { g.scale.setScalar(s * .7); const [x, z] = doLado(1, raio * s * .7, .2); g.position.set(x, 0, z); }   // v269: na frente e longe do gato, um pouco menor (antes encostava nele)
     else g.position.set(lastSize.x / 2 + raio * s + h * .08, 0, h * .1);
+    const re = 8;   // v307: a esponja, do outro lado (no celular, na frente à esquerda, como a caixinha)
+    gs.scale.setScalar(g.scale.x);
+    if (cel) { const [x, z] = doLado(-1, re * g.scale.x, .2); gs.position.set(x, 0, z); }
+    else gs.position.set(-(lastSize.x / 2 + re * s + h * .08), 0, h * .1);
     torroes.forEach((m, i) => { m.visible = tem(i); });
+    acendeBrilho();   // v307
     renderer.shadowMap.needsUpdate = true; dirty = true;
   }
-  CASAS.banheiro.obst = () => feito ? [[g.position.x, g.position.z, 13 * g.scale.x]] : [];   // v268: o gato passeando desvia da caixinha (45-passeio)
+  CASAS.banheiro.obst = () => feito ? [[g.position.x, g.position.z, 13 * g.scale.x], [gs.position.x, gs.position.z, 8 * gs.scale.x]] : [];   // v268: o gato passeando desvia da caixinha (45-passeio)
   for (const c of [CASAS.banheiro, CASAS.banheiroNoite]) Object.assign(c, { arruma, semFaixa: true, obst: CASAS.banheiro.obst });   // v268 (pedido do Gabriel): sem o celGato: o gato do mesmo tamanho e lugar do quarto
   const tela2d = v => { v.project(camera); const b = canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
   const pontoTorrao = i => tela2d(torroes[i].getWorldPosition(new V3()));
-  const naTela = k => k === 'caixinha' ? tela2d(new V3(0, (CX.H + 2) * g.scale.y, 0).add(g.position)) : tela2d(new V3(0, (lastSize?.y || 50) * 1.04, 0));
-  const balao = fazBalao('banheiro', naTela);
+  const pontoEsponja = () => tela2d(gs.getWorldPosition(new V3()).add(new V3(0, ES.H * gs.scale.y / 2, 0)));
+  const raioEsponja = () => { const [x0] = pontoEsponja(), [x1] = tela2d(gs.getWorldPosition(new V3()).add(new V3(ES.L * gs.scale.x, ES.H * gs.scale.y / 2, 0))); return Math.abs(x1 - x0); };
+  const naEsponja = (x, y) => feito && raiz.visible && gs.visible && Math.hypot(...pontoEsponja().map((p, i) => p - [x, y][i])) < Math.max(28, raioEsponja() * 1.3);
 
-  // ---- a barra: esponja (com a barrinha da limpeza) e caixinha (barrinha das bolinhas na areia)
-  const bar = document.createElement('div'); bar.id = 'banho'; bar.hidden = true;
-  bar.innerHTML = `<button class="dar" data-b="esponja" aria-label="Pegar a esponja"><svg viewBox="0 0 24 24"><path d="M3.5 10.5c0-1.7 1.3-3 3-3h11c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-11c-1.7 0-3-1.3-3-3z"/><path d="M3.5 12h17"/><circle class="f" cx="8" cy="15.5" r="1"/><circle class="f" cx="12.5" cy="16.3" r=".9"/><circle class="f" cx="16.3" cy="15" r=".8"/><circle cx="18.6" cy="3.9" r="1.6"/><circle cx="14.7" cy="3.2" r="1"/></svg><i class="nivel"><b></b></i><small>banho</small></button>`
-    + `<button class="dar" data-b="caixinha" aria-label="Caixinha de areia"><svg viewBox="0 0 24 24"><path d="M2.5 11.5h19l-1.6 6.8a2 2 0 0 1-1.9 1.5H6a2 2 0 0 1-1.9-1.5z"/><circle class="f" cx="9" cy="9.4" r="1.7"/><circle class="f" cx="13.8" cy="9.8" r="1.3"/></svg><i class="nivel"><b></b></i><small>areia</small></button>`;
-  document.body.append(bar);
-  const btE = bar.querySelector('[data-b=esponja]'), btC = bar.querySelector('[data-b=caixinha]');
+  // ---- v307 (pedido do Gabriel: cuidar sem botões e sem texto): a caixa com bolinhas brilha (estrelinhas presas em cima dela: catar dá tampinha)
+  const brilho = document.createElement('div'); brilho.className = 'brilho-areia'; brilho.hidden = true;
+  brilho.innerHTML = '<svg viewBox="0 0 170 80" aria-hidden="true"><path d="M40 30 L43 40 L53 43 L43 46 L40 56 L37 46 L27 43 L37 40 Z"/><path d="M100 8 L102 15 L109 17 L102 19 L100 26 L98 19 L91 17 L98 15 Z"/><path d="M140 38 L142 45 L149 47 L142 49 L140 56 L138 49 L131 47 L138 45 Z"/><circle cx="75" cy="30" r="2.5"/><circle cx="122" cy="60" r="2"/></svg>';
+  document.body.append(brilho);
+  let brilhando = false;   // o arruma (que vem antes) só acende depois que a caixinha fica pronta (feito), já com tudo isto montado
+  const brilhoOn = () => feito && raiz.visible && document.body.dataset.lugar === 'banheiro' && bolinhas() > 0;
+  function acendeBrilho() { brilho.hidden = !brilhoOn(); if (!brilhando) { brilhando = true; segueBrilho(); } }   // apaga na hora (catou a última)
+  function segueBrilho() {
+    const on = brilhoOn();
+    brilho.hidden = !on; if (!on) { brilhando = false; return; }
+    const [x, y] = tela2d(new V3(0, CX.H * g.scale.y, 0).add(g.position)); brilho.style.left = x + 'px'; brilho.style.top = y + 'px';
+    requestAnimationFrame(segueBrilho);
+  }
   function atualiza() {
-    const s = sujo(), n = bolinhas();
-    btE.querySelector('b').style.width = Math.round((1 - s) * 100) + '%'; btE.style.setProperty('--n', (1 - s).toFixed(3)); btE.classList.toggle('pede', s > .5); 
-    btE.title = `Limpeza: ${s < .05 ? 'limpinho' : s < .5 ? 'um pouco sujo' : 'muito sujo'}`;
-    btC.querySelector('b').style.width = Math.round(n / 4 * 100) + '%'; btC.style.setProperty('--n', (1 - n / 4).toFixed(3));
-    btC.classList.toggle('pede', n >= 3); btC.classList.toggle('cheia', !n);   // v269: o anel é o quanto está limpa (v278: estas duas tinham ficado dentro do comentário)
-    btC.title = n ? `${n} bolinha${n > 1 ? 's' : ''} na areia` : 'Areia limpinha';
     if (document.body.dataset.lugar === 'banheiro') arruma();
+    acendeBrilho();
   }
 
   // ---- a esponja: com ela na mão, arrastar em cima do gato esfrega (e não gira); a esponja desenhada segue o dedo ou o mouse
+  // v307: ela fica no chão (massinha, à esquerda do gato). Apertar pega e já esfrega arrastando; soltar devolve ao chão. Um toque curto
+  // deixa na mão (o mouse leva; o próximo arrasto esfrega). Esc, sair do banheiro ou abrir o armário devolvem.
   const esp = document.createElement('div'); esp.className = 'esponja'; esp.hidden = true;
   esp.innerHTML = '<svg viewBox="0 0 64 50"><rect x="4" y="15" width="56" height="31" rx="10" fill="#f2c84b" stroke="#2c1d10" stroke-width="2.5"/><rect x="4" y="6" width="56" height="14" rx="6" fill="#6aa86a" stroke="#2c1d10" stroke-width="2.5"/><g fill="#d6a42c"><circle cx="16" cy="31" r="3"/><circle cx="30" cy="37" r="2.4"/><circle cx="45" cy="29" r="3.2"/><circle cx="25" cy="26" r="1.8"/><circle cx="52" cy="38" r="1.6"/></g></svg>';
   document.body.append(esp);
   const esponja = { on: false };
-  let pega = null, ult = null, ultT = 0, caixaGato = null, rastro = 0;
+  let pega = null, ult = null, ultT = 0, caixaGato = null, rastro = 0, desde = null;
   const poe = (x, y) => { esp.style.left = x + 'px'; esp.style.top = y + 'px'; };
   const retGato = () => {   // o gato na tela (caixa dele projetada), um pouco por dentro
     const b = new THREE.Box3().setFromObject(cat), xs = [], ys = [];
@@ -3862,10 +3911,10 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     return [r[0] + m, r[1] + m, r[2] - m, r[3]];
   };
   function pegaEsponja(on) {
-    esponja.on = on; esp.hidden = !on; btE.classList.toggle('ativa', on); document.body.classList.toggle('com-esponja', on);
-    if (on) { const [x0, y0, x1, y1] = retGato(); poe((x0 + x1) / 2, (y0 + y1) / 2); balao('gato', sujo() < .02 ? 'Já está limpinho!' : 'Esfregue o gato!', 2.5); }
-    else pega = null;
-    atualiza();
+    esponja.on = on; esp.hidden = !on; document.body.classList.toggle('com-esponja', on);
+    gs.visible = !on; renderer.shadowMap.needsUpdate = true; dirty = true;
+    canvas.style.cursor = '';   // v307 (revisão): a mãozinha de cima da esponja não fica por cima da esponja desenhada
+    if (!on) { pega = null; desde = null; esp.classList.remove('esfrega'); }
   }
   function bolha(x, y) {
     if (document.querySelectorAll('.bolha').length > 50) return;
@@ -3885,23 +3934,30 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     grava(); atualiza(); vivo.pula(); musica.pulo();   // a esponja continua na mão (limpo, ainda dá para esfregar e fazer bolhas)
     for (let i = 0; i < 14; i++) { const [x0, y0, x1, y1] = retGato(); bolha(x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0)); }
     dispatchEvent(new CustomEvent('cuidou', { detail: .1 }));   // v258: felicidade (37-feliz)
-    balao('gato', 'Limpinho!<small>até ficar sujo de novo: um dia</small>', 3.5);
   }
   canvas.addEventListener('pointerdown', e => {   // antes do giro (33-brilho), do toque no gato (41-vivo) e do ratinho: com a esponja, arrastar esfrega
-    if (!esponja.on || !e.isPrimary) return;
+    if (!e.isPrimary) return;
+    if (!esponja.on) { if (!naEsponja(e.clientX, e.clientY)) return; pegaEsponja(true); desde = [e.clientX, e.clientY, performance.now()]; }
     e.stopImmediatePropagation(); e.preventDefault();
     pega = e.pointerId; ult = [e.clientX, e.clientY]; ultT = performance.now(); caixaGato = retGato(); poe(e.clientX, e.clientY); esp.classList.add('esfrega');
   }, true);
   addEventListener('pointermove', e => {
-    if (!esponja.on) return;
+    if (!esponja.on) { if (e.pointerType === 'mouse' && e.target === canvas && raiz.visible) canvas.style.cursor = naEsponja(e.clientX, e.clientY) ? 'grab' : ''; return; }
     if (e.pointerType === 'mouse' || pega === e.pointerId) poe(e.clientX, e.clientY);
     if (pega !== e.pointerId) return;
     const [x0, y0, x1, y1] = caixaGato, d = Math.hypot(e.clientX - ult[0], e.clientY - ult[1]), t = performance.now(), dt = t - ultT; ult = [e.clientX, e.clientY]; ultT = t;
     if (e.clientX > x0 && e.clientX < x1 && e.clientY > y0 && e.clientY < y1) esfrega(d, dt, e.clientX, e.clientY);
   }, true);
-  const solta = e => { if (pega !== e.pointerId) return; pega = null; esp.classList.remove('esfrega'); grava(); atualiza(); };
+  const solta = e => {
+    if (pega !== e.pointerId) return; pega = null; esp.classList.remove('esfrega'); grava(); atualiza();
+    const d = desde; desde = null;
+    const curto = d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10 && performance.now() - d[2] < 300;
+    if (!curto) pegaEsponja(false);   // soltou depois de arrastar: a esponja volta para o chão
+  };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
   canvas.addEventListener('click', e => { if (esponja.on) e.stopImmediatePropagation(); }, true);
+  new MutationObserver(() => { if (esponja.on && (document.body.dataset.lugar !== 'banheiro' || document.body.classList.contains('armario'))) pegaEsponja(false); })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-lugar', 'class'] });
 
   // ---- catar as bolinhas: tocar perto de uma (na tela) tira ela e dá tampinhas; o lugar dela ganha outra depois das que já estão esperando
   function cata(i, x, y) {
@@ -3912,26 +3968,17 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     musica.moeda?.(); atualiza(); rodaComodos.marca();   // v277: o pontinho da roda
   }
   canvas.addEventListener('click', e => {
-    if (!g.visible || esponja.on || !feito) return;
+    if (!raiz.visible || esponja.on || !feito) return;
     let melhor = -1, dm = Math.max(26, 4 * g.scale.x * 2.2);
     torroes.forEach((m, i) => { if (!m.visible) return; const [x, y] = pontoTorrao(i), d = Math.hypot(x - e.clientX, y - e.clientY); if (d < dm) { dm = d; melhor = i; } });
     if (melhor >= 0) { e.stopImmediatePropagation(); const [x, y] = pontoTorrao(melhor); cata(melhor, x, y); }
   }, true);
-  function conta() {   // o que o balão da caixinha diz
-    const n = bolinhas();
-    if (n) return `${n} bolinha${n > 1 ? 's' : ''} na areia<small>toque nelas: +${MOEDAS} tampinhas cada</small>`;
-    return `Areia limpinha<small>próxima bolinha às ${relogio(Math.min(...st.bolas))}</small>`;
-  }
-  bar.addEventListener('click', e => {
-    const b = e.target.closest('.dar'); if (!b) return;
-    if (b === btE) pegaEsponja(!esponja.on); else balao('caixinha', conta());
-  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && esponja.on) { pegaEsponja(false); e.stopImmediatePropagation(); } }, true);   // Esc solta a esponja antes de sair do banheiro
-  setInterval(() => { if (!bar.hidden) atualiza(); dirty = true; }, 3e4);   // a sujeira e as bolinhas vêm com o tempo
+  setInterval(() => { if (document.body.dataset.lugar === 'banheiro') atualiza(); dirty = true; }, 3e4);   // a sujeira e as bolinhas vêm com o tempo
   return {
-    mostra() { bar.hidden = false; atualiza(); },
-    esconde() { bar.hidden = true; pegaEsponja(false); balao(); },
-    sujo, bolinhas, pontoTorrao, retGato, U, get st() { return st; },
+    mostra() { atualiza(); },
+    esconde() { pegaEsponja(false); canvas.style.cursor = ''; brilho.hidden = true; },
+    sujo, bolinhas, pontoTorrao, pontoEsponja, retGato, U, naMao: () => esponja.on, brilha: () => !brilho.hidden, get st() { return st; },
   };
 })();
 /* ---------- v258 (pedido do Daniel; desenho em docs/arquivo/specs/2026-12-11-brincar-felicidade-design.md): a felicidade do gato ----------
@@ -3958,6 +4005,13 @@ const feliz = (() => {
   return { valor, guardado, teto, ganha, recarrega };
 })();
 
+// v307: o que o gato pensa quando precisa de algo (desenhos da maquete prints/v307-maquete-cuidar-2.png; v308: menores, do tamanho do ícone do armário, e a gota mais leve)
+const PENSA = Object.fromEntries(Object.entries({
+  fome: '<g fill="none" stroke="#2c1d10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 Q8 13 16 15 L16 33 Q8 35 4 24 Z" fill="#fbf4e4"/><circle cx="9" cy="22" r="1.6" fill="#2c1d10" stroke="none"/><path d="M16 24 L37 24"/><path d="M21 24 Q22 18 20 13 M21 24 Q22 30 20 35"/><path d="M26 24 Q27 19 25 15 M26 24 Q27 29 25 33"/><path d="M31 24 Q32 20 30 17 M31 24 Q32 28 30 31"/><path d="M37 24 L45 15 Q42 24 45 33 Z" fill="#fbf4e4"/></g>',
+  sede: '<g stroke="#2c1d10" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 9 Q34 22 34 29 A10 10 0 0 1 14 29 Q14 22 24 9 Z" fill="#b9e0f5"/><path d="M19 29 Q19 33 22 34" fill="none" stroke="#fff" stroke-width="1.8"/></g>',
+  sujo: '<g fill="none" stroke="#6b8f3c" stroke-width="3" stroke-linecap="round"><path d="M10 40 Q4 33 10 26 Q16 19 10 12"/><path d="M21 40 Q15 33 21 26 Q27 19 21 12"/><path d="M32 40 Q26 33 32 26 Q38 19 32 12"/><g stroke="#2c1d10" stroke-width="2"><circle cx="40" cy="9" r="3" fill="#2c1d10"/><path d="M38 6 Q35 2 37 1 M42 6 Q45 2 43 1"/></g></g>',
+}).map(([k, g]) => [k, `<svg class="ic-pensa ic-${k}" viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`]));
+
 /* ---------- v259: o gato mostra a felicidade, sem mexer no rosto: um balãozinho com ícone (coração, nuvenzinha) em cima do gato e o jeito do
    corpo (feliz: pulinho ou ronrono sozinho de vez em quando; triste: o toque rápido vira suspiro, e às vezes suspira sozinho). ---------- */
 (() => {
@@ -3966,7 +4020,7 @@ const feliz = (() => {
     const b = new THREE.Box3().setFromObject(cat), v = new V3((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera), r = canvas.getBoundingClientRect();
     return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height];
   };
-  const baloes = Object.fromEntries(COMODOS.map(id => [id, fazBalao(id, alto)]));
+  const baloes = Object.fromEntries(COMODOS.map(id => [id, fazBalao(id, alto, true)]));   // v307: balão de pensamento
   const IC = {
     coracao: '<svg class="ic-feliz ic-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
     nuvem: '<svg class="ic-feliz ic-nuvem" viewBox="0 0 24 24"><path d="M7 17.5h10a3.8 3.8 0 0 0 .4-7.6A5.5 5.5 0 0 0 6.8 9.6 4 4 0 0 0 7 17.5z"/><path d="M9 20.5l-.6 1.2M13 20.5l-.6 1.2M17 20.5l-.6 1.2"/></svg>',
@@ -3981,24 +4035,33 @@ const feliz = (() => {
     .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
   // v277 (pedido do Daniel): o aviso fora do cômodo. O que o gato precisa (fome, sede, banho, areia) aparece num balão em cima dele, de vez
   // em quando, nos outros cômodos, e a roda de cômodos marca com um pontinho onde cuidar (55-roda).
-  const icone = s => s.replace('<svg ', '<svg class="ic-feliz ic-pede" ');
+  // v307 (pedido do Gabriel: cuidar sem botões, sem texto): o balão é de pensamento e só tem o ícone (PENSA): espinha de peixe (fome), gota
+  // (sede ou água velha), cheirinho (sujo, a partir de 0,3: a sujeira já se vê no gato). A areia cheia só marca a roda (ic null: não é do gato).
+  // No próprio cômodo o gato pensa no que precisa dali ao chegar e a cada 15 s, por 3 s, alternando (pensa); fora, o aviso de 40 s (avisa).
   feliz.cuidados = () => {
     const l = [];
-    if (comer.resta('comida') === 0) l.push({ comodo: 'cozinha', txt: 'com fome', ic: COMIDAS[0].icone });
-    if (comer.resta('agua') === 0 || comer.velha()) l.push({ comodo: 'cozinha', txt: comer.velha() ? 'água velha' : 'com sede', ic: COMIDAS[1].icone });
-    if (banho.sujo() > .5) l.push({ comodo: 'banheiro', txt: 'sujinho', ic: document.querySelector('#banho [data-b=esponja] svg')?.outerHTML || '' });
-    if (banho.bolinhas() >= 3) l.push({ comodo: 'banheiro', txt: 'areia cheia', ic: document.querySelector('#banho [data-b=caixinha] svg')?.outerHTML || '' });
+    if (comer.resta('comida') === 0) l.push({ comodo: 'cozinha', k: 'fome', ic: PENSA.fome });
+    if (comer.resta('agua') === 0 || comer.velha()) l.push({ comodo: 'cozinha', k: 'sede', ic: PENSA.sede });
+    if (banho.sujo() > .3) l.push({ comodo: 'banheiro', k: 'sujo', ic: PENSA.sujo });
+    if (banho.bolinhas() >= 3) l.push({ comodo: 'banheiro', k: 'areia', ic: null });
     return l.filter(c => comodos().some(L => L.id === c.comodo));   // só cômodos que existem (no site, todos)
   };
-  let vezAviso = 0;
+  const pode = b => b && emCasa() && cat.visible && !telas.alguma() && !document.body.classList.contains('armario');
+  let vezAviso = 0, vezPensa = 0;
   feliz.avisa = () => {   // mostra uma das necessidades (as de outro cômodo), girando entre elas
-    const aqui = document.body.dataset.lugar, b = baloes[aqui], l = feliz.cuidados().filter(c => c.comodo !== aqui);
-    if (!b || !l.length || !emCasa() || !cat.visible || telas.alguma() || document.body.classList.contains('armario')) return false;
-    const c = l[vezAviso++ % l.length]; b('gato', icone(c.ic) + `<small>${c.txt}</small>`, 3); return true;
+    const aqui = document.body.dataset.lugar, b = baloes[aqui], l = feliz.cuidados().filter(c => c.comodo !== aqui && c.ic);
+    if (!l.length || !pode(b)) return false;
+    b('gato', l[vezAviso++ % l.length].ic, 3); return true;
+  };
+  feliz.pensa = () => {   // v307: as necessidades deste cômodo, girando entre elas
+    const aqui = document.body.dataset.lugar, b = baloes[aqui], l = feliz.cuidados().filter(c => c.comodo === aqui && c.ic);
+    if (!l.length || !pode(b)) return false;
+    b('gato', l[vezPensa++ % l.length].ic, 3); return true;
   };
   setInterval(() => { rodaComodos.marca(); if (Math.random() < .6) feliz.avisa(); }, 4e4);
+  setInterval(() => feliz.pensa(), 15e3);
   addEventListener('cuidou', () => setTimeout(() => rodaComodos.marca()));
-  new MutationObserver(() => { if (document.body.dataset.lugar === 'quarto') setTimeout(feliz.avisa, 1500); })
+  new MutationObserver(() => { const l = document.body.dataset.lugar; if (l === 'quarto') setTimeout(feliz.avisa, 1500); else if (COMODOS.includes(l)) setTimeout(feliz.pensa, 1200); })
     .observe(document.body, { attributes: true, attributeFilter: ['data-lugar'] });
   setInterval(() => {   // o jeito do corpo: no máximo uma vez a cada 30 s, só parado em casa
     confere();
