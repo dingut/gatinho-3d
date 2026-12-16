@@ -165,7 +165,7 @@ body.ocupado .modelando{opacity:1;transition-delay:.25s}
 @media(max-width:820px){
   /* v219: a interface encolhe com a altura da tela (--ui vem do 30-cena); a faixa sem o vão vazio embaixo das opções (era 222 px) */
   :root{--faixa:calc(188px + env(safe-area-inset-bottom))}
-  #barra,#abas,#painel,#menu,#oficina,#pedirBtn,#provando,.modelando{zoom:var(--ui,1)}
+  #barra,#abas,#painel,#menu,#oficina,#pedirBtn,.modelando{zoom:var(--ui,1)}
   #barra{top:10px;left:14px;right:12px;gap:8px}
   .logo{font-size:32px}
   #barra{flex-wrap:wrap;row-gap:0}.titulo{margin-right:auto}.nome{order:9;flex-basis:100%;margin:0 0 0 -10px;max-width:max-content}#nomeGato{font-size:25px;max-width:70vw}   /* v126: no celular o nome fica numa linha embaixo do logo */
@@ -220,7 +220,6 @@ body.so-gato #barra{justify-content:flex-end}
   body.armario #fechaArm{display:grid;place-items:center;position:fixed;left:calc(50% - 30px);bottom:calc(var(--faixa) + 6px);z-index:3;width:60px;height:30px;padding:0;zoom:var(--ui,1);color:var(--claro);background:var(--vidro-forte);border:1px solid var(--linha);border-radius:18px 20px 16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   #fechaArm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   body.armario :is(#armarioBtn,#barra>#cadernoBtn,#pedirBtn,.vai-lugar){display:none!important}
-  body.armario #provando{bottom:calc(var(--faixa) + 48px)}
   body:is(.so-gato,:not(.comodo)) :is(#armarioBtn,#fechaArm,#barra>#cadernoBtn,#barra>#sortear){display:none!important}
   /* v222 (pedido do Gabriel): o dado só aparece com o armário aberto, em cima da faixa, à direita (sorteia tudo) */
   #barra>#sortear{display:none}
@@ -467,6 +466,7 @@ svg.bola-ic{width:62%;height:62%}
 #lojinha .item[class*=" r-"] .b[aria-disabled=true]{opacity:.75}   /* v299 (revisão final): preço sem tampinhas legível sobre a foto escura */
 #lojinha .b small{flex-basis:100%;text-align:center;font:500 11px system-ui,sans-serif;opacity:.85}
 #lojinha .b .moeda{width:26px;height:26px;margin:-6px 0}
+#lojinha .b .caixinha{width:17px;height:17px;flex:none;margin:-2px 0}   /* v303: a caixinha do pedir ao lado do preço de dia */
 #lojinha .dica{margin:10px 4px 0;font:12px/1.3 system-ui,sans-serif;color:#4a321c}
 #lojinha .fecha{position:absolute;top:-52px;right:0;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:var(--seixo);background:rgba(255,250,240,.88);color:#3a2a1e;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
 #lojinha .fecha svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -477,26 +477,24 @@ svg.bola-ic{width:62%;height:62%}
 @media(max-width:820px){#lojinha .grade{grid-template-columns:repeat(2,1fr);gap:10px}#lojinha .caixa{height:calc(100dvh - 120px);margin-top:30px}}
 /* v185 (pedido do Gabriel): a lojinha na loja da vovó (fundo 3D com paralaxe, desenhado no palco). Computador: a caixa encostada à esquerda, a vovó
    à direita; celular: a foto no alto (recortada na vovó) e a caixa embaixo. A vovó fala por balão; tocar nela responde. */
-/* v185 (pedido do Gabriel): acessório pago no gato sem ser seu: plaquinha de papelão "provando" embaixo do gato, com comprar e tirar */
-#provando{position:fixed;left:50%;bottom:64px;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 30px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 2px,transparent 2px 7px),#c9a273;border-radius:6px 14px 14px 6px;box-shadow:inset 0 0 0 3px rgba(120,85,45,.3),0 3px 10px rgba(0,0,0,.35);color:#2c1d10}
-#provando[hidden],body.so-gato #provando{display:none}
-#provando .furo{position:absolute;left:11px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#2a1d14;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
-#provando .t{font:400 17px/1.05 Bristol,serif;white-space:nowrap}#provando .t b{display:block;font-weight:400;font-size:24px}
-#provando button{display:flex;align-items:center;gap:5px;padding:7px 12px;border:2px solid #3a2a1e;border-radius:20px;background:none;color:#3a2a1e;font:600 15px system-ui,sans-serif;cursor:pointer}
-#provando button.forte{background:#3a2a1e;color:#f3e6cc}#provando svg{width:16px;height:16px}
-@media(max-width:820px){#provando{bottom:calc(var(--faixa) + 16px);gap:8px;padding:8px 10px 8px 26px}#provando .t b{font-size:20px}#provando button{padding:6px 10px;font-size:14px}}
-body:not(.comodo) :is(#provando,#barra,#abas,#painel,#oficina,#menu){visibility:hidden}   /* v229: fora do quarto (lojinha, fliperama e os lugares novos) a interface do gerador sai de baixo; v254: os cômodos (cozinha...) ficam com ela */
+/* v304 (maquete aprovada pelo Gabriel): a etiqueta presa à peça no pedido (no lugar da plaquinha): papel de etiqueta de loja pendurado por um fio, com a
+   caixinha do pedir; o 71 põe cada uma no ponto da peça a cada quadro (transform). Tocar abre o balãozinho com nome, preço e tirar */
+#etiquetas{position:fixed;left:0;top:0;z-index:3;width:0;height:0}#etiquetas[hidden]{display:none}
+body.so-gato #etiquetas,body:has(#caderno:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden]),#lojaPergunta:not([hidden]),#jogo:not([hidden])) #etiquetas{display:none}   /* como a plaquinha: some no só o gato e com uma caixa aberta */
+#etiquetas .etiqueta{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer}
+#etiquetas .fio{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}#etiquetas .fio path{fill:none;stroke:#3a2a1e;stroke-width:1.5}#etiquetas .fio circle{fill:#3a2a1e}
+#etiquetas .papel{position:absolute;display:grid;place-items:center;width:40px;height:30px;padding-left:8px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 2px,transparent 2px 6px),#d9b98a;color:#2c1d10;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);border-radius:0 4px 4px 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#etiquetas .cima .papel{transform:rotate(8deg)}#etiquetas .baixo .papel{transform:rotate(-8deg)}
+#etiquetas .papel::before{content:"";position:absolute;left:5px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#5a3f26}
+#etiquetas .papel svg{width:20px;height:20px}
+#etiquetas .balao{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;padding:8px 8px 8px 14px;white-space:nowrap;border-radius:14px;background:#fbf4e4;color:#2c1d10;border:2px solid #2c1d10;font:600 15px system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#etiquetas .balao[hidden]{display:none}#etiquetas .balao p{display:flex;gap:10px;margin:0}#etiquetas .balao span{color:#5a4630;font-weight:500}
+#etiquetas .balao button{padding:6px 12px;border:2px solid #3a2a1e;border-radius:16px;background:#3a2a1e;color:#f3e6cc;font:600 14px system-ui,sans-serif;cursor:pointer}
+@media(max-width:820px){#etiquetas .balao{font-size:14px;gap:12px}#etiquetas .balao p{flex-direction:column;gap:2px}}   /* no celular: o nome em cima, o preço embaixo */
+body:not(.comodo) :is(#etiquetas,#barra,#abas,#painel,#oficina,#menu){visibility:hidden}   /* v229: fora do quarto (lojinha, fliperama e os lugares novos) a interface do gerador sai de baixo; v254: os cômodos (cozinha...) ficam com ela */
 #lojinha{justify-items:start}
-/* v274 (pedido do Gabriel): provar na loja. A caixa desce (--desce, medido no 71) e fica só a aba (fita e topo; tocar sobe); a plaquinha "provando"
-   aparece acima dela com comprar e devolver; o cartão provado fica tracejado */
-#lojinha .caixa{transition:transform .6s cubic-bezier(.55,0,.25,1)}
-#lojinha.provando .caixa{transform:translateY(var(--desce,0px));cursor:pointer}
-#lojinha.provando .caixa .lista{pointer-events:none}
-#lojinha.provando .fecha{visibility:hidden}
-#lojinha.com-gato::before{opacity:0;transition:opacity .35s}   /* v275: o escurecido de trás da caixa (no celular ele tampa o chão esticado embaixo da foto) só sai com o gato na tela e volta na hora */
-#lojinha .item.provando{outline:3px dashed #3a2a1e;outline-offset:-6px}
-body.prova-loja #provando{visibility:visible;z-index:8;bottom:82px}
-@media(max-width:820px){body.prova-loja #provando{bottom:calc(150px + env(safe-area-inset-bottom))}}
+#lojinha .item.no-pedido{outline:3px solid #3a2a1e;outline-offset:-7px}   /* v300: a peça que o gato veste (no pedido): borda mais forte e um ✓ */
+#lojinha .item.no-pedido::after{content:"✓";position:absolute;top:8px;right:8px;z-index:3;width:24px;height:24px;border-radius:50%;background:#3a2a1e;color:#f3e6cc;font:700 14px/24px system-ui,sans-serif;text-align:center}
 @media(prefers-reduced-motion:reduce){#lojinha .caixa{transition:none}}
 /* v288 (desenho em docs/superpowers/2026-12-15-acessorios-pagos-em-reais-design.md): loja de dia (reais) e de noite (tampinhas). Interruptor de papelão
    com sol e lua no alto da caixa (o pino de papel fica em cima do lado aceso), o saldo só de noite, selo da faixa no canto do cartão, selo R$ de dia,
@@ -515,7 +513,6 @@ body.prova-loja #provando{visibility:visible;z-index:8;bottom:82px}
 #lojinha .faixa.f-lendaria{background:#3a2a1e;color:#f3e6cc}
 #lojinha .b.reais{background:#3a2a1e;color:#f3e6cc}
 #lojinha .carimbo{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);padding:3px 10px 4px;border:2.5px solid #8a3324;border-radius:6px;background:rgba(255,250,240,.55);color:#8a3324;font:400 26px/1 Bristol,serif;white-space:nowrap;pointer-events:none}
-#provando button[hidden]{display:none}   /* v288 (revisão): o comprar some fora da vitrine da noite e na loja de dia (71: mostraProvando) */
 @media(prefers-reduced-motion:reduce){#lojinha .toggle-lado .pino{transition:none}}
 /* v295 (pedido do Gabriel, desenho em docs/superpowers/2026-12-16-loja-vitrine-design.md): a loja como vitrine de jogo. Cor forte por raridade, EXCEÇÃO à regra
    "sem cor de destaque" que vale só aqui dentro da caixa (docs/temas/interface.md): comum cinza, rara azul, lendária laranja, borda do mesmo tom mais escuro e selo.
@@ -546,7 +543,7 @@ body.prova-loja #provando{visibility:visible;z-index:8;bottom:82px}
 #lojinha .item[class*=" r-"] .b{border-color:#f3e6cc;color:#f3e6cc;background:rgba(20,12,6,.35)}
 #lojinha .item[class*=" r-"] .b.reais,#lojinha .item[class*=" r-"] .b.preco{background:#f3e6cc;color:#3a2a1e}
 #lojinha .item.seu{background:#e9dcc0}
-#lojinha .item.provando{outline-color:#f3e6cc}
+#lojinha .item.no-pedido{outline-color:#f3e6cc}
 #lojinha .item[class*=" r-"] .carimbo{top:36%;z-index:2;background:rgba(255,250,240,.9)}
 #lojinha .troca{margin-right:auto;font:400 20px/1 Bristol,serif;color:#4a321c;white-space:nowrap}
 @media(max-width:820px){#lojinha .item.largo p{font-size:19px}#lojinha .item[class*=" r-"] .info{padding:28px 6px 7px}#lojinha .item[class*=" r-"] .b{min-width:80px;padding:5px 10px}}
@@ -609,6 +606,9 @@ body:not([data-lugar=quarto]) #ambBtn,body.so-gato #ambBtn,#ambArm{display:none}
 #pedirBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #pedirBtn:hover{background:rgba(26,17,12,.82)}
 #pedirBtn .caixa{display:none}
+#pedirBtn .pecas{position:absolute;top:-10px;right:-8px;display:flex}#pedirBtn .pecas[hidden]{display:none}   /* v303: chapéu (peça de cima) e camiseta (de baixo) no pedido; sem cor de destaque */
+#pedirBtn .pecas i{display:grid;place-items:center;width:24px;height:24px;margin-left:-6px;border-radius:50%;background:#f3e6cc;color:#2c1d10;box-shadow:0 0 0 2px #3a2a1e}
+#pedirBtn .pecas i svg{width:16px;height:16px}
 /* v220 (pedido do Gabriel): no celular o pedir é a caixinha de papelão do tosco, redonda; v221: embaixo, à direita do armário */
 @media(max-width:820px){#pedirBtn{right:16px;bottom:calc(22px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#c9a273;color:#2c1d10;border:0;box-shadow:0 3px 10px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}#pedirBtn:hover{background:#c9a273}#pedirBtn .zap,#pedirBtn .pal{display:none}#pedirBtn .caixa{display:block;width:28px;height:28px}}
 body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden]),#lojinha:not([hidden]),#fliperama:not([hidden]),#comanda:not([hidden]),#pedidoAviso:not([hidden])) #pedirBtn{display:none}
@@ -796,8 +796,8 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
   </header>
   <p id="recado" class="recado" role="status"></p>
   <div id="ambientes" class="vidro" role="listbox" aria-label="Ambientes da casa" hidden></div>
-  <div id="provando" role="group" aria-label="Provando acessório" hidden><i class="furo"></i><span class="t">provando<b></b></span><button class="forte" data-p="compra">comprar <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-12 50 50) translate(0 4)"><path d="M14 42L14.3 44.6L15.2 47.2L16.7 49.7L18.8 52L21.4 54.2L24.5 56.1L28.1 57.9L32 59.3L36.2 60.5L40.7 61.3L45.3 61.8L50 62L54.7 61.8L59.3 61.3L63.8 60.5L68 59.3L71.9 57.9L75.5 56.1L78.6 54.2L81.2 52L83.3 49.7L84.8 47.2L85.7 44.6L86 42L87 50.7L86.7 53.4L85.7 56.1L84.2 58.7L82 61.2L79.4 63.5L76.2 65.5L72.5 67.3L68.5 68.9L64.2 70.1L59.6 71L54.8 71.5L50 71.7L45.2 71.5L40.4 71L35.8 70.1L31.5 68.9L27.5 67.3L23.8 65.5L20.6 63.5L18 61.2L15.8 58.7L14.3 56.1L13.3 53.4L13 50.7z" fill="#4d545c" stroke="#2b2f34" stroke-width="2.2" stroke-linejoin="round"/><g stroke="#2b2f34" stroke-width="2.2" stroke-linejoin="round"><path d="M13.5 42.6L14.5 46.7L11.5 61.4Q11 62.3 10.5 56.7z" fill="#a9b1b9"/><path d="M15.1 47.9L17.8 51.7L15.2 67.1Q13.7 68.1 12.2 62.8z" fill="#a9b1b9"/><path d="M19 52.8L23.4 56L21.2 72.1Q18.8 73.4 16.4 68.4z" fill="#a9b1b9"/><path d="M25 56.9L30.8 59.4L29.2 76Q26.1 77.8 23 73.1z" fill="#a9b1b9"/><path d="M32.8 60.1L39.5 61.6L38.6 78.5Q35 80.8 31.3 76.7z" fill="#a9b1b9"/><path d="M41.7 62L48.9 62.5L48.8 79.5Q44.9 82.4 41 78.9z" fill="#a9b1b9"/><path d="M51.1 62.5L58.3 62L59 78.9Q55.1 82.4 51.2 79.5z" fill="#8f98a1"/><path d="M60.5 61.6L67.2 60.1L68.7 76.7Q65 80.8 61.4 78.5z" fill="#8f98a1"/><path d="M69.2 59.4L75 56.9L77 73.1Q73.9 77.8 70.8 76z" fill="#8f98a1"/><path d="M76.6 56L81 52.8L83.6 68.4Q81.2 73.4 78.8 72.1z" fill="#8f98a1"/><path d="M82.2 51.7L84.9 47.9L87.8 62.8Q86.3 68.1 84.8 67.1z" fill="#8f98a1"/><path d="M85.5 46.7L86.5 42.6L89.5 56.7Q89 62.3 88.5 61.4z" fill="#8f98a1"/></g><ellipse cx="50" cy="42" rx="36" ry="20" fill="#bfc6cd" stroke="#2b2f34" stroke-width="2.6"/><ellipse cx="50" cy="43.5" rx="30" ry="16" fill="#b0b8c0"/><path d="M19 40A31 17 0 0 1 54 25" fill="none" stroke="#f4f6f8" stroke-width="3" stroke-linecap="round"/></g></svg> <span class="p"></span></button><button data-p="tira">tirar</button></div>
-  <button id="pedirBtn" title="Pedir o gato impresso e pintado" aria-label="Pedir o gato impresso e pintado, pelo WhatsApp"><svg class="caixa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 4l8.5 4v8.8L12 21l-8.5-4.2z"/><path d="M3.5 8 12 12.2 20.5 8M12 12.2V21"/><path d="M7.6 6 16.2 10.2v3.2"/></svg><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.3 16A8.2 8.2 0 1 1 8.4 19z"/><path d="M9 8.6c.2-.5.6-.6 1-.6.3 0 .5.4.7 1l.3.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6.8.3c.6.2 1 .4 1 .7 0 .5-.2.9-.7 1.1-1.6.7-5.6-2.3-5.5-5.7z"/></svg><span class="pal">pedir</span></button>
+  
+  <button id="pedirBtn" title="Pedir o gato impresso e pintado" aria-label="Pedir o gato impresso e pintado, pelo WhatsApp"><svg class="caixa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 4l8.5 4v8.8L12 21l-8.5-4.2z"/><path d="M3.5 8 12 12.2 20.5 8M12 12.2V21"/><path d="M7.6 6 16.2 10.2v3.2"/></svg><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.3 16A8.2 8.2 0 1 1 8.4 19z"/><path d="M9 8.6c.2-.5.6-.6 1-.6.3 0 .5.4.7 1l.3.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6.8.3c.6.2 1 .4 1 .7 0 .5-.2.9-.7 1.1-1.6.7-5.6-2.3-5.5-5.7z"/></svg><span class="pal">pedir</span><span class="pecas" hidden></span></button>
   <section id="comanda" hidden><div class="bloco" role="dialog" aria-modal="true" aria-labelledby="comandaTit">
     <button class="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h2 id="comandaTit">seu pedido</h2>
@@ -3148,7 +3148,6 @@ function modo() {
 function livre() {   // [esquerda, direita, em cima, embaixo], em px do palco
   if (tela) return [0, 0, tela.cima, tela.baixo];   // v129: quadro de stories (imagem de compartilhar)
   if (document.body.classList.contains('so-gato')) return [0, 0, 0, 0];
-  if (document.body.classList.contains('prova-loja')) return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 230 : 130];   // v274: provando na loja, embaixo ficam a aba da caixa e a plaquinha
   if (document.body.dataset.lugar && !document.body.classList.contains('comodo')) return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 86 : 0];   // v235: num lugar com o gato fora do quarto (cozinha) não há abas nem painel; no celular só os botões dos lugares embaixo (v254: os cômodos, como a cozinha, agora vão pelo caminho do quarto)
   const a = document.getElementById('abas').getBoundingClientRect(), p = document.getElementById('painel').getBoundingClientRect();
   if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById(document.body.classList.contains('armario') ? 'fechaArm' : 'armarioBtn').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v221: acima da alça do armário aberto, ou dos três botões de baixo (fechado); v220: dado (a fileira e os botões de baixo)
@@ -3350,6 +3349,8 @@ const provador = {
   sai() { const t = travado(S); if (!t.length || provador.guardado) return; provador.guardado = [S.acc, S.accB]; if (t.includes(ACC[S.acc])) S.acc = 0; if (t.includes(ACC[S.accB])) S.accB = 0; build(); },
   volta() { const g = provador.guardado; if (!g) return; provador.guardado = null; if (!S.acc) S.acc = g[0]; if (!S.accB) S.accB = g[1]; build(); },
 };
+// v302 (revisão final): o gato inteiro, com as peças que o provador tirou da cena: é o que vai no pedido, no caderno e no gato salvo (o que o gato veste é o que você leva)
+const gatoInteiro = () => { const g = provador.guardado; return g ? { ...S, acc: S.acc || g[0], accB: S.accB || g[1] } : S; };
 const lugares = {
   atual: null,
   vai(id, op = {}) {   // fecha as telas por cima, sai do lugar de agora e entra no outro (no mesmo lugar, só roda o aoAbrir de novo)
@@ -5759,7 +5760,7 @@ function sync() {
   abasEl.querySelectorAll('.aba').forEach(b => b.setAttribute('aria-selected', b.dataset.aba === aba.id));
   if (document.activeElement !== nomeEl) { nomeEl.value = S.nome; medeNome(); }
   document.getElementById('original').disabled = !editado();
-  const tr = travado(S), c = encode(S);   // v285: o código aparece sempre (a peça paga vai no pedido em reais) e o STL do app privado também sempre sai
+  const tr = travado(S), c = encode(gatoInteiro());   // v302: o endereço e o gato salvo levam as peças que o provador tirou da cena   // v285: o código aparece sempre (a peça paga vai no pedido em reais) e o STL do app privado também sempre sai
   codeEl.value = codigo(S); codeEl.placeholder = '';
   mostraProvando(tr);
   for (const b of opsEl.querySelectorAll('[data-k=acc],[data-k=accB]')) {   // v289: o armário é o acervo: só o que é grátis e o que é seu (sem cadeado nem preço); o resto está na loja
@@ -5805,6 +5806,7 @@ opsEl.addEventListener('click', e => {
   build();
 });
 const pecaDoLink = /^peca=/i.test(location.hash.slice(1)) ? location.hash.slice(6) : '';   // v290: #peca=CODIGO é código de peça (71-lojinha), não é gato: o gato de antes continua
+const inicioSalvo = !!pecaDoLink || !location.hash.slice(1);   // v302: o gato de abertura veio do aparelho (tosco-ultimo-gato), não de um link
 const hashInicial = (h => { try { return decodeURIComponent(h); } catch { return h; } })((pecaDoLink ? '' : location.hash.slice(1)) || (() => { try { return localStorage.getItem('tosco-ultimo-gato') || ''; } catch { return ''; } })());   // v240: sem link, o último gato guardado   // v208: link com % cortado (acento pela metade) derrubava a página   // v126: lido antes do primeiro sync, que reescreve o endereço (desde a v119 o link com código abria o gato padrão)
 montaAba();
 function openCode(c) { const v = decode(c); if (!v) { msg.textContent = 'Código inválido: confira as letras.'; return false; } Object.assign(S, v); msg.textContent = ''; refit = true; build(); avisaTravado(); return true; }
@@ -6031,14 +6033,20 @@ function letreiroStories(g, W, H) {
   g.globalAlpha = .85; g.textAlign = 'right'; g.font = '80px Bristol'; g.fillText('tosco', W - m, base);
   g.restore();
 }
-// v287: carimbo "provando" na imagem: plaquinha de papelão torta (−8°) por cima de cada peça paga que não é do gato (cima: alto da cabeça; baixo: peito)
-function carimboProvando(g, x, y, W) {
-  const w = W * .26, h = w * .34;
-  g.save(); g.translate(x, y); g.rotate(-8 * Math.PI / 180);
-  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
-  g.fillStyle = '#c9a26b'; g.fillRect(-w / 2, -h / 2, w, h);
-  g.shadowColor = 'transparent'; g.strokeStyle = '#8a6a3c'; g.lineWidth = 3; g.setLineDash([10, 7]); g.strokeRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16);
-  g.setLineDash([]); g.fillStyle = '#2a1d12'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = Math.round(h * .62) + 'px Bristol'; g.fillText('provando', 0, h * .04, w - 28);
+// v304: a etiqueta da peça no pedido também na imagem (a mesma do jogo, 71): o fio parte do ponto da peça e o papel (com a caixinha) fica pendurado;
+// k = escala da imagem (a etiqueta do jogo tem 40 × 30 px numa tela de ~400 px de largura)
+const CAIXA_CAMINHOS = ['M3.5 8 12 4l8.5 4v8.8L12 21l-8.5-4.2z', 'M3.5 8 12 12.2 20.5 8M12 12.2V21', 'M7.6 6 16.2 10.2v3.2'].map(d => new Path2D(d));
+let etiquetasNaImagem = 0;   // quantas a última imagem levou (os testes leem)
+function etiquetaNaImagem(g, x, y, W, lado) {
+  const k = W / 400, [dx, dy] = lado === 'cima' ? [52, 26] : [-64, 34], tx = x + dx * k, ty = y + dy * k;
+  g.save(); g.strokeStyle = '#3a2a1e'; g.lineWidth = 1.5 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + dx * .5 * k, y + (dy * .2 + 14) * k, tx, ty); g.stroke();
+  g.fillStyle = '#3a2a1e'; g.beginPath(); g.arc(x, y, 2.5 * k, 0, 7); g.fill();
+  g.translate(tx - 3 * k, ty); g.rotate((lado === 'cima' ? 8 : -8) * Math.PI / 180); g.scale(k, k);
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3 * k; g.shadowOffsetY = 2 * k;
+  g.fillStyle = '#d9b98a'; g.beginPath(); g.moveTo(9, -15); g.lineTo(40, -15); g.lineTo(40, 15); g.lineTo(9, 15); g.lineTo(0, 0); g.closePath(); g.fill();
+  g.shadowColor = 'transparent'; g.fillStyle = '#5a3f26'; g.beginPath(); g.arc(8, 0, 3, 0, 7); g.fill();
+  g.translate(14, -10); g.scale(20 / 24, 20 / 24); g.strokeStyle = '#2c1d10'; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round';
+  CAIXA_CAMINHOS.forEach(p => g.stroke(p));
   g.restore();
 }
 async function imagemDoGato() {
@@ -6046,17 +6054,17 @@ async function imagemDoGato() {
   await document.fonts.load('120px Bristol');
   const W = STORIES.w, H = STORIES.h, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
-  const selos = [];   // onde pôr o carimbo: o alto do gato (peça de cima) e o meio dele (peça de baixo), no quadro
-  const tr = travado(S);
+  const selos = [];   // v304: onde pendurar a etiqueta: o alto da cabeça (peça de cima) e o lado do corpo (peça de baixo), no quadro (os mesmos pontos do jogo, 71)
+  const tr = travado(S).filter(n => podeReais(n));
   desenhaNoQuadro(W, H, () => {
     fit(); desenha(); g.drawImage(canvas, 0, 0);
     if (!tr.length) return;
-    const bx = new THREE.Box3().setFromObject(cat), cx = (bx.min.x + bx.max.x) / 2, cz = (bx.min.z + bx.max.z) / 2;
-    const pt = y => { const v = new THREE.Vector3(cx, y, cz).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
-    if (tr.includes(ACC[S.acc])) selos.push(pt(bx.max.y - (bx.max.y - bx.min.y) * .04));
-    if (tr.includes(ACC[S.accB])) selos.push(pt(bx.min.y + (bx.max.y - bx.min.y) * .42));
+    const bx = new THREE.Box3().setFromObject(cat), cz = (bx.min.z + bx.max.z) / 2, sx = bx.max.x - bx.min.x, sy = bx.max.y - bx.min.y;
+    const pt = (x, y, lado) => { const v = new THREE.Vector3(x, y, cz).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, lado]; };
+    if (tr.includes(ACC[S.acc])) selos.push(pt((bx.min.x + bx.max.x) / 2, bx.max.y - sy * .07, 'cima'));
+    if (tr.includes(ACC[S.accB])) selos.push(pt(bx.min.x + sx * .1, bx.min.y + sy * .38, 'baixo'));
   }, STORIES);
-  selos.forEach(([x, y]) => carimboProvando(g, x, y, W));
+  selos.forEach(([x, y, lado]) => etiquetaNaImagem(g, x, y, W, lado)); etiquetasNaImagem = selos.length;
   letreiroStories(g, W, H);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
@@ -6215,7 +6223,7 @@ const pedido = {
 // v205: a comanda. Gato = { codigo, nome, id?, fig?, tela? }; o estado vive só enquanto a página está aberta
 {
   const comanda = document.getElementById('comanda'), est = { n: 1, gatos: [] }; pedido.estado = est;
-  const chave = g => g.codigo + '/' + g.nome, daTela = () => ({ codigo: encode(S), nome: S.nome || '', tela: true });
+  const chave = g => g.codigo + '/' + g.nome, daTela = () => ({ codigo: encode(gatoInteiro()), nome: S.nome || '', tela: true });   // v302: com as peças que o provador tirou da cena
   pedido.chave = chave;
   const urls = new Map();   // figurinha (Blob) → endereço
   const urlDe = b => { if (!urls.has(b)) urls.set(b, URL.createObjectURL(b)); return urls.get(b); };
@@ -6289,9 +6297,14 @@ const pedido = {
     if (e.target === aviso2) return fechaAviso();
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
     fechaAviso();
-    if (a === 'tira') { if (travado(S).includes(ACC[S.acc]) && !podeReais(ACC[S.acc])) S.acc = 0; if (travado(S).includes(ACC[S.accB]) && !podeReais(ACC[S.accB])) S.accB = 0; build(); pedido.abreComanda(); }
+    if (a === 'tira') {   // revisão final 2: tira também a que o provador guardou (pedido de outro cômodo)
+      const sai = n => n && n !== 'nada' && !livreAcc(n) && !podeReais(n), g = provador.guardado;
+      if (sai(ACC[S.acc])) S.acc = 0; if (sai(ACC[S.accB])) S.accB = 0; if (g) for (const i of [0, 1]) if (sai(ACC[g[i]])) g[i] = 0;
+      build(); pedido.abreComanda();
+    }
   });
-  document.getElementById('pedirBtn').addEventListener('click', () => { const tr = travado(S).find(n => !podeReais(n)); if (tr) pedido.avisoNoite(tr); else pedido.abreComanda(); });   // v285: peça paga vai em reais; só a que não pode (da noite) pede para devolver
+  document.getElementById('pedirBtn').addEventListener('click', () => { const tr = travado(gatoInteiro()).find(n => !podeReais(n));   // revisão final 2: o gato inteiro (num cômodo o provador tirou a peça da cena)
+    if (tr) pedido.avisoNoite(tr); else pedido.abreComanda(); });   // v285: peça paga vai em reais; só a que não pode (da noite) pede para devolver
   // v205: faltam gatos no caderno: "colar este e montar outro" (a comanda lembra o combo enquanto a página está aberta)
   pedido.aoFalta = p => {
     const t = est.gatos.find(g => g?.tela), b = document.createElement('button'); b.dataset.f = 'monta';
@@ -6436,7 +6449,7 @@ const ESPACOS = [[30, 25], [70, 25], [30, 53], [70, 53], [30, 81], [70, 81]];   
 let cadMem = null, cadPag = 0, cadPronto = null;   // cadMem: os adesivos (sem a imagem dos stories), na memória; null = sem armazenamento
 const cadRecarrega = () => (cadPronto = cadernoDB.lista().then(l => { cadMem = l; numCaderno(); }, () => { cadMem = null; }));   // v220: o número no caderninho do quarto (54-armario)
 cadRecarrega();
-const noCaderno = () => !!cadMem?.some(a => a.codigo === encode(S) && a.nome === (S.nome || ''));
+const noCaderno = () => !!cadMem?.some(a => a.codigo === encode(gatoInteiro()) && a.nome === (S.nome || ''));
 const cad = document.createElement('section'); cad.id = 'caderno'; cad.hidden = true; cad.setAttribute('aria-label', 'Caderno de adesivos');
 cad.innerHTML = '<div class="livro"><div class="folha"><h2 class="etiqueta"><span>meus toscos</span></h2><p class="dica"></p><div class="num"></div></div><button class="pronto">pronto</button><button class="pedirCad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.3 16A8.2 8.2 0 1 1 8.4 19z"/><path d="M9 8.6c.2-.5.6-.6 1-.6.3 0 .5.4.7 1l.3.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6.8.3c.6.2 1 .4 1 .7 0 .5-.2.9-.7 1.1-1.6.7-5.6-2.3-5.5-5.7z"/></svg>pedir</button><div class="espiral"></div>' +
   '<button class="bt fecha" title="Fechar o caderno (Esc)" aria-label="Fechar o caderno"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button>' +
@@ -6499,7 +6512,7 @@ function colaNoCaderno(quieto) {   // v177 (revisão): uma colagem por vez; quem
 async function colaAgora(quieto) {   // v205: quieto = sem abrir o caderno nem avisar (o pedido cola sozinho)
   await cadPronto;
   if (!cadMem) { avisa('não deu para guardar neste navegador'); return null; }
-  const codigo = encode(S), nome = S.nome || '', ja = cadMem.find(a => a.codigo === codigo && a.nome === nome);
+  const codigo = encode(gatoInteiro()), nome = S.nome || '', ja = cadMem.find(a => a.codigo === codigo && a.nome === nome);
   if (ja) { if (!quieto) { avisa('esse já está no caderno'); await abreCaderno(true, ja.pagina); } return null; }
   let fig, stories;
   try { ({ fig, stories } = await figurinhaDoGato()); } catch { avisa('não deu para tirar a figurinha'); return null; }
@@ -7562,11 +7575,16 @@ jogo({ id: 'espaco', nome: 'tosco no espaço', abre: () => navinha.abre(),
 /* ---------- v179: cofrinho e lojinha (versão C, papelão). v288: a loja só vende (desenho em docs/superpowers/2026-12-15-acessorios-pagos-em-reais-design.md):
    de dia (a vovó, reais no pedido do tosco) e de noite (o guaxinim, v293, tampinhas), um interruptor de sol e lua no alto da caixa. Mostra a vitrine da semana
    (62-carteira) como vitrine de jogo (v295): a lendária num cartão largo, depois raras e comuns em grade de 2, de noite as 2 coisas do jogo no fim (cartão de papel,
-   sem raridade). Cor forte por raridade (exceção à regra "sem cor de destaque", só dentro da loja); o cartão mostra a figurinha da peça. Tocar no cartão prova
-   (de novo, devolve); o botão de preço: de dia R$ N (tocar também prova) / de noite, tampinhas (apagado se não dá); no topo, "troca em N dias".
+   sem raridade). Cor forte por raridade (exceção à regra "sem cor de destaque", só dentro da loja); o cartão mostra a foto da peça. v300 (peças no pedido,
+   docs/arquivo/specs/2026-12-16-pecas-no-pedido-design.md): de dia, tocar no cartão veste a peça no gato, que é o carrinho: ela fica "no pedido" (de novo, tira);
+   o botão de preço de dia é o gatinho + R$ N (vem com o seu tosco); de noite não se prova: tampinhas (apagado se não dá); no topo, "troca em N dias".
    é seu: carimbo "é seu" e "usar agora" (leva ao lugar dela: armário ou navinha). ---------- */
 const TAMPINHA_SVG = "<svg class=\"moeda\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(-12 50 50) translate(0 4)\"><path d=\"M14 42L14.3 44.6L15.2 47.2L16.7 49.7L18.8 52L21.4 54.2L24.5 56.1L28.1 57.9L32 59.3L36.2 60.5L40.7 61.3L45.3 61.8L50 62L54.7 61.8L59.3 61.3L63.8 60.5L68 59.3L71.9 57.9L75.5 56.1L78.6 54.2L81.2 52L83.3 49.7L84.8 47.2L85.7 44.6L86 42L87 50.7L86.7 53.4L85.7 56.1L84.2 58.7L82 61.2L79.4 63.5L76.2 65.5L72.5 67.3L68.5 68.9L64.2 70.1L59.6 71L54.8 71.5L50 71.7L45.2 71.5L40.4 71L35.8 70.1L31.5 68.9L27.5 67.3L23.8 65.5L20.6 63.5L18 61.2L15.8 58.7L14.3 56.1L13.3 53.4L13 50.7z\" fill=\"#4d545c\" stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><g stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M13.5 42.6L14.5 46.7L11.5 61.4Q11 62.3 10.5 56.7z\" fill=\"#a9b1b9\"/><path d=\"M15.1 47.9L17.8 51.7L15.2 67.1Q13.7 68.1 12.2 62.8z\" fill=\"#a9b1b9\"/><path d=\"M19 52.8L23.4 56L21.2 72.1Q18.8 73.4 16.4 68.4z\" fill=\"#a9b1b9\"/><path d=\"M25 56.9L30.8 59.4L29.2 76Q26.1 77.8 23 73.1z\" fill=\"#a9b1b9\"/><path d=\"M32.8 60.1L39.5 61.6L38.6 78.5Q35 80.8 31.3 76.7z\" fill=\"#a9b1b9\"/><path d=\"M41.7 62L48.9 62.5L48.8 79.5Q44.9 82.4 41 78.9z\" fill=\"#a9b1b9\"/><path d=\"M51.1 62.5L58.3 62L59 78.9Q55.1 82.4 51.2 79.5z\" fill=\"#8f98a1\"/><path d=\"M60.5 61.6L67.2 60.1L68.7 76.7Q65 80.8 61.4 78.5z\" fill=\"#8f98a1\"/><path d=\"M69.2 59.4L75 56.9L77 73.1Q73.9 77.8 70.8 76z\" fill=\"#8f98a1\"/><path d=\"M76.6 56L81 52.8L83.6 68.4Q81.2 73.4 78.8 72.1z\" fill=\"#8f98a1\"/><path d=\"M82.2 51.7L84.9 47.9L87.8 62.8Q86.3 68.1 84.8 67.1z\" fill=\"#8f98a1\"/><path d=\"M85.5 46.7L86.5 42.6L89.5 56.7Q89 62.3 88.5 61.4z\" fill=\"#8f98a1\"/></g><ellipse cx=\"50\" cy=\"42\" rx=\"36\" ry=\"20\" fill=\"#bfc6cd\" stroke=\"#2b2f34\" stroke-width=\"2.6\"/><ellipse cx=\"50\" cy=\"43.5\" rx=\"30\" ry=\"16\" fill=\"#b0b8c0\"/><path d=\"M19 40A31 17 0 0 1 54 25\" fill=\"none\" stroke=\"#f4f6f8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>";   // v292: tampinha cinza de lado, com dentes dobrados (lisa, para 20–28 px; era a vista de cima)
 const TAMPINHA_GRANDE_SVG = "<svg class=\"moeda\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(-12 50 50) translate(0 4)\"><path d=\"M14 42L14.3 44.6L15.2 47.2L16.7 49.7L18.8 52L21.4 54.2L24.5 56.1L28.1 57.9L32 59.3L36.2 60.5L40.7 61.3L45.3 61.8L50 62L54.7 61.8L59.3 61.3L63.8 60.5L68 59.3L71.9 57.9L75.5 56.1L78.6 54.2L81.2 52L83.3 49.7L84.8 47.2L85.7 44.6L86 42L87 50.7L86.7 53.4L85.7 56.1L84.2 58.7L82 61.2L79.4 63.5L76.2 65.5L72.5 67.3L68.5 68.9L64.2 70.1L59.6 71L54.8 71.5L50 71.7L45.2 71.5L40.4 71L35.8 70.1L31.5 68.9L27.5 67.3L23.8 65.5L20.6 63.5L18 61.2L15.8 58.7L14.3 56.1L13.3 53.4L13 50.7z\" fill=\"#4d545c\" stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><g stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M13.5 42.6L14.5 46.7L11.5 61.4Q11 62.3 10.5 56.7z\" fill=\"#a9b1b9\"/><path d=\"M15.1 47.9L17.8 51.7L15.2 67.1Q13.7 68.1 12.2 62.8z\" fill=\"#a9b1b9\"/><path d=\"M19 52.8L23.4 56L21.2 72.1Q18.8 73.4 16.4 68.4z\" fill=\"#a9b1b9\"/><path d=\"M25 56.9L30.8 59.4L29.2 76Q26.1 77.8 23 73.1z\" fill=\"#a9b1b9\"/><path d=\"M32.8 60.1L39.5 61.6L38.6 78.5Q35 80.8 31.3 76.7z\" fill=\"#a9b1b9\"/><path d=\"M41.7 62L48.9 62.5L48.8 79.5Q44.9 82.4 41 78.9z\" fill=\"#a9b1b9\"/><path d=\"M51.1 62.5L58.3 62L59 78.9Q55.1 82.4 51.2 79.5z\" fill=\"#8f98a1\"/><path d=\"M60.5 61.6L67.2 60.1L68.7 76.7Q65 80.8 61.4 78.5z\" fill=\"#8f98a1\"/><path d=\"M69.2 59.4L75 56.9L77 73.1Q73.9 77.8 70.8 76z\" fill=\"#8f98a1\"/><path d=\"M76.6 56L81 52.8L83.6 68.4Q81.2 73.4 78.8 72.1z\" fill=\"#8f98a1\"/><path d=\"M82.2 51.7L84.9 47.9L87.8 62.8Q86.3 68.1 84.8 67.1z\" fill=\"#8f98a1\"/><path d=\"M85.5 46.7L86.5 42.6L89.5 56.7Q89 62.3 88.5 61.4z\" fill=\"#8f98a1\"/></g><ellipse cx=\"50\" cy=\"42\" rx=\"36\" ry=\"20\" fill=\"#bfc6cd\" stroke=\"#2b2f34\" stroke-width=\"2.6\"/><ellipse cx=\"50\" cy=\"43.5\" rx=\"30\" ry=\"16\" fill=\"#b0b8c0\"/><path d=\"M19 40A31 17 0 0 1 54 25\" fill=\"none\" stroke=\"#f4f6f8\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"gatinho\" transform=\"translate(50 43) scale(1 .56)\" fill=\"#a3abb4\" stroke=\"#7f8891\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M-12 6c0-8 5-12 12-12s12 4 12 12c0 4-5 7-12 7s-12-3-12-7z\"/><path d=\"M-10-2l1-9 6 5M10-2l-1-9-6 5\"/></g></g></svg>";   // v292: a mesma com o gatinho gravado, para 48 px ou mais
+// v303 (escolha do Gabriel): a caixinha do pedir ao lado do preço de dia (vai junto no pedido) e na etiqueta da peça; chapéu e camiseta no botão de pedir
+const CAIXA_SVG = '<svg class="caixinha" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 12 4l8.5 4v8.8L12 21l-8.5-4.2z"/><path d="M3.5 8 12 12.2 20.5 8M12 12.2V21"/><path d="M7.6 6 16.2 10.2v3.2"/></svg>';
+const CHAPEU_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.6c0-5.2 1.9-8.2 5-8.2s5 3 5 8.2"/><path d="M7.3 12.2h9.4"/><path d="M3 15.2c3.2 2.4 14.8 2.4 18 0"/></svg>';
+const CAMISETA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 4 4 6.6l1.9 3.7 2.2-1.1V20h7.8V9.2l2.2 1.1L20 6.6 15.4 4c-.5 1.3-1.8 2.1-3.4 2.1S9.1 5.3 8.6 4z"/></svg>';
 const SOL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>';
 const LUA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>';
 const lojinha = document.createElement('section'); lojinha.id = 'lojinha'; lojinha.hidden = true; lojinha.setAttribute('role', 'dialog'); lojinha.setAttribute('aria-modal', 'true'); lojinha.setAttribute('aria-label', 'Lojinha');
@@ -7601,12 +7619,14 @@ const poeLado = l => {
   marcaLado(); if (!lojinha.hidden) musicaLoja(); if (!lojinha.hidden) { desenhaLojinha(); lojaLista.scrollTop = 0; const l = ladoLoja; fotoLoja().then(() => { if (l === ladoLoja) vovoFala(quem().oi(carteira.moedas)); }); }
 };
 marcaLado();
-// v274 (pedido do Gabriel): provar na loja. prova.id = o acessório sendo provado; antes = [S.acc, S.accB] de antes de provar (os métodos vêm mais embaixo)
-const prova = { id: null, antes: null, vez: 0 };
-// v295: o botão de preço (tocar no cartão já prova; saem o botão "provar" e o "devolver": tocar no cartão provado devolve)
+// v300: vestir (o gato é o carrinho). antes = [S.acc, S.accB] do primeiro toque desta visita à loja (tirar devolve ao lugar o acessório livre de antes).
+// Os métodos vêm mais embaixo
+const veste = { antes: null };
+const noPedido = acc => !!acc && travado(S).includes(acc);   // a peça paga que o gato veste e não é da pessoa: vai no pedido
+// v295: o botão de preço (tocar no cartão já veste; de novo, tira)
 const botaoItem = it => {
   if (carteira.tem(it.id)) return '<button class="b" data-a="agora">usar agora</button>';   // v288: a loja só vende; o que é seu se usa no lugar dele
-  if (ladoLoja === 'dia') { const r = FAIXAS[it.faixa]?.reais; return r ? `<button class="b reais" data-a="selo" aria-label="R$ ${r} no pedido do tosco">R$ ${r}</button>` : ''; }   // v288: de dia, em reais no pedido
+  if (ladoLoja === 'dia') { const r = FAIXAS[it.faixa]?.reais; return r ? `<button class="b reais" data-a="selo" aria-label="R$ ${r} com o seu tosco">${CAIXA_SVG}R$ ${r}</button>` : ''; }   // v300: o gatinho = vem com o seu tosco
   const falta = it.preco - carteira.moedas;
   return falta > 0 ? `<button class="b" data-a="falta" aria-disabled="true">${TAMPINHA_SVG}${it.preco}</button>` : `<button class="b preco" data-a="compra">${TAMPINHA_SVG}${it.preco}</button>`;
 };
@@ -7631,7 +7651,7 @@ const trocaTexto = d => { const n = trocaEm(d); return n === 1 ? 'troca amanhã'
 const cartaoLoja = it => {
   const meu = carteira.tem(it.id), fig = it.tipo === 'acc' ? fotoVitrine(it.acc, ladoLoja) : null;   // v297: sem foto (ou se ela falhar, abaixo) fica o desenho de antes
   const desenho = fig ? `<img class="figura" src="${fig}" alt="" loading="lazy" decoding="async">` : it.desenho ? it.desenho() : TAMPINHA_GRANDE_SVG;
-  return `<div class="item${it.faixa ? ' r-' + it.faixa : ''}${it.faixa === 'lendaria' ? ' largo' : ''}${meu ? ' seu' : ''}${prova.id === it.id ? ' provando' : ''}" data-item="${it.id}">${it.faixa ? `<span class="faixa f-${it.faixa}">${FAIXAS[it.faixa].nome}</span>` : ''}<div class="desenho">${desenho}</div>${meu ? `<span class="carimbo">${seuDe(it)}</span>` : ''}<div class="info"><p>${it.nome}</p>${botaoItem(it)}</div></div>`;
+  return `<div class="item${it.faixa ? ' r-' + it.faixa : ''}${it.faixa === 'lendaria' ? ' largo' : ''}${meu ? ' seu' : ''}${noPedido(it.acc) ? ' no-pedido' : ''}" data-item="${it.id}">${it.faixa ? `<span class="faixa f-${it.faixa}">${FAIXAS[it.faixa].nome}</span>` : ''}<div class="desenho">${desenho}</div>${meu ? `<span class="carimbo">${seuDe(it)}</span>` : ''}<div class="info"><p>${it.nome}</p>${botaoItem(it)}</div></div>`;
 };
 // a imagem que não abriu: volta o desenho de antes (o evento error não borbulha: captura na lista)
 lojaLista.addEventListener('error', e => {
@@ -7654,37 +7674,76 @@ const mostraCofre = () => {
 addEventListener('carteira', mostraCofre); mostraCofre();
 // v182: o fundo em uso escolhe o quarto (v229: a regra é a casa do quarto, em 34-lugares; v236: o ambiente, 63-ambiente)
 addEventListener('carteira', lugares.recasa); lugares.recasa();
-// v185: etiqueta "provando": o primeiro acessório travado no gato; comprar (pergunta) ou tirar (só os travados)
-mostraProvando = tr => {
-  const e = document.getElementById('provando'); e.hidden = !tr.length; if (!tr.length) return;
-  const it = ITENS.find(i => i.id === PAGOS[tr[0]]); e.querySelector('b').textContent = ACC_NOME[ACC.indexOf(tr[0])]; e.querySelector('.p').textContent = it?.preco ?? '';
-  e.querySelector('[data-p=compra]').hidden = !podeTampinhas(PAGOS[tr[0]]) || (!!prova.id && ladoLoja === 'dia');   // v288 (revisão): fora da vitrine da noite não se compra; na loja de dia só devolve
-  e.querySelector('[data-p=tira]').textContent = 'devolver';   // v274: na loja, devolve a peça à vovó; v288: fora dela também (sair da loja não devolve mais)
+// v302: no botão de pedir, as peças que vão no pedido do gato inteiro (só as que vão em reais); v303 (escolha do Gabriel): ícones no lugar do número
+// (um número parecia o de gatos): chapéu = a peça do lugar de cima, camiseta = a de baixo. Sem peça, some
+const pedirBt = document.getElementById('pedirBtn'), pecasPedido = pedirBt.querySelector('.pecas'), rotuloPedir = pedirBt.getAttribute('aria-label');
+// v304 (maquete aprovada pelo Gabriel): a etiqueta presa à peça, no lugar da plaquinha. Cada peça paga no pedido que o gato veste na cena ganha uma etiqueta
+// de papel pendurada por um fio, com a caixinha do pedir; tocar abre o balãozinho (nome, preço, "vai com o seu tosco", tirar). O ponto da peça (alto da cabeça
+// para a de cima, o lado do corpo para a de baixo) sai da caixa do gato montado, em coordenadas do gato, e é projetado na tela a cada quadro (passosCasa)
+const etiquetas = document.createElement('div'); etiquetas.id = 'etiquetas'; document.body.append(etiquetas);
+const etqBalao = Object.assign(document.createElement('div'), { className: 'balao', hidden: true }); etiquetas.append(etqBalao);
+const ETQ = { cima: { dx: 52, dy: 26 }, baixo: { dx: -64, dy: 34 } };   // onde o papel fica em relação ao ponto da peça (px)
+let etqPecas = [], etqGato = null, etqPontos = null;
+const pontosDaPeca = () => {   // o alto da cabeça e o lado do corpo, no espaço do gato (refeito quando o gato é montado de novo)
+  const b = new THREE.Box3().setFromObject(cat); if (b.isEmpty()) return null;
+  const c = b.getCenter(new V3()), s = b.getSize(new V3());
+  return { cima: cat.worldToLocal(new V3(c.x, b.max.y - s.y * .07, c.z)), baixo: cat.worldToLocal(new V3(b.min.x + s.x * .1, b.min.y + s.y * .38, c.z)) };
 };
-document.getElementById('provando').addEventListener('click', ev => {
-  const p = ev.target.closest('[data-p]')?.dataset.p, tr = travado(S); if (!p || !tr.length) return;
-  if (prova.id) {   // v274: provando na loja: comprar fica com a peça; devolver volta ao acessório de antes
-    const id = prova.id;
-    if (p === 'compra') pedeCompra(id).then(sim => { if (sim) { vovoFala(umDe(quem().compra)(nomeArt(ITENS.find(i => i.id === id)), seuDe(ITENS.find(i => i.id === id)))); prova.fim(true); } });
-    else prova.fim(false);
-    return;
+const desenhaEtiquetas = () => {
+  etiquetas.querySelectorAll('.etiqueta').forEach(e => e.remove());
+  for (const p of etqPecas) etqBalao.insertAdjacentHTML('beforebegin', `<button class="etiqueta ${p.lado}" data-acc="${p.acc}" aria-label="${ACC_NOME[ACC.indexOf(p.acc)]}: no pedido"><svg class="fio" aria-hidden="true"><path/><circle r="2.5"/></svg><span class="papel">${CAIXA_SVG}</span></button>`);
+  if (!etqPecas.some(p => p.acc === etqBalao.dataset.acc)) etqBalao.hidden = true;
+};
+passosCasa.push(() => {
+  const ver = etqPecas.length && document.body.classList.contains('comodo') && !telas.cobre() && cat?.visible;   // revisão final 2: o gato saiu passeando (invisível): a etiqueta vai junto
+  etiquetas.hidden = !ver; if (!ver) return;
+  if (cat !== etqGato) { etqGato = cat; etqPontos = pontosDaPeca(); }
+  if (!etqPontos) return;
+  const r = canvas.getBoundingClientRect();
+  for (const e of etiquetas.querySelectorAll('.etiqueta')) {
+    const lado = e.classList.contains('cima') ? 'cima' : 'baixo', v = cat.localToWorld(etqPontos[lado].clone()).project(camera), { dx, dy } = ETQ[lado];
+    const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height;
+    e.style.transform = `translate(${x}px,${y}px)`;
+    e.querySelector('.fio path').setAttribute('d', `M0 0Q${dx * .5} ${dy * .2 + 14} ${dx} ${dy}`); e.querySelector('.papel').style.cssText = `left:${dx - 3}px;top:${dy - 15}px`;
+    if (etqBalao.dataset.acc === e.dataset.acc && !etqBalao.hidden) {   // o da peça de cima abre acima do papel (embaixo cobriria a cara); o da de baixo, embaixo
+      const bx = Math.max(8, Math.min(innerWidth - etqBalao.offsetWidth - 8, x + dx - 6)), by = lado === 'cima' ? y + dy - 25 - etqBalao.offsetHeight : y + dy + 25;
+      etqBalao.style.transform = `translate(${bx}px,${Math.max(8, by)}px)`;
+    }
   }
-  if (p === 'compra') pedeCompra(PAGOS[tr[0]]).then(() => sync());
-  else { if (!livreAcc(ACC[S.acc])) S.acc = 0; if (!livreAcc(ACC[S.accB])) S.accB = 0; build(); }
 });
-temItem = id => carteira.tem(id); precoItem = id => ITENS.find(i => i.id === id)?.preco ?? 100; addEventListener('carteira', () => sync()); sync(); avisoPronto = true; avisaTravado();   // v183: trava dos acessórios pagos
+etiquetas.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-tira]'); if (t) { etqBalao.hidden = true; veste.tira(t.dataset.tira); return; }
+  const e = ev.target.closest('.etiqueta'); if (!e) return;
+  const acc = e.dataset.acc, aberto = !etqBalao.hidden && etqBalao.dataset.acc === acc; etqBalao.dataset.acc = acc; etqBalao.hidden = aberto;
+  etqBalao.innerHTML = `<p><b>${ACC_NOME[ACC.indexOf(acc)]}</b><span>R$ ${FAIXAS[faixaDe(acc)].reais} · vai com o seu tosco</span></p><button data-tira="${acc}">tirar</button>`;
+});
+addEventListener('pointerdown', ev => { if (!etqBalao.hidden && !ev.target.closest?.('#etiquetas')) etqBalao.hidden = true; }, true);   // tocar fora fecha o balãozinho
+mostraProvando = tr => {
+  const g = gatoInteiro(), vai = n => n && n !== 'nada' && !livreAcc(n) && podeReais(n), cima = vai(ACC[g.acc]), baixo = vai(ACC[g.accB]), n = cima + baixo;   // em outro cômodo o provador tirou a peça da cena, mas ela segue no pedido
+  pecasPedido.hidden = !n; pecasPedido.innerHTML = (cima ? '<i class="cima">' + CHAPEU_SVG + '</i>' : '') + (baixo ? '<i class="baixo">' + CAMISETA_SVG + '</i>' : '');
+  pedirBt.setAttribute('aria-label', rotuloPedir + (n ? `, com ${n} ${n === 1 ? 'peça' : 'peças'} no pedido` : ''));
+  etqPecas = [ACC[S.acc] && tr.includes(ACC[S.acc]) && podeReais(ACC[S.acc]) && { acc: ACC[S.acc], lado: 'cima' }, ACC[S.accB] && tr.includes(ACC[S.accB]) && podeReais(ACC[S.accB]) && ACC[S.accB] !== ACC[S.acc] && { acc: ACC[S.accB], lado: 'baixo' }].filter(Boolean);
+  desenhaEtiquetas();
+};
+temItem = id => carteira.tem(id); precoItem = id => ITENS.find(i => i.id === id)?.preco ?? 100; addEventListener('carteira', () => sync()); sync(); avisoPronto = true;
+// v302: o gato salvo no aparelho (não o do link) perde a peça da noite que só estava provada: a loja não veste mais peça da noite (a do dia segue, no pedido)
+if (inicioSalvo) { const fora = travado(S).filter(n => !podeReais(n)); if (fora.length) { if (fora.includes(ACC[S.acc])) S.acc = 0; if (fora.includes(ACC[S.accB])) S.accB = 0; build(); } }
+avisaTravado();   // v183: trava dos acessórios pagos
 // v185: a vovó (dona da lojinha) fala por balão: ao abrir (hora e saldo), nas compras, na falta de tampinhas, ao passar o mouse ou tocar num item e ao tocar nela.
 // v293: de dia só ela fala (o pedido do tosco, em reais); de noite quem atende é o guaxinim (GUAXI, abaixo), com as mesmas partes
 const ONDE = it => it.tipo === 'acc' ? 'tá no armário, nos acessórios.' : it.tipo === 'bola' ? 'tá no armário, na aba da bolinha.' : 'vai no hangar da navinha.';   // v288: depois de comprar, onde usar
+const EXPLICOU = 'tosco-vovo-explicou';   // v300: a vovó já explicou que o que se escolhe de dia vai junto com o tosco
 const VOVO = {
   oi() {   // v288: de dia fala do pedido do tosco; v293: sem "boa noite" (a loja de dia é de dia; de noite atende o guaxinim)
     const h = new Date().getHours(), s = h >= 5 && h < 12 ? 'bom dia' : h >= 12 && h < 18 ? 'boa tarde' : 'oi';
-    return umDe([`${s}, querido! prova o que quiser: vai junto no pedido do seu tosco.`, `${s}! chegou coisa nova esta semana. prova, que não custa nada.`]);
+    let ja = true; try { ja = !!localStorage.getItem(EXPLICOU); if (!ja) localStorage.setItem(EXPLICOU, '1'); } catch {}
+    if (!ja) return 'o que você escolher aqui eu mando junto com o seu tosco.';   // v300: na 1ª visita de dia a vovó explica a regra
+    return umDe([`${s}, querido! toca numa peça que eu visto no seu tosco.`, `${s}! chegou coisa nova esta semana.`]);
   },
   compra: [n => `ah, ${n}! ótima escolha.`, (n, seu) => `embrulhei com carinho: ${n} ${seu}.`, n => `hihi, ${n} combina com você.`],
   falta: () => 'ainda não dá, querido. a navinha tá cheia de tampinha, viu?',   // v291: sem número
   prova: ['ficou uma graça!', 'olha só que charme.', 'combinou com você, hein.', 'parece que foi feito pra ele.'], meu: 'esse já é seu, querido.',
-  reais: r => `essa vai junto no pedido do seu tosco: mais R$ ${r}.`,
+  reais: r => `essa vai junto com o seu tosco: mais R$ ${r}.`,
   fora: f => f + '. volta outra semana, querido.', codigo: r => r.ok ? 'hihi, ' + r.texto + '. aproveita, querido!' : r.texto + '. confere as letras, querido.',
   item: { 'nave-disco': 'esse disco veio de muito longe, dizem.', 'nave-caixa': 'feita de papelão, igual à caixa da loja.', 'rastro-fogo': 'cuidado que esquenta, hein!',
     'rastro-estrelas': 'estrelinha atrás da nave... que chique.', 'rastro-coracoes': 'esse é o meu preferido.',
@@ -7728,68 +7787,43 @@ lugar({ id: 'loja', nome: 'Lojinha', rotulo: 'Ir para a lojinha', ordem: 3, fund
     const h = secao && lojaLista.querySelector('#loja-' + secao); lojaLista.scrollTop = h ? h.offsetTop - lojaLista.offsetTop - 4 : 0;
     lojinha.querySelector('.fecha').focus({ preventScroll: true });
   },
-  aoFechar() { prova.fim(true); lojinha.hidden = true; } });   // v288 (Decisão 2 do plano): sair da loja não devolve a peça; ela segue provando, com a plaquinha do quarto
+  aoFechar() { veste.antes = null; lojinha.hidden = true; } });   // v300: sair da loja não tira a peça; ela segue no gato, no pedido
 const abreLojinha = (on, secao) => lugares.vai(on ? 'loja' : 'quarto', { secao });
-// v274: provar. A caixa desce (~0,6 s, enquanto a malha se refaz), a loja vira casa (CASAS.loja) e o lugar passa a desenhar a cena com o gato
-// (lugares.atual.gato, 53-laco). Embaixo ficam a aba da caixa (tocar sobe) e a plaquinha "provando" (comprar · devolver). Sair, Esc, a aba e devolver:
-// prova.fim(false) volta ao acessório de antes; comprou ou saiu da loja (v288): prova.fim(true) fica com ele.
-const lojaL = LUGARES.find(l => l.id === 'loja'), caixaLoja = lojinha.querySelector('.caixa'), lojaTela = lojaFundo.tela;
-// a vovó segue a foto pela câmera do gato: o raio do pixel da foto (câmera parada, base) a ~2,2 × a distância do gato (ela fica atrás do balcão),
-// visto pela câmera de agora (com a paralaxe e o recorte)
-const camFoto = new THREE.PerspectiveCamera();
-lojaFundo.tela = (u, v, k) => {
-  if (!lojaL.gato || !base.vo) return lojaTela(u, v, k);
-  const [W, H] = base.vo; camFoto.fov = camera.fov; camFoto.aspect = W / H; camFoto.near = .1; camFoto.far = 1e5;
-  camFoto.position.copy(base.pos); camFoto.quaternion.copy(base.quat); camFoto.updateProjectionMatrix(); camFoto.updateMatrixWorld();
-  const d = new V3(u / W * 2 - 1, 1 - v / H * 2, .5).unproject(camFoto).sub(base.pos).normalize();
-  const p = base.pos.clone().addScaledVector(d, base.pos.distanceTo(base.piv) * 2.2).project(camera);
-  return [(p.x + 1) / 2 * canvas.clientWidth, (1 - p.y) / 2 * canvas.clientHeight];
-};
-let vovoPar = '';
-passosCasa.push(() => { if (!lojaL.gato) return; const k = par.x.toFixed(3) + par.y.toFixed(3); if (k !== vovoPar) { vovoPar = k; vovo.pos(); guaxinim.pos(); } });   // v276: a paralaxe mexeu: o balão acompanha
-prova.comeca = async id => {
+// v300: vestir. De dia, tocar no cartão põe a peça no lugar dela (cima ou baixo) e ela fica no pedido. v303 (escolha do Gabriel): sem o espelho da v274
+// (a caixa não desce nem o gato aparece na loja): o cartão ganha ✓, a vovó comenta e o gato com a peça se vê em casa
+const lojaL = LUGARES.find(l => l.id === 'loja');
+veste.poe = id => {
   const it = ITENS.find(i => i.id === id); if (!it || it.tipo !== 'acc') return;
-  if (prova.antes) [S.acc, S.accB] = prova.antes; else prova.antes = [S.acc, S.accB];   // trocar de peça provando: parte do acessório de antes
+  if (!veste.antes) veste.antes = [S.acc, S.accB];   // o primeiro toque da visita guarda o de antes
   const i = ACC.indexOf(it.acc); if (ACC_CIMA.includes(it.acc)) S.acc = i; else S.accB = i;
-  if (ladoLoja === 'dia') carteira.provouDeDia(it.acc);   // v288: provada de dia vai em reais no pedido, mesmo depois de sair da vitrine
-  prova.id = id; const vez = ++prova.vez, cel = matchMedia('(max-width: 820px)').matches;
-  if (!lojinha.classList.contains('provando')) caixaLoja.style.setProperty('--desce', Math.max(0, innerHeight - caixaLoja.getBoundingClientRect().top - (cel ? 136 : 62)) + 'px');
-  lojinha.classList.add('provando'); document.body.classList.add('prova-loja'); desenhaLojinha();
-  await build();
-  if (vez !== prova.vez || prova.id !== id) return;
-  lojaL.gato = true; poeCasa(ladoLoja === 'noite' ? 'lojaNoite' : 'loja'); dirty = true; lojinha.classList.add('com-gato');
-  vovoFala(umDe(quem().prova));
+  carteira.provouDeDia(it.acc);   // v288: vestida de dia vai em reais no pedido, mesmo depois de sair da vitrine
+  build(); desenhaLojinha(); vovoFala(umDe(VOVO.prova));
 };
-prova.fim = fica => {
-  if (!prova.antes) return;
-  const a = prova.antes; prova.vez++; prova.id = null; prova.antes = null;
-  lojinha.classList.remove('provando', 'com-gato'); document.body.classList.remove('prova-loja');
-  lojaL.gato = false; poeCasa(LUGARES[0].casa());
-  if (!fica) { [S.acc, S.accB] = a; build(); }
-  if (lugares.atual === lojaL) { lojaFundo.desenha(); desenhaLojinha(); }
+// tirar: o lugar volta ao acessório livre de antes (o guardado no primeiro toque da visita) ou fica sem nada; serve à loja e à etiqueta da peça
+veste.tira = acc => {
+  const a = veste.antes, volta = k => a && livreAcc(ACC[a[k]]) ? a[k] : 0;
+  if (ACC[S.acc] === acc) S.acc = volta(0); if (ACC[S.accB] === acc) S.accB = volta(1);
+  build(); if (lugares.atual === lojaL) desenhaLojinha();
 };
-caixaLoja.addEventListener('click', e => { if (!lojinha.classList.contains('provando')) return; e.stopPropagation(); prova.fim(false); }, true);   // a aba: sobe a caixa
-addEventListener('keydown', e => { if (e.key !== 'Escape' || !prova.antes || telas.alguma()) return; prova.fim(false); e.preventDefault(); e.stopImmediatePropagation(); }, true);
 lojaLista.addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'), card = e.target.closest('[data-item]'), id = card?.dataset.item, it = id && ITENS.find(i => i.id === id); if (!it) return;
-  if (!b) {   // v295: tocar no cartão prova a peça (de novo, devolve); o que não se prova (nave, rastro, roupa da bolinha, o que é seu): quem atende comenta
-    if (it.tipo !== 'acc' || carteira.tem(id)) { vovoComenta(id); return; }
-    if (prova.id === id) prova.fim(false); else prova.comeca(id);
+  if (!b || b.dataset.a === 'selo') {   // v300: de dia, tocar no cartão (ou no preço) veste; de novo, tira. O que não se veste (jogo, o que é seu, tudo de noite): quem atende comenta
+    if (it.tipo !== 'acc' || carteira.tem(id) || ladoLoja === 'noite') { vovoComenta(id); return; }
+    if (noPedido(it.acc)) veste.tira(it.acc); else veste.poe(id);
     return;
   }
-  if (b.dataset.a === 'selo') { if (prova.id !== id) prova.comeca(id); else vovoFala(VOVO.reais(FAIXAS[it.faixa].reais)); return; }   // v288: o selo R$ também prova
   if (b.dataset.a === 'agora') { usaAgora(it); return; }
   if (b.dataset.a === 'falta') { vovoFala(quem().falta()); return; }
   if (b.dataset.a === 'compra') {
     if (!podeTampinhas(id)) { const f = `${nomeArt(it)} não tá na vitrine da noite essa semana`; avisa(f); vovoFala(quem().fora(f)); desenhaLojinha(); return; }   // v296: cartão aberto desde antes da segunda 00:00: a vitrine já trocou
-    if (carteira.compra(id)) { avisa(`${nomeArt(it)} ${seuDe(it)}`); vovoFala(umDe(quem().compra)(nomeArt(it), seuDe(it)) + ' ' + ONDE(it)); if (prova.id === id) prova.fim(true); } }
+    if (carteira.compra(id)) { avisa(`${nomeArt(it)} ${seuDe(it)}`); vovoFala(umDe(quem().compra)(nomeArt(it), seuDe(it)) + ' ' + ONDE(it)); } }
   desenhaLojinha();
 });
 // v288: "usar agora" (o que é seu): o acessório vai para o gato e o armário abre na aba dele; a roupa da bolinha, na aba Bolinha;
 // nave e rastro ficam em uso e a navinha abre com o hangar (v289)
 const vaiArmario = abaId => { abreLojinha(false); document.querySelector(`#abas .aba[data-aba="${abaId}"]`)?.click(); armario(true); };
 const usaAgora = it => {
-  if (it.tipo === 'acc') { if (prova.antes) prova.fim(false); const i = ACC.indexOf(it.acc); if (ACC_CIMA.includes(it.acc)) S.acc = i; else S.accB = i; build(); vaiArmario('acess'); }
+  if (it.tipo === 'acc') { const i = ACC.indexOf(it.acc); if (ACC_CIMA.includes(it.acc)) S.acc = i; else S.accB = i; build(); vaiArmario('acess'); }
   else if (it.tipo === 'bola') { carteira.usa('bola', it.id); vaiArmario('bolinha'); }
   else { carteira.usa(it.tipo, it.id); abreLojinha(false); navinha.abre(); navinha.hangar(true); }   // v289: a navinha abre na tela de início com o hangar
 };
