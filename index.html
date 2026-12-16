@@ -464,6 +464,7 @@ svg.bola-ic{width:62%;height:62%}
 #lojinha .b.preco,#lojaPergunta button.forte{background:#3a2a1e;color:#f3e6cc}
 #lojinha .b.em{border-style:dashed}
 #lojinha .b:disabled,#lojinha .b[aria-disabled=true]{opacity:.45;cursor:default}
+#lojinha .item[class*=" r-"] .b[aria-disabled=true]{opacity:.75}   /* v299 (revisão final): preço sem tampinhas legível sobre a foto escura */
 #lojinha .b small{flex-basis:100%;text-align:center;font:500 11px system-ui,sans-serif;opacity:.85}
 #lojinha .b .moeda{width:26px;height:26px;margin:-6px 0}
 #lojinha .dica{margin:10px 4px 0;font:12px/1.3 system-ui,sans-serif;color:#4a321c}
@@ -525,26 +526,53 @@ body.prova-loja #provando{visibility:visible;z-index:8;bottom:82px}
 #lojinha .item{cursor:pointer}
 #lojinha .info{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;width:100%}
 #lojinha .item.largo .info{flex:1;justify-content:center;gap:12px}
-#lojinha .desenho:has(>img.figura){position:relative}
-#lojinha .desenho>img.figura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
-#lojinha .item[class*=" r-"]{--fundo:#8f9aa6;--borda:#5f6b77;padding:16px 8px 10px;background:var(--fundo);border:3px solid var(--borda);box-shadow:0 3px 0 var(--borda),0 5px 8px rgba(0,0,0,.3);color:#fff}
-#lojinha .item.r-rara{--fundo:#2f7fd6;--borda:#1b5aa3}
-#lojinha .item.r-lendaria{--fundo:#f0a020;--borda:#b86f00}
+/* v297 (pedido do Gabriel, desenho em docs/superpowers/2026-12-16-loja-fotos-noite-design.md): a foto de produto (a peça no tosco, no cômodo) cobre o cartão INTEIRO
+   (sem corpo creme), dentro da borda grossa (4 px) na cor da raridade (comum cinza, rara azul, lendária laranja); o selo da raridade em cima da foto, à esquerda, e o nome e o
+   botão de preço por cima dela, embaixo, num degradê escuro para o texto creme aparecer. Cartão em pé (4:5); a lendária larga (16:9). Sem foto (ou se ela falhar), o desenho
+   de antes sobre um fundo neutro. */
+#lojinha .item[class*=" r-"]{--cor:#8f9aa6;position:relative;display:block;aspect-ratio:4/5;padding:0;overflow:hidden;background:#e9dcc0;border:4px solid var(--cor);color:#f3e6cc;box-shadow:0 3px 0 rgba(90,60,30,.35)}
+#lojinha .item.r-rara{--cor:#2f7fd6}
+#lojinha .item.r-lendaria{--cor:#f0a020}
+#lojinha .item.largo[class*=" r-"]{aspect-ratio:16/9}
 #lojinha .item[class*=" r-"]::before{display:none}
-#lojinha .item[class*=" r-"] .desenho{aspect-ratio:auto;height:168px}
-#lojinha .item.largo[class*=" r-"] .desenho{flex:0 0 42%;height:200px}
-#lojinha .item[class*=" r-"] p{font:700 15px/1.15 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#lojinha .item[class*=" r-"] .desenho{position:absolute;inset:0 0 34% 0;width:auto;aspect-ratio:auto;height:auto;flex:none}
+#lojinha .item[class*=" r-"] .desenho:has(>img.figura){inset:0}
+#lojinha .desenho>img.figura{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#lojinha .item[class*=" r-"] .info{position:absolute;left:0;right:0;bottom:0;z-index:1;width:auto;padding:34px 8px 9px;gap:6px;background:linear-gradient(to top,rgba(20,12,6,.9),rgba(20,12,6,.6) 62%,transparent)}
+#lojinha .item.largo[class*=" r-"] .info{flex:none;justify-content:flex-end;gap:8px;padding-top:48px}
+#lojinha .item[class*=" r-"] p{font:700 15px/1.15 system-ui,sans-serif;color:#f3e6cc;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 #lojinha .item.largo p{font-size:22px}
-#lojinha .item[class*=" r-"] .faixa{z-index:1;top:6px;left:6px;padding:2px 8px 3px;background:var(--borda);color:#fff;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
-#lojinha .item[class*=" r-"] .b{border-color:rgba(20,12,6,.5);background:rgba(20,12,6,.5);color:#fff}
-#lojinha .item[class*=" r-"] .b.em{border-style:solid}
-#lojinha .item.seu{background:#fffaf0}
-#lojinha .item.seu[class*=" r-"]{background:var(--fundo)}
-#lojinha .item.provando{outline-color:#fff}
-#lojinha .item:not([class*=" r-"]).provando{outline-color:#3a2a1e}
-#lojinha .item[class*=" r-"] .carimbo{top:42%;background:rgba(255,250,240,.9)}
+#lojinha .item[class*=" r-"] .faixa{z-index:2;top:8px;left:8px;padding:2px 8px 3px;background:var(--cor);color:#fff;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+#lojinha .item[class*=" r-"] .b{border-color:#f3e6cc;color:#f3e6cc;background:rgba(20,12,6,.35)}
+#lojinha .item[class*=" r-"] .b.reais,#lojinha .item[class*=" r-"] .b.preco{background:#f3e6cc;color:#3a2a1e}
+#lojinha .item.seu{background:#e9dcc0}
+#lojinha .item.provando{outline-color:#f3e6cc}
+#lojinha .item[class*=" r-"] .carimbo{top:36%;z-index:2;background:rgba(255,250,240,.9)}
 #lojinha .troca{margin-right:auto;font:400 20px/1 Bristol,serif;color:#4a321c;white-space:nowrap}
-@media(max-width:820px){#lojinha .item.largo[class*=" r-"] .desenho{height:150px}#lojinha .item[class*=" r-"] .desenho{height:118px}#lojinha .item.largo p{font-size:19px}}
+@media(max-width:820px){#lojinha .item.largo p{font-size:19px}#lojinha .item[class*=" r-"] .info{padding:28px 6px 7px}#lojinha .item[class*=" r-"] .b{min-width:80px;padding:5px 10px}}
+/* v299 (pedido do Gabriel, desenho em docs/superpowers/2026-12-16-loja-fotos-noite-design.md): de noite (#lojinha.noite, v288) a caixa de papelão vira um CAIXOTE de madeira escura:
+   tábuas deitadas (risco escuro a cada 92 px) com veios, moldura mais clara por dentro, quatro pregos nos cantos (pontinhos de degradê); a fita do topo vira uma etiqueta de papel
+   presa por um prego; texto, saldo, "troca em N dias", interruptor e o pé de botões (celular) em creme. Tudo em CSS, sem imagem, sem cor de destaque. De dia nada muda. */
+#lojinha.noite .caixa{--prego:radial-gradient(circle,#b9b2a6 0 1.5px,#6d665d 2.5px,#2a1c12 4px,transparent 5px);
+  background:var(--prego) 11px 11px/10px 10px no-repeat,var(--prego) calc(100% - 11px) 11px/10px 10px no-repeat,var(--prego) 11px calc(100% - 11px)/10px 10px no-repeat,var(--prego) calc(100% - 11px) calc(100% - 11px)/10px 10px no-repeat,
+    repeating-linear-gradient(180deg,rgba(0,0,0,.55) 0 2px,rgba(255,225,180,.05) 2px 4px,transparent 4px 92px),
+    repeating-linear-gradient(90deg,rgba(255,225,180,.035) 0 1px,transparent 1px 6px,rgba(0,0,0,.07) 6px 7px,transparent 7px 13px),
+    repeating-linear-gradient(178deg,rgba(0,0,0,.09) 0 3px,transparent 3px 19px),#33231a;
+  box-shadow:inset 0 0 0 10px rgba(92,62,38,.55),inset 0 0 0 11px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.6);color:#f3e6cc}
+#lojinha.noite .caixa::before{width:132px;height:32px;top:-14px;left:calc(50% - 66px);border-radius:2px;transform:rotate(-2deg);
+  background:radial-gradient(circle at 50% 7px,#b9b2a6 0 1.5px,#6d665d 2.5px,#2a1c12 4px,transparent 5px),repeating-linear-gradient(90deg,rgba(90,60,30,.06) 0 2px,transparent 2px 5px),#eadcbc;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+#lojinha.noite h2,#lojinha.noite h3,#lojinha.noite .saldo,#lojinha.noite .troca{color:#f3e6cc;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#lojinha.noite .dica{color:#d9c9a8}
+#lojinha.noite .lista{scrollbar-color:rgba(243,230,204,.4) transparent}
+#lojinha.noite .toggle-lado{background:repeating-linear-gradient(90deg,rgba(255,225,180,.04) 0 2px,transparent 2px 6px),#1f140d;box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 rgba(243,230,204,.18);color:#f3e6cc}
+#lojinha.noite .toggle-lado .pino{background:#eadcbc;box-shadow:0 2px 3px rgba(0,0,0,.6)}
+#lojinha.noite .toggle-lado .lua{color:#3a2a1e}   /* a lua fica sobre o pino claro */
+#lojinha.noite .fecha{background:rgba(243,230,204,.9)}
+@media(max-width:820px){
+  #lojinha.noite .caixa::after{border-top-color:rgba(243,230,204,.28)}
+  body[data-lugar=loja]:has(#lojinha.noite) .vai-lugar{color:#f3e6cc}
+  body[data-lugar=loja]:has(#lojinha.noite) #vai-loja{background:#f3e6cc;color:#2b1d14}
+}
 /* v236/v237 (pedido do Gabriel): ambiente da casa. Computador: botão no topo (ao lado das moedas) e a escolha embaixo dele. Celular: botão
    dentro do armário, do lado oposto ao dado, e a escolha no lugar da faixa (abas e painel). Cartões grandes com o nome em cima da foto. */
 #ambBtn[aria-expanded=true]{background:var(--claro);color:var(--escuro)}
@@ -1560,7 +1588,8 @@ acessorio({ id: 'coroa',
   onde: 'cima',
   alto: true,
   nave: 'coroa',
-  vitrine: 'Wink', vitrineCor: { peca: 8 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/coroa-a6c6c755.webp, tirada no app privado)
+  vitrine: 'Wink', vitrineCor: { peca: 8 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'quarto',   // v297: o cômodo da foto de produto da loja (img/vitrine/coroa-dia-e3b36caf.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'lendaria', fala: 'coroa é pra quem manda na casa, viu?', noite: 'coroa de verdade. brilha, e eu entendo de brilho.', icone: () => CAB_OREL + '<path fill="#f2c230" d="M7 11V4.6l2.5 2.6L12 3.4l2.5 3.8L17 4.6V11z"/>' + `<path fill="#d9453f" d="${circ(12, 8.2, .9)}"/>` },
   icone: () => CAB_OREL + '<path d="M7 11V4.6l2.5 2.6L12 3.4l2.5 3.8L17 4.6V11z"/>',
   forma: ctx => {
@@ -1670,7 +1699,8 @@ acessorio({ id: 'capa',
   nome: 'capa', artigo: 'a',
   onde: 'baixo',
   alto: true,
-  vitrine: 'Tango', vitrineCor: { corpo: 0, peca: 14, giro: 2.2 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/capa-733d1e41.webp, tirada no app privado)
+  vitrine: 'Tango', vitrineCor: { corpo: 0, peca: 14, giro: 2.2 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'quarto',   // v297: o cômodo da foto de produto da loja (img/vitrine/capa-dia-1339d8c1.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'rara', fala: 'capa de herói, costurei com carinho.', noite: 'capa vermelha... quem veste vira herói do bairro.', icone: () => `<path fill="#b5352f" d="M5.6 9.4 3 22h18L18.4 9.4z"/>` + BUSTO + `<path fill="#f2c230" d="${circ(12, 11.4, 1.4)}"/>` },
   icone: () => `<path d="M5.6 9.4 3 22h18L18.4 9.4z"/>` + `<g ${AP}><path d="${circ(12, 6.6, 4.6)}"/><path d="${circ(12, 17.8, 7, 6.2)}"/></g>` + `<path d="${circ(12, 11.4, 1.4)}"/>`,
   forma: ctx => {
@@ -1792,7 +1822,8 @@ acessorio({ id: 'chifre',
   onde: 'cima',
   alto: true,
   nave: 'chifre',
-  vitrine: 'Tilda', vitrineCor: { peca: 10 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/chifre-d2a78f9a.webp, tirada no app privado)
+  vitrine: 'Tilda', vitrineCor: { peca: 10 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'cozinha',   // v297: o cômodo da foto de produto da loja (img/vitrine/chifre-dia-06e02208.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'lendaria', fala: 'diz que dá sorte, sabia?', noite: 'chifre de unicórnio. dizem que dá sorte, mas eu só acredito em tampinha.', icone: () => CAB_OREL + '<path fill="#f4e3b0" d="M10.2 10.6 12.6 1.2l1.4 9.6z"/><path fill="#d98fb4" d="M11.3 6.6l2.3-1 .3 1.8-2.5.8z"/>' },
   icone: () => CAB_OREL + '<path d="M10.2 10.6 12.6 1.2l1.4 9.6z"/>',
   forma: ctx => {
@@ -1829,7 +1860,8 @@ acessorio({ id: 'bruxa',
   semOrelhas: true,
   alto: true,
   nave: 'bruxa',
-  vitrine: 'Rufus', vitrineCor: { peca: 17 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/bruxa-62c3a5a2.webp, tirada no app privado)
+  vitrine: 'Rufus', vitrineCor: { peca: 17 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'quarto',   // v297: o cômodo da foto de produto da loja (img/vitrine/bruxa-dia-d65e77dc.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'rara', fala: 'cuidado que esse chapéu enfeitiça.', noite: 'chapéu de bruxa. de noite ele fica ainda melhor.', icone: () => CAB_LISA + '<rect fill="#4a3566" x="1.6" y="10.2" width="20.8" height="2.6" rx="1.3"/><path fill="#4a3566" d="M7.4 10.6 11 4c.9-1.8 3-2.8 5.6-2.4-1.6.8-2.6 2-2.8 3.8L16.6 10.6z"/><rect fill="#f2c230" x="8.2" y="8.4" width="7.6" height="1.5"/>' },
   icone: () => CAB_LISA + '<rect x="1.6" y="10.2" width="20.8" height="2.6" rx="1.3"/><path d="M7.4 10.6 11 4c.9-1.8 3-2.8 5.6-2.4-1.6.8-2.6 2-2.8 3.8L16.6 10.6z"/>',
   forma: ctx => {
@@ -1865,7 +1897,8 @@ acessorio({ id: 'viking',
   semOrelhas: true,
   alto: true,
   nave: 'viking',
-  vitrine: 'Bram', vitrineCor: { corpo: 16, peca: 15 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/viking-dab0ef77.webp, tirada no app privado)
+  vitrine: 'Bram', vitrineCor: { corpo: 16, peca: 15 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'cozinha',   // v297: o cômodo da foto de produto da loja (img/vitrine/viking-dia-23df2715.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'rara', fala: 'esse aí já navegou o mar inteiro.', noite: 'já navegou o mar inteiro e ainda tá inteiro. respeito.', icone: () => CAB_LISA + '<path fill="#8b9298" d="M5 12.4a7 7.6 0 0 1 14 0z"/><rect fill="#6d747a" x="4.4" y="10.6" width="15.2" height="2.8" rx="1.4"/><path fill="#f4e3b0" d="M5.6 9.4C2.8 8.8 1.4 6.4 1.8 3.2c.9 2 2.4 3 4.6 3.4zM18.4 9.4c2.8-.6 4.2-3 3.8-6.2-.9 2-2.4 3-4.6 3.4z"/>' },
   icone: () => CAB_LISA + '<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><rect x="4.4" y="10.6" width="15.2" height="2.8" rx="1.4"/><path d="M5.6 9.4C2.8 8.8 1.4 6.4 1.8 3.2c.9 2 2.4 3 4.6 3.4zM18.4 9.4c2.8-.6 4.2-3 3.8-6.2-.9 2-2.4 3-4.6 3.4z"/>',
   forma: formaGorro });
@@ -1938,7 +1971,8 @@ acessorio({ id: 'borboleta',
   nome: 'asas de borboleta', artigo: 'as',
   onde: 'baixo',
   alto: true,
-  vitrine: 'Nibs', vitrineCor: { corpo: 13, peca: 18 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/borboleta-41f25d82.webp, tirada no app privado)
+  vitrine: 'Nibs', vitrineCor: { corpo: 13, peca: 18 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'cozinha',   // v297: o cômodo da foto de produto da loja (img/vitrine/borboleta-dia-ebde892c.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'rara', fala: 'asinha de borboleta, delicada que só.', noite: 'asinha de borboleta... leve, nem pesa no bolso.', icone: () => `<path fill="#e58fb8" d="${circ(5.6, 9, 3.6)}${circ(18.4, 9, 3.6)}"/><path fill="#8fc3e8" d="${circ(6.8, 15.2, 2.5)}${circ(17.2, 15.2, 2.5)}"/>` + BUSTO },
   icone: () => `<path d="${circ(5.6, 9, 3.6)}${circ(18.4, 9, 3.6)}${circ(6.8, 15.2, 2.5)}${circ(17.2, 15.2, 2.5)}"/>` + BUSTO,
   forma: formaAsas });
@@ -1947,7 +1981,8 @@ acessorio({ id: 'anjo',
   nome: 'asas de anjo', artigo: 'as',
   onde: 'baixo',
   alto: true,
-  vitrine: 'Sphynx', vitrineCor: { peca: 16 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/anjo-8eca87a7.webp, tirada no app privado)
+  vitrine: 'Sphynx', vitrineCor: { peca: 16 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'banheiro',   // v297: o cômodo da foto de produto da loja (img/vitrine/anjo-dia-25849e44.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'lendaria', fala: 'um anjinho de verdade, só falta a auréola.', noite: 'anjinho de noite? essa eu quero ver.', icone: () => '<path fill="#fff" stroke="#9aa3ad" stroke-width=".7" d="M8.4 13C4.4 13 1.4 10 1 5.6c2.2 1.4 4.8 1.8 7.6 1.6zM15.6 13c4 0 7-3 7.4-7.4-2.2 1.4-4.8 1.8-7.6 1.6z"/>' + BUSTO },
   icone: () => '<path d="M8.4 13C4.4 13 1.4 10 1 5.6c2.2 1.4 4.8 1.8 7.6 1.6zM15.6 13c4 0 7-3 7.4-7.4-2.2 1.4-4.8 1.8-7.6 1.6z"/>' + BUSTO,
   forma: formaAsas });
@@ -1961,7 +1996,8 @@ acessorio({ id: 'sapo',
   semOrelhas: true,
   alto: true,
   nave: 'gorro',
-  vitrine: 'Mott', vitrineCor: { corpo: 15, peca: 6 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/sapo-a2d15188.webp, tirada no app privado)
+  vitrine: 'Mott', vitrineCor: { corpo: 15, peca: 6 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'banheiro',   // v297: o cômodo da foto de produto da loja (img/vitrine/sapo-dia-b489092e.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'comum', fala: 'essa touca eu mesma tricotei.', noite: 'touca de sapo. dá pra ver o capricho do tricô.', icone: () => CAB_LISA + `<path fill="#6f9f45" d="M5 12.4a7 7.6 0 0 1 14 0z"/>` + (`<path fill="#6f9f45" d="${circ(8.4, 5.6, 2.7)}"/><path fill="#fff" d="${circ(8.4, 5.4, 1.6)}"/><path fill="#2b2118" d="${circ(8.4, 5.6, .75)}"/>`) + (`<path fill="#6f9f45" d="${circ(15.6, 5.6, 2.7)}"/><path fill="#fff" d="${circ(15.6, 5.4, 1.6)}"/><path fill="#2b2118" d="${circ(15.6, 5.6, .75)}"/>`) },
   icone: () => CAB_LISA + `<path d="M5 12.4a7 7.6 0 0 1 14 0z"/><path d="${circ(8.4, 5.6, 2.7)}${circ(15.6, 5.6, 2.7)}"/>`,
   forma: formaGorro });
@@ -1971,7 +2007,8 @@ acessorio({ id: 'boia',
   nome: 'boia de patinho', artigo: 'a',
   onde: 'baixo',
   alto: true,
-  vitrine: 'Lofty', vitrineCor: { peca: 5 },   // v294: o gato preset e as cores da figurinha da loja (img/vitrine/boia-550c2c50.webp, tirada no app privado)
+  vitrine: 'Lofty', vitrineCor: { peca: 5 },   // v294: o gato preset e as cores do modo "variado" das fotos da loja
+  comodo: 'banheiro',   // v297: o cômodo da foto de produto da loja (img/vitrine/boia-dia-451b780d.webp e -noite.webp, tiradas no app privado)
   pago: { faixa: 'comum', fala: 'pro seu gato não afundar, né?', noite: 'boia pra gato que não gosta de água. esperto.', icone: () => BUSTO + `<rect fill="#f2c230" x="2.6" y="15" width="18.8" height="4.6" rx="2.3"/><path fill="#f2c230" d="${circ(12, 12.6, 2.7)}"/><path fill="#e8802a" d="M14.2 12.6l3.4 1.6-3.6.9z"/><path fill="#2b2118" d="${circ(12.9, 11.9, .55)}"/>` },
   icone: () => BUSTO + `<rect x="2.6" y="15" width="18.8" height="4.6" rx="2.3"/><path d="${circ(12, 12.6, 2.7)}"/><path d="M14.2 12.6l3.4 1.6-3.6.9z"/>`,
   forma: ctx => {
@@ -4289,9 +4326,52 @@ const musica = (() => {
       }
     },
   };
-  const LUGARES = { loja: valsa, fliper: chip };   // v203: cada lugar com a sua música (loja da vovó e fliperama)
+  // v298 (pedido do Gabriel; escolha dele entre opções): jazz de madrugada, só na loja de noite (o guaxinim). Bar vazio às 2 da manhã: ré menor,
+  // 66 por minuto, baixo que anda devagar (contrabaixo), piano abafado (poucos acordes, filtro baixo), vassourinha e melodia rala. Forma de ~1,6 min:
+  // 2 compassos de baixo e vassoura, A (8, só o acompanhamento), B (8, melodia rala), C (8, melodia uma oitava acima em partes) e um acorde de fim.
+  // Acordes (um por compasso): Dm7, Em7b5, A7, Dm7, Bbmaj7, Gm7, A7b9, Dm7. [raiz do baixo, voicing do piano, quinta do baixo (em semitons)]
+  const JM = {
+    Dm7: [38, [53, 57, 60, 64], 7], Em7b5: [40, [55, 58, 62, 64], 6], A7: [45, [55, 61, 64, 67], 7], Bbmaj7: [46, [57, 60, 62, 65], 7],
+    Gm7: [43, [58, 62, 65, 67], 7], A7b9: [45, [55, 58, 61, 64], 7],
+  };
+  const CM = 'Dm7 Em7b5 A7 Dm7 Bbmaj7 Gm7 A7b9 Dm7'.split(' '), TERCA = { Dm7: 3, Em7b5: 3, A7: 4, Bbmaj7: 4, Gm7: 3, A7b9: 4 };
+  const MJ = [
+    [[1, 1.5, 77], [3, 1, 76]], [[0, 2, 74], [2.5, 1.5, 76]], [[0, 1, 73], [1.5, .5, 76], [2, 2, 79]], [[0, 3, 77]],
+    [[1, 1, 74], [2, 2, 81]], [[0, 1.5, 79], [2, 1, 77], [3, 1, 74]], [[0, 1, 76], [1, 1, 73], [2, 2, 70]], [[1, 3, 74]],
+  ];
+  const MJ2 = [
+    [[0, 1, 81], [1, 1, 77], [3, 1, 81]], [[1, 1, 79], [2, 1, 82], [3, 1, 79]], [[0, 2, 79], [2, 1, 76], [3, 1, 73]], [[0, 3, 74]],
+    [[0, 1, 81], [1, 1, 77], [2, 2, 74]], [[0, 2, 77], [2.5, .5, 74], [3, 1, 70]], [[0, 1, 76], [1.5, .5, 73], [2, 1, 70], [3, 1, 73]], [[0, 4, 74]],
+  ];
+  const madrugada = {
+    nome: 'madrugada', bpm: 66, compasso: 4, compassos: 27, filtro: 2300, volume: 1.05,   // volume: medido (rms) para soar como a valsa e as lo-fi
+    comeca(g, t) { g.amb = toca(g, 'vinil', 0, t, 0, .0001, { eco: 0, laco: true }); g.amb.v.gain.linearRampToValueAtTime(.035, t + 2); },
+    acaba(g, t) { if (!g.amb) return; g.amb.v.gain.setTargetAtTime(0, t, .5); g.amb.s.stop(t + 3); g.amb = null; },
+    barra(g, i, t0, b, r) {
+      const sec = i < 2 ? 'intro' : i < 10 ? 'A' : i < 18 ? 'B' : i < 26 ? 'C' : 'fim', k = sec === 'intro' ? i * 2 : sec === 'fim' ? 0 : (i - 2) % 8;
+      const nome = CM[k], [raiz, voz, q5] = JM[nome], prox = JM[CM[(k + 1) % 8]][0], s = p => (p % 1 === .5 ? p + .16 : p) * b, o = { eco: .22 };
+      if (sec === 'fim') {   // um acorde comprido, o baixo no ré e a última nota
+        voz.forEach((m, q) => toca(g, 'piano', m, t0 + .05 + q * .04, 6 * b, .14, { ...o, pan: (q - 1.5) * .12 }));
+        toca(g, 'contrabaixo', raiz, t0, 3 * b, .46, { eco: .04 }); toca(g, 'piano', 81, t0 + .5 * b, 5 * b, .1, { ...o, pan: .15, eco: .4 }); return;
+      }
+      // baixo que anda: raiz, terça, quinta e meio tom antes (ou depois) do próximo acorde, o que ficar mais perto
+      const q = raiz + q5 > 50 ? q5 - 12 : q5, ap = [prox - 1, prox + 1].sort((x, y) => Math.abs(x - raiz - q) - Math.abs(y - raiz - q))[0];
+      [[0, 0, .46], [1, TERCA[nome] || 3, .38], [2, q, .4], [3, ap - raiz, .36]].forEach(([p, iv, v]) => toca(g, 'contrabaixo', raiz + iv, t0 + p * b + mexe(r), .95 * b, v, { eco: .04 }));
+      for (let p = 0; p < 4; p++) if (sec !== 'intro' || i === 1) toca(g, 'vassoura', 0, t0 + p * b + mexe(r), 0, p % 2 ? .15 : .09, { pan: -.2, eco: .05 });   // a vassourinha entra no 2º compasso
+      if (sec !== 'intro' && r() < .6) toca(g, 'vassoura', 0, t0 + s(1.5) + mexe(r), 0, .06, { pan: -.15, eco: .05 });   // o "e" do jazz, só às vezes
+      if (sec !== 'intro') {
+        voz.forEach((m, j) => toca(g, 'piano', m, t0 + s(0) + j * .03 + mexe(r), 1.6 * b, .15 * (.9 + .2 * r()), { ...o, pan: (j - 1.5) * .12 }));
+        if (r() < .55) voz.forEach((m, j) => toca(g, 'piano', m, t0 + s(2.5) + j * .03 + mexe(r), .9 * b, .1, { ...o, pan: (j - 1.5) * .12 }));
+      }
+      if (sec === 'B' || sec === 'C') for (const [p, d, m] of (sec === 'B' ? MJ : MJ2)[k]) {
+        if (r() < (sec === 'B' ? .12 : .2)) continue;   // melodia rala: às vezes fica o silêncio
+        toca(g, 'piano', m, t0 + s(p) + mexe(r), d * b, .22, { ...o, pan: .15, eco: .4 });
+      }
+    },
+  };
+  const LUGARES = { loja: valsa, 'loja-noite': madrugada, fliper: chip };   // v203: cada lugar com a sua música (loja da vovó e fliperama); v298: loja de noite
 
-  let g = null, atual = 0, ibar = 0, tBar = 0, rnd = sorte(1), relogio = null, noJogo = false, lugar = null;   // v167: noJogo = a navinha está aberta (a lo-fi fica parada; o som do jogo usa o mesmo áudio); v202/v203: lugar = loja ou fliperama (toca a música dele)
+  let g = null, atual = 0, ibar = 0, tBar = 0, rnd = sorte(1), relogio = null, noJogo = false, lugar = null, pediuMad = false;   // v167: noJogo = a navinha está aberta (a lo-fi fica parada; o som do jogo usa o mesmo áudio); v202/v203: lugar = loja ou fliperama (toca a música dele)
   const faixa = () => lugar ? LUGARES[lugar] : FAIXAS[atual];
   const agenda = () => {   // marca as notas do próximo ~1,2 s (o relógio do som é preciso; o do JavaScript, não)
     while (g && tBar < g.c.currentTime + 1.2) {
@@ -4305,6 +4385,8 @@ const musica = (() => {
   const rampa = (alvo, s) => { const p = g.mestre.gain, t = g.c.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(alvo, t + s); };
   const inicia = manter => {   // v170: manter = continua na mesma música (som recriado ao voltar)
     if (g) return;
+    if (!lugar && !pediuMad && new URLSearchParams(location.search).get('musica') === 'madrugada') lugar = 'loja-noite';   // v298: ?musica=madrugada toca o jazz direto (só para ouvir)
+    pediuMad = true;
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     g = grafo(new C()); if (lugar && LUGARES[lugar].passaAlta) novaVia(g, LUGARES[lugar].passaAlta).disconnect();   // v202: o som começou (ou foi recriado) com a loja aberta
     if (MED) { MED.nota('som novo: ' + g.c.state); const c = g.c; c.addEventListener('statechange', () => MED.nota('estado: ' + c.state)); }
@@ -4399,7 +4481,7 @@ const musica = (() => {
     get lugarAgora() { return lugar; },
     get som() { return g && ligado ? g : null; },   // v147: a navinha toca no mesmo som (passa pelo mestre: som desligado = jogo mudo)
     async _grava(nome, seg = 30, de = 0) {   // só para conferir: grava um trecho fora do tempo real
-      const sr = 44100, c = new OfflineAudioContext(2, sr * seg, sr), gg = grafo(c), F = [...FAIXAS, valsa, chip].find(f => f.nome === nome), b = 60 / F.bpm, r = sorte(1);
+      const sr = 44100, c = new OfflineAudioContext(2, sr * seg, sr), gg = grafo(c), F = [...FAIXAS, valsa, madrugada, chip].find(f => f.nome === nome), b = 60 / F.bpm, r = sorte(1);
       if (F.passaAlta) novaVia(gg, F.passaAlta).disconnect();
       gg.mestre.gain.value = VOL; gg.filtro.frequency.value = F.filtro; gg.faixa.gain.value = F.volume; F.comeca?.(gg, 0);
       for (let t = .05, i = de; t < seg; t += F.compasso * b, i++) F.barra(gg, i % F.compassos, t, b, r);
@@ -7513,9 +7595,10 @@ const marcaLado = () => {
 };
 // v293: a foto do lado de agora (a da noite só baixa quando a loja abre de noite)
 const fotoLoja = () => lojaFundo.usa(ladoLoja === 'noite' ? LOJA_NOITE : LOJA).then(marcaPersonagens);   // o personagem só troca com a foto (nunca o guaxinim na foto de dia)
+const musicaLoja = () => musica.lugar(ladoLoja === 'noite' ? 'loja-noite' : 'loja');   // v298: de noite o jazz de madrugada, de dia a valsa
 const poeLado = l => {
   ladoLoja = l === 'noite' ? 'noite' : 'dia'; try { localStorage.setItem(LADO_LOJA, JSON.stringify(ladoLoja)); } catch {}
-  marcaLado(); if (!lojinha.hidden) { desenhaLojinha(); lojaLista.scrollTop = 0; const l = ladoLoja; fotoLoja().then(() => { if (l === ladoLoja) vovoFala(quem().oi(carteira.moedas)); }); }
+  marcaLado(); if (!lojinha.hidden) musicaLoja(); if (!lojinha.hidden) { desenhaLojinha(); lojaLista.scrollTop = 0; const l = ladoLoja; fotoLoja().then(() => { if (l === ladoLoja) vovoFala(quem().oi(carteira.moedas)); }); }
 };
 marcaLado();
 // v274 (pedido do Gabriel): provar na loja. prova.id = o acessório sendo provado; antes = [S.acc, S.accB] de antes de provar (os métodos vêm mais embaixo)
@@ -7528,14 +7611,25 @@ const botaoItem = it => {
   return falta > 0 ? `<button class="b" data-a="falta" aria-disabled="true">${TAMPINHA_SVG}${it.preco}</button>` : `<button class="b preco" data-a="compra">${TAMPINHA_SVG}${it.preco}</button>`;
 };
 const vitrineAgora = () => vitrine(semanaDe(new Date()), ladoLoja);
-// v294: a figurinha da peça na vitrine (gato preset de ACESSORIOS[acc].vitrine, tirada no app privado: Oficina > Figurinhas da loja). Os caminhos ficam escritos
-// inteiros de propósito: o publicar.js troca cada um pelo nome com sha1 (caminho montado com + não seria trocado). Peça paga nova: acrescentar aqui.
-const FIG_VITRINE = { coroa: 'img/vitrine/coroa-a6c6c755.webp', capa: 'img/vitrine/capa-733d1e41.webp', chifre: 'img/vitrine/chifre-d2a78f9a.webp', bruxa: 'img/vitrine/bruxa-62c3a5a2.webp', viking: 'img/vitrine/viking-dab0ef77.webp', borboleta: 'img/vitrine/borboleta-41f25d82.webp', anjo: 'img/vitrine/anjo-8eca87a7.webp', sapo: 'img/vitrine/sapo-a2d15188.webp', boia: 'img/vitrine/boia-550c2c50.webp' };
-const figuraVitrine = acc => ACESSORIOS[acc]?.vitrine ? FIG_VITRINE[acc] ?? null : null;
+// v297: a foto de produto da peça na vitrine (o tosco vestindo a peça, no cômodo da peça: ACESSORIOS[acc].comodo; de dia a foto do cômodo de dia, de noite a de noite),
+// tirada no app privado (Oficina > Fotos da loja). Os caminhos ficam escritos inteiros de propósito: o publicar.js troca cada um pelo nome com sha1 (caminho montado com +
+// não seria trocado). Peça paga nova: acrescentar aqui (e o comodo no registro).
+const FOTO_VITRINE = {
+  coroa: { dia: 'img/vitrine/coroa-dia-e3b36caf.webp', noite: 'img/vitrine/coroa-noite-385c4a6f.webp' },
+  capa: { dia: 'img/vitrine/capa-dia-1339d8c1.webp', noite: 'img/vitrine/capa-noite-b3187f02.webp' },
+  chifre: { dia: 'img/vitrine/chifre-dia-06e02208.webp', noite: 'img/vitrine/chifre-noite-ce5c1c75.webp' },
+  bruxa: { dia: 'img/vitrine/bruxa-dia-d65e77dc.webp', noite: 'img/vitrine/bruxa-noite-84c7f877.webp' },
+  viking: { dia: 'img/vitrine/viking-dia-23df2715.webp', noite: 'img/vitrine/viking-noite-c5c94d5c.webp' },
+  borboleta: { dia: 'img/vitrine/borboleta-dia-ebde892c.webp', noite: 'img/vitrine/borboleta-noite-fe0f6336.webp' },
+  anjo: { dia: 'img/vitrine/anjo-dia-25849e44.webp', noite: 'img/vitrine/anjo-noite-e8998c7a.webp' },
+  sapo: { dia: 'img/vitrine/sapo-dia-b489092e.webp', noite: 'img/vitrine/sapo-noite-fa4132f1.webp' },
+  boia: { dia: 'img/vitrine/boia-dia-451b780d.webp', noite: 'img/vitrine/boia-noite-3616e9ce.webp' },
+};
+const fotoVitrine = (acc, lado) => ACESSORIOS[acc]?.comodo ? FOTO_VITRINE[acc]?.[lado] ?? null : null;
 // v295: "troca em N dias" no alto da caixa (a vitrine troca na segunda 00:00; trocaEm em 62-carteira)
 const trocaTexto = d => { const n = trocaEm(d); return n === 1 ? 'troca amanhã' : `troca em ${n} dias`; };
 const cartaoLoja = it => {
-  const meu = carteira.tem(it.id), fig = it.tipo === 'acc' ? figuraVitrine(it.acc) : null;   // v295: sem figurinha (ou se ela falhar, abaixo) fica o desenho de antes
+  const meu = carteira.tem(it.id), fig = it.tipo === 'acc' ? fotoVitrine(it.acc, ladoLoja) : null;   // v297: sem foto (ou se ela falhar, abaixo) fica o desenho de antes
   const desenho = fig ? `<img class="figura" src="${fig}" alt="" loading="lazy" decoding="async">` : it.desenho ? it.desenho() : TAMPINHA_GRANDE_SVG;
   return `<div class="item${it.faixa ? ' r-' + it.faixa : ''}${it.faixa === 'lendaria' ? ' largo' : ''}${meu ? ' seu' : ''}${prova.id === it.id ? ' provando' : ''}" data-item="${it.id}">${it.faixa ? `<span class="faixa f-${it.faixa}">${FAIXAS[it.faixa].nome}</span>` : ''}<div class="desenho">${desenho}</div>${meu ? `<span class="carimbo">${seuDe(it)}</span>` : ''}<div class="info"><p>${it.nome}</p>${botaoItem(it)}</div></div>`;
 };
@@ -7629,7 +7723,7 @@ const vovoFala = t => (ladoLoja === 'noite' ? guaxinim : vovo).fala(t);   // v29
 lugar({ id: 'loja', nome: 'Lojinha', rotulo: 'Ir para a lojinha', ordem: 3, fundo: lojaFundo, musica: 'loja',
   icone: '<svg viewBox="0 0 24 24"><path d="M3.5 9.5 5.2 4h13.6l1.7 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v8h14v-8M10 20v-4.5h4V20"/></svg>',
   aoAbrir({ secao }) {
-    desenhaLojinha(); lojinha.hidden = false;
+    musicaLoja(); desenhaLojinha(); lojinha.hidden = false;
     const l = ladoLoja; fotoLoja().then(() => { if (l === ladoLoja && !lojinha.hidden) vovoFala(quem().oi(carteira.moedas)); }); lojaFundo.abre();
     const h = secao && lojaLista.querySelector('#loja-' + secao); lojaLista.scrollTop = h ? h.offsetTop - lojaLista.offsetTop - 4 : 0;
     lojinha.querySelector('.fecha').focus({ preventScroll: true });
