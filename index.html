@@ -580,56 +580,50 @@ body:not(.comodo) :is(#etiquetas,#barra,#abas,#painel,#oficina,#menu){visibility
    dentro do armário, do lado oposto ao dado, e a escolha no lugar da faixa (abas e painel). Cartões grandes com o nome em cima da foto. */
 #ambBtn[aria-expanded=true]{background:var(--claro);color:var(--escuro)}
 body:not(.comodo) #ambBtn,body.so-gato #ambBtn,#ambArm{display:none}   /* v309: a Casa em todo cômodo (quarto, cozinha, banheiro); no celular, pelo armário do quarto ou pelo "usar agora" da loja (aí o botão aceso fecha) */
-#ambientes{position:fixed;z-index:12;top:74px;padding:12px;border-radius:var(--pedra);background:var(--vidro-forte)}
-#ambientes[hidden]{display:none}
-#ambientes .titulo-amb{margin:0 4px 10px;font:400 24px/1 Bristol,serif;color:var(--claro)}
-/* v309: a Casa (maquete prints/v309-maquete-casa-*.jpg): abas em cima, fileiras de ícones, a plaquinha no fim */
-#ambientes{width:min(420px,calc(100vw - 24px))}
-#ambientes .abas{display:flex;gap:14px;margin:0 2px 10px}
-#ambientes .abas button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:rgba(251,245,236,.6);cursor:pointer}
-#ambientes .abas button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#ambientes .abas [aria-selected=true]{background:var(--claro);color:var(--escuro)}
-#ambientes .rot-fila{margin:2px 4px 6px;font:400 21px/1 Bristol,serif;color:var(--claro)}
-#ambientes .fila{display:flex;gap:10px;align-items:center;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;padding:6px}
-#ambientes .casa-op{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:16px;background:#fbf4e4;display:grid;place-items:center;cursor:pointer}
-#ambientes .casa-op .casa-ic{width:44px;height:44px}
-#ambientes .casa-op[aria-pressed=true]{box-shadow:0 0 0 3px var(--escuro),0 0 0 5.5px var(--claro)}
-#ambientes .casa-op:active{transform:scale(.94)}
-.plaquinha{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;padding:0;border:2px dashed rgba(251,244,228,.55);border-radius:16px;background:none;color:var(--claro);cursor:pointer}
+/* v310 (pedido do Gabriel, maquete prints/v310-maquete-*.jpg): a Casa no molde do armário. Computador: abas (#casaAbas) à esquerda e painel à
+   direita, nos lugares do #abas e do #painel; celular: a mesma faixa do armário (188 px), abas em cima, partes e uma fileira de .op. */
+#ambientes{position:fixed;z-index:12;right:18px;top:78px;width:330px;max-height:calc(100svh - 96px);overflow:auto;box-sizing:border-box;padding:0 0 16px;border-radius:30px 24px 34px 26px / 26px 32px 24px 30px;background:var(--vidro-forte)}
+#ambientes[hidden],#casaAbas[hidden]{display:none}
+#ambientes .titulo-amb{margin:0;padding:18px 20px 2px;font:400 30px/1 Bristol,"Segoe Print",cursive;color:var(--claro)}
+#casaAbas{position:fixed;z-index:12;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:30px 26px 32px 24px / 24px 30px 26px 32px;background:var(--vidro);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--linha)}
+#ambientes .partes{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+#ambientes .partes button{min-height:40px;padding:0 15px;border-radius:var(--pedra);background:rgba(251,245,236,.07);border:1px solid var(--linha);font-size:14.5px;font-weight:600;color:var(--apagado);white-space:nowrap;cursor:pointer}
+#ambientes .partes button:hover{color:var(--claro);background:rgba(251,245,236,.14)}
+#ambientes .partes button[aria-pressed=true]{background:var(--claro);color:var(--escuro);border-color:var(--claro)}
+#ambientes .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px 4px}
+#ambientes .casa-op .casa-ic{width:34px;height:34px}
+.plaquinha{position:relative;flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border:1.6px dashed rgba(251,244,228,.5);border-radius:var(--pedra);background:none;color:var(--claro);cursor:pointer}
 .plaquinha svg{grid-area:1/1;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .4s}
 .plaquinha .pl-cor{opacity:0;fill:#e9a3a0;stroke:#e9a3a0}
 body.pl-trilha .plaquinha .pl-loja{opacity:0}body.pl-trilha .plaquinha .pl-cor{opacity:1}
-.plaquinha b{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--claro);color:var(--escuro);font:700 15px/18px system-ui,sans-serif;text-align:center}
+.plaquinha b{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--claro);color:var(--escuro);font:700 14px/18px system-ui,sans-serif;text-align:center}
 .plaquinha:hover{background:rgba(251,245,236,.08)}.plaquinha:active{transform:scale(.94)}
-#ambientes .plaquinha.grande{width:150px;height:94px;border-radius:16px 18px 15px 17px}
-#ambientes .cartoes{display:flex;gap:12px;max-width:min(560px,calc(100vw - 48px));overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
-#ambientes .cartoes::-webkit-scrollbar{display:none}
+#ambientes .cartoes{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px 4px}
 #ambientes .amb{position:relative;flex:none;padding:0;border:0;background:none;color:var(--claro);cursor:pointer}
-#ambientes .mini{position:relative;display:block;width:150px;height:94px;overflow:hidden;border-radius:16px 18px 15px 17px;border:3px solid transparent;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+#ambientes .mini,#ambientes .plaquinha.grande{display:block;width:92px;height:60px;box-sizing:border-box}
+#ambientes .plaquinha.grande{display:grid}
+#ambientes .mini{position:relative;overflow:hidden;border-radius:var(--pedra);border:1px solid var(--linha)}
 #ambientes .mini img{display:block;width:100%;height:100%;object-fit:cover}
-#ambientes .rot{position:absolute;left:12px;bottom:9px;font:400 24px/1 Bristol,serif;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000}
-#ambientes .amb[aria-selected=true] .mini{border-color:var(--claro)}
-#ambientes .amb[aria-selected=true]::after{content:'';position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:var(--claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2321160f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#ambientes .rot{position:absolute;left:8px;bottom:4px;font:400 18px/1 Bristol,serif;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000}
+#ambientes .amb[aria-selected=true] .mini{box-shadow:0 0 0 2px var(--escuro),0 0 0 4px var(--claro)}
 #ambientes .amb:active .mini{transform:scale(.97)}
-#ambientes .fechado img{filter:grayscale(.85) brightness(.55)}
-#ambientes .trava{position:absolute;top:8px;right:10px;display:flex;align-items:center;gap:3px;font:600 15px/1 system-ui,sans-serif;color:var(--claro)}
-#ambientes .trava svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(max-width:820px){
   #barra>#ambBtn{display:none}
   :is(body.armario,body.ambiente):not(.so-gato).comodo #ambArm{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35)}
   #ambArm svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   :is(body.armario,body.ambiente):not(.so-gato).comodo #ambArm[aria-expanded=true]{background:var(--escuro);color:var(--claro);box-shadow:0 0 0 2px var(--claro),0 3px 10px rgba(0,0,0,.35)}
   body.ambiente :is(#abas,#painel){visibility:hidden}
-  body.ambiente{--faixa:calc(296px + env(safe-area-inset-bottom))}   /* v309: a Casa é mais alta que a faixa do armário: os botões de cima sobem junto */
-  #ambientes{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--faixa);overflow-y:auto;padding:12px 0 calc(10px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:0;border-top:1px solid var(--linha)}
-  #ambientes .titulo-amb{margin:0 18px 12px}
-  #ambientes .cartoes{max-width:none;padding:0 18px 6px}
-  #ambientes .mini,#ambientes .plaquinha.grande{width:178px;height:112px}
-  #ambientes .abas{justify-content:space-around;margin:0 10px 10px}
-  #ambientes .abas button{width:46px;height:46px}
-  #ambientes .rot-fila,#ambientes .fila{margin-left:12px;margin-right:12px}
-  #ambientes .rot{font-size:27px}
+  #casaAbas{zoom:var(--ui,1);left:0;right:0;top:auto;bottom:calc(var(--faixa) - 58px);transform:none;flex-direction:row;justify-content:space-between;gap:4px;padding:0 14px;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:13}
+  #casaAbas .aba{width:48px;height:46px}#casaAbas .aba svg{width:24px;height:24px}
+  #ambientes{zoom:var(--ui,1);left:0;right:0;bottom:0;top:auto;width:auto;height:var(--faixa);max-height:none;overflow:hidden;padding:58px 0 0;border-radius:30px 34px 0 0 / 26px 30px 0 0;border:0;border-top:1px solid var(--linha)}
+  #ambientes .titulo-amb{display:none}
+  #ambientes .partes{flex-wrap:nowrap;overflow-x:auto;padding:2px 16px 4px;scrollbar-width:none}
+  #ambientes .fila,#ambientes .cartoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 18px 6px}
+  #ambientes .cartoes{padding-top:8px}
+  #ambientes .mini,#ambientes .plaquinha.grande{width:104px;height:66px}
+  #ambientes .rot{font-size:19px;left:8px;bottom:4px}
 }
+body:not(.comodo) :is(#casaAbas,#ambientes){visibility:hidden}   /* v310: fora dos cômodos (loja, fliperama) a Casa não fica por cima */
 /* v205: pedido pelo WhatsApp: botão "pedir" (vidro, como a barra) e a comanda (bloquinho de pedido de papel branco com picote) */
 #pedirBtn{position:fixed;right:22px;bottom:22px;z-index:4;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:var(--pedra);background:var(--vidro-forte);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--linha);color:var(--claro);font:400 25px/1 Bristol,serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #pedirBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -3180,6 +3174,7 @@ function livre() {   // [esquerda, direita, em cima, embaixo], em px do palco
   if (document.body.dataset.lugar && !document.body.classList.contains('comodo')) return [0, 0, 0, matchMedia('(max-width: 820px)').matches ? 86 : 0];   // v235: num lugar com o gato fora do quarto (cozinha) não há abas nem painel; no celular só os botões dos lugares embaixo (v254: os cômodos, como a cozinha, agora vão pelo caminho do quarto)
   const a = document.getElementById('abas').getBoundingClientRect(), p = document.getElementById('painel').getBoundingClientRect();
   if (matchMedia('(max-width: 820px)').matches) return [0, 0, document.getElementById('barra').getBoundingClientRect().bottom, Math.max(0, innerHeight - document.getElementById(document.body.classList.contains('armario') ? 'fechaArm' : 'armarioBtn').getBoundingClientRect().top + 6)];   // v120: celular com a faixa embaixo; v221: acima da alça do armário aberto, ou dos três botões de baixo (fechado); v220: dado (a fileira e os botões de baixo)
+  if (document.body.classList.contains('ambiente')) { const ca = document.getElementById('casaAbas')?.getBoundingClientRect(), ce = document.getElementById('ambientes').getBoundingClientRect(); return [ca ? ca.right : 0, Math.max(0, innerWidth - ce.left), 0, 0]; }   // v310: a Casa no computador, como o armário
   if (!document.body.classList.contains('armario')) return [0, 0, 0, Math.max(0, innerHeight - document.getElementById('armarioBtn').getBoundingClientRect().top + 6)];   // v243: no computador, abas e painel só montando
   return [a.right, Math.max(0, innerWidth - p.left), 0, 0];
 }
@@ -3213,7 +3208,7 @@ function casaCam() {
   if (z1 === 1) zLonge = Math.min(1, Math.max(.3, alto * H / (Vh * .64 * livreH)));   // zoom em que o recorte vira a foto inteira   // v120: com o gato inteiro, ele ocupa ~64% da altura livre (destaque); antes ficava menor que a metade
   s = Math.min(1, Math.max(Math.min(s, sAlvo), sMin, .6)); Vw *= s; Vh *= s;
   // v121: a foto tem pouco chão embaixo do gato; no celular ela pode acabar atrás da faixa de vidro (borrada, não se vê o fim): assim o gato sobe inteiro, pés acima da faixa
-  const fundoFaixa = !celG && !casaAtual().semFaixa ? Vh * lB / telaH() * .92 : 0;   // v251: na cozinha do celular (gato menor) a foto já vai até embaixo; passar dela mostrava o chão esticado
+  const fundoFaixa = (!celG && !casaAtual().semFaixa) || document.body.classList.contains('armario') ? Vh * lB / telaH() * .92 : 0;   // v310: montando na cozinha ou no banheiro (celular), a foto sobe para trás do painel: a tigela e a caixinha aparecem acima dele   // v251: na cozinha do celular (gato menor) a foto já vai até embaixo; passar dela mostrava o chão esticado
   // v270 (print do Gabriel): cozinha e banheiro (semFaixa) não têm vidro embaixo: a foto vai até o fim da tela, sem a última linha esticada
   const ox = cl(gx - Vw * (.5 + dc), 0, W - Vw), oy = cl(gy - Vh * (.5 + dv), 0, H - Vh + fundoFaixa);
   sala.montar(camera);   // v113: quarto 3D com a foto projetada desta câmera
@@ -6294,8 +6289,8 @@ const avisaCom = (t, rotulo, acao) => {   // v176: recado com um botão, por 5 s
 var armarioEl = document.getElementById('armarioBtn');
 var celular = () => matchMedia('(max-width: 820px)').matches;
 function armario(abre) {
-  if (abre && lugares.atual?.casa && lugares.atual.id !== 'quarto') lugares.vai('quarto');   // v279 (pedido do Daniel): noutro cômodo, o gato volta ao quarto para se trocar
-  if (!abre) abreAmbientes(false);   // v237: fechar o armário fecha a escolha de ambiente (63-ambiente)
+  // v310 (pedido do Gabriel): o armário abre em qualquer cômodo (antes, v279, o gato voltava ao quarto): personaliza vendo as coisas da casa
+  if (!abre || !matchMedia('(max-width: 820px)').matches) abreAmbientes(false);   // v237: fechar o armário fecha a Casa (63-ambiente); v310: no computador o armário fica no lugar dela
   document.body.classList.toggle('armario', abre);
   armarioEl.setAttribute('aria-expanded', abre);
   focar(abre ? focoAtual() : 'todo');   // aberto: a câmera vai à parte da aba (rosto, costas); fechado: o gato inteiro
@@ -7146,13 +7141,18 @@ try {
 // preço); tocar troca na hora; no fim de cada fileira, a plaquinha (38-casa) que leva à loja de noite. Abre na aba do cômodo (cozinha: comida;
 // banheiro: areia). O ambiente continua daqui (AMB_GRATIS, CASAS, ITENS tipo fundo).
 const ambBtn = document.getElementById('ambBtn'), ambArm = document.getElementById('ambArm'), ambEl = document.getElementById('ambientes');
+// v310 (pedido do Gabriel, maquete prints/v310-maquete-*.jpg, sem o zoom): a Casa no molde do armário: abas (.aba, ícones cheios), partes (tigela /
+// bebedouro) e uma fileira de .op; no celular na mesma faixa do armário (188 px), no computador abas à esquerda e painel à direita, como o armário
 const ABAS_CASA = [
-  { id: 'ambiente', nome: 'Ambiente', ic: '<path d="M4 5h16v14H4z"/><path d="M12 5v14M4 12h16"/>' },
-  { id: 'comida', nome: 'Comida', ic: '<path d="M3 11h18l-2.2 7H5.2Z"/><path d="M8 8.5c1-1.5 2.5-1.5 3.5 0M12.5 8.5c1-1.5 2.5-1.5 3.5 0"/>', objs: [['tigela', 'tigela'], ['bebedouro', 'bebedouro']] },
-  { id: 'areia', nome: 'Areia', ic: '<path d="M3 10h18l-1.5 9h-15Z"/><circle cx="9" cy="13.5" r=".6"/><circle cx="14" cy="15" r=".6"/>', objs: [['caixinha', 'caixinha'], ['esponja', 'esponja']] },
-  { id: 'brinquedos', nome: 'Brinquedos', ic: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5c3 2.5 3 8.5 0 11M17.5 6.5c-3 2.5-3 8.5 0 11"/>', objs: [['bola', 'bolinha']] },
+  { id: 'ambiente', nome: 'Ambiente', ic: '<path d="M3 4h18v16H3Z M11 6H5v6h6Z M19 6h-6v6h6Z M11 14H5v4h6Z M19 14h-6v4h6Z" fill-rule="evenodd"/>' },
+  { id: 'comida', nome: 'Comida', ic: '<path d="M2.5 10.5h19l-2.4 8H4.9Z"/><path d="M7.5 9c.8-2 3.2-2 4 0M12.5 9c.8-2 3.2-2 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>', objs: [['tigela', 'Tigela'], ['bebedouro', 'Bebedouro']] },
+  { id: 'areia', nome: 'Areia', ic: '<path d="M2.5 9.5h19l-1.6 10H4.1Z M9 13.4a1 1 0 1 0 0 .1Z M14.5 15a1 1 0 1 0 0 .1Z" fill-rule="evenodd"/>', objs: [['caixinha', 'Caixinha'], ['esponja', 'Esponja']] },
+  { id: 'brinquedos', nome: 'Brinquedos', ic: '<path d="M12 3.5a8.5 8.5 0 1 0 .01 0Z M6.6 6.9c2.6 2.6 2.6 7.6 0 10.2l1.2 1c3-3.2 3-9 0-12.2Z M17.4 6.9c-2.6 2.6-2.6 7.6 0 10.2l-1.2 1c-3-3.2-3-9 0-12.2Z" fill-rule="evenodd"/>', objs: [['bola', 'Bolinha']] },
 ];
 let abaCasa = 'ambiente';
+const parteCasa = {};   // a parte escolhida em cada aba (índice em objs)
+const casaAbasEl = document.createElement('div'); casaAbasEl.id = 'casaAbas'; casaAbasEl.setAttribute('role', 'tablist'); casaAbasEl.hidden = true; document.body.append(casaAbasEl);
+const celCasa = () => matchMedia('(max-width: 820px)').matches;
 const baseDe = o => o + '-base';
 const temDeCasa = o => o === 'bola'   // os que a pessoa tem, a versão de hoje primeiro
   ? BOLA_ROUPAS.filter(r => !r.item || carteira.tem(r.item)).map(r => ({ id: r.item || baseDe('bola'), nome: 'bolinha ' + r.nome, ic: coisas.icone('bola', { id: r.item || baseDe('bola') }) }))
@@ -7160,38 +7160,40 @@ const temDeCasa = o => o === 'bola'   // os que a pessoa tem, a versão de hoje 
     ...CASA_ITENS.filter(i => i.objeto === o && carteira.tem(i.id)).map(i => ({ id: i.id, nome: i.nome, ic: iconeCasa(o, i.cores, i.estampa) }))];
 function desenhaCasa() {
   const agora = ambienteCasa(), aba = ABAS_CASA.find(a => a.id === abaCasa);
-  const abas = '<div class="abas" role="tablist">' + ABAS_CASA.map(a => `<button role="tab" data-aba="${a.id}" aria-selected="${a.id === abaCasa}" title="${a.nome}" aria-label="${a.nome}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg></button>`).join('') + '</div>';
+  casaAbasEl.innerHTML = ABAS_CASA.map(a => `<button class="aba" role="tab" data-aba="${a.id}" aria-selected="${a.id === abaCasa}" title="${a.nome}" aria-label="${a.nome}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg></button>`).join('');
   let corpo;
   if (aba.id === 'ambiente') corpo = '<div class="cartoes">' + ambientes().filter(ambLivre).map(a =>
     `<button class="amb" role="option" data-amb="${a.id}" aria-selected="${a.casa === agora}" aria-label="${a.nome}"><span class="mini"><img alt="" src="${CASAS[a.casa].foto}"></span><span class="rot">${a.nome}</span></button>`).join('') + plaquinha('loja-noite', true) + '</div>';
-  else corpo = aba.objs.map(([o, rot]) => {
-    const em = o === 'bola' ? (carteira.usando('bola') || baseDe('bola')) : coisas.em(o).id;
-    return `<p class="rot-fila">${rot}</p><div class="fila" data-obj="${o}">` + temDeCasa(o).map(it =>
-      `<button class="op casa-op" data-obj="${o}" data-id="${it.id}" aria-pressed="${it.id === em}" title="${it.nome}" aria-label="${it.nome}">${it.ic}</button>`).join('') + plaquinha('loja-noite') + '</div>';
-  }).join('');
-  ambEl.innerHTML = abas + '<div class="casa-corpo">' + corpo + '</div>';
+  else {
+    const p = Math.min(parteCasa[aba.id] || 0, aba.objs.length - 1), [o] = aba.objs[p], em = o === 'bola' ? (carteira.usando('bola') || baseDe('bola')) : coisas.em(o).id;
+    corpo = (aba.objs.length > 1 ? '<div class="partes" role="group">' + aba.objs.map(([, rot], k) => `<button data-parte="${k}" aria-pressed="${k === p}">${rot}</button>`).join('') + '</div>' : '')
+      + `<div class="fila" data-obj="${o}">` + temDeCasa(o).map(it =>
+        `<button class="op casa-op" data-obj="${o}" data-id="${it.id}" aria-pressed="${it.id === em}" title="${it.nome}" aria-label="${it.nome}">${it.ic}</button>`).join('') + plaquinha('loja-noite') + '</div>';
+  }
+  ambEl.innerHTML = `<h2 class="titulo-amb">Casa · ${aba.nome.toLowerCase()}</h2><div class="casa-corpo">` + corpo + '</div>';
 }
 function abreCasa(abre) {
-  if (abre) { const l = lugares.atual?.id; abaCasa = l === 'cozinha' ? 'comida' : l === 'banheiro' ? 'areia' : abaCasa; desenhaCasa(); }
-  ambEl.hidden = !abre; ambBtn.setAttribute('aria-expanded', abre); ambArm.setAttribute('aria-expanded', abre); document.body.classList.toggle('ambiente', abre);
-  if (abre) ambEl.querySelector('.amb[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  if (abre && !matchMedia('(max-width: 820px)').matches) {   // no computador, embaixo do botão (o painel fica à direita)
-    const r = ambBtn.getBoundingClientRect(), w = ambEl.offsetWidth; ambEl.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px'; ambEl.style.top = r.bottom + 10 + 'px';
-  } else ambEl.style.left = ambEl.style.top = '';
+  if (abre) {
+    if (!celCasa() && document.body.classList.contains('armario')) armario(false);   // no computador a Casa fica no lugar do armário
+    const l = lugares.atual?.id; abaCasa = l === 'cozinha' ? 'comida' : l === 'banheiro' ? 'areia' : abaCasa; desenhaCasa();
+  }
+  ambEl.hidden = casaAbasEl.hidden = !abre; ambBtn.setAttribute('aria-expanded', abre); ambArm.setAttribute('aria-expanded', abre); document.body.classList.toggle('ambiente', abre);
+  if (abre) ambEl.querySelector('[aria-selected=true].amb, .casa-op[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (typeof lastSize !== 'undefined' && lastSize && emCasa()) casaCam(); dirty = true;   // v310: o espaço livre mudou (no computador o painel fica à direita, como o do armário)
 }
 const abreAmbientes = abreCasa;
 // v309: "usar agora" na loja: vai ao cômodo da coisa da casa e abre a Casa na aba dela
 const COMODO_DE = { tigela: 'cozinha', bebedouro: 'cozinha', caixinha: 'banheiro', esponja: 'banheiro', bola: 'quarto' };
-function casaNoComodo(objeto) {
-  if (document.body.classList.contains('armario')) armario(false);   // revisão: fora do quarto não se monta o gato (v279)
+function casaNoComodo(objeto) {   // v310: a Casa abre no cômodo, na aba e na parte da coisa (no celular por dentro do armário, que agora abre em qualquer cômodo)
   lugares.vai(COMODO_DE[objeto] || 'quarto');
-  abaCasa = ABAS_CASA.find(a => a.objs?.some(([o]) => o === objeto))?.id || 'ambiente';
-  if (!matchMedia('(max-width: 820px)').matches) setTimeout(() => abreCasa(true), 400);   // revisão: no celular a Casa cobriria a tigela no chão: a coisa nova já aparece no lugar
+  const aba = ABAS_CASA.find(a => a.objs?.some(([o]) => o === objeto)); abaCasa = aba?.id || 'ambiente'; if (aba) parteCasa[aba.id] = aba.objs.findIndex(([o]) => o === objeto);
+  setTimeout(() => { if (celCasa() && !document.body.classList.contains('armario')) armario(true); abreCasa(true); }, 400);
 }   // o nome de antes (testes e o app privado)
 ambBtn.addEventListener('click', () => abreCasa(ambEl.hidden));
 ambArm.addEventListener('click', () => abreCasa(ambEl.hidden));
+casaAbasEl.addEventListener('click', e => { const ab = e.target.closest('[data-aba]'); if (ab) { abaCasa = ab.dataset.aba; desenhaCasa(); } });
 ambEl.addEventListener('click', e => {
-  const ab = e.target.closest('[data-aba]'); if (ab) { abaCasa = ab.dataset.aba; desenhaCasa(); return; }
+  const pt = e.target.closest('[data-parte]'); if (pt) { parteCasa[abaCasa] = +pt.dataset.parte; desenhaCasa(); return; }
   const pl = e.target.closest('.plaquinha');
   if (pl) { abreCasa(false); if (document.body.classList.contains('pl-trilha')) return; poeLado('noite'); abreLojinha(true, 'casa'); return; }   // a trilha liga depois (TRILHA)
   const op = e.target.closest('.casa-op');
@@ -7202,7 +7204,7 @@ ambEl.addEventListener('click', e => {
   lugares.recasa(); desenhaCasa(); dirty = true;
 });
 // no computador, tocar fora fecha; no celular a escolha fica aberta (fecha no mesmo botão, na alça do armário ou no Esc) para girar o gato e comparar
-addEventListener('pointerdown', e => { if (!ambEl.hidden && !matchMedia('(max-width: 820px)').matches && !e.target.closest('#ambientes,#ambBtn,#lojaPergunta')) abreCasa(false); }, true);
+addEventListener('pointerdown', e => { if (!ambEl.hidden && !matchMedia('(max-width: 820px)').matches && !e.target.closest('#ambientes,#casaAbas,#ambBtn,#lojaPergunta')) abreCasa(false); }, true);
 addEventListener('carteira', () => { if (!ambEl.hidden) desenhaCasa(); });
 telas.nova({ id: 'ambientes', el: ambEl, fecha: () => abreCasa(false) });
 /* ---------- v147: navinha (pedido do Gabriel; escolhas dele entre opções): "tosco no espaço", mini videogame de navinha em pixel ----------
