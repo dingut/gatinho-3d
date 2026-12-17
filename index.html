@@ -3381,6 +3381,7 @@ const lugares = {
   vai(id, op = {}) {   // fecha as telas por cima, sai do lugar de agora e entra no outro (no mesmo lugar, só roda o aoAbrir de novo)
     const L = LUGARES.find(l => l.id === id); if (!L) return;
     telas.fechaTodas();
+    if (!L.casa && document.body.classList.contains('armario')) armario(false);   // v311 (print do Gabriel): na loja e no fliperama não se monta: o armário (e a Casa) fecham e o menu de baixo volta
     if (lugares.atual !== L) {
       lugares.atual?.aoFechar?.();
       if (L.casa && id !== 'quarto') provador.sai(); else if (id === 'quarto') provador.volta();
