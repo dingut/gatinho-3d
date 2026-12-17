@@ -143,8 +143,6 @@ body.ocupado .modelando{opacity:1;transition-delay:.25s}
 #oficina{position:fixed;top:78px;right:18px;width:330px;max-width:calc(100vw - 36px);z-index:4;background:var(--vidro-forte);border-radius:26px 22px 28px 20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 #oficina[hidden]{display:none}
 /* v289: o cartão "mais peças na loja" no fim das peças (papelão como a loja, sem preço) */
-#ops .op.mais-loja{width:auto;min-width:76px;max-width:96px;padding:6px 8px;border-radius:4px;border:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 2px,transparent 2px 7px),#c9a273;box-shadow:inset 0 0 0 4px rgba(120,85,45,.25),0 2px 0 rgba(90,60,30,.35);color:#3a2a1e;font:400 17px/1 Bristol,serif;text-align:center}
-#ops .op.mais-loja:hover{background:repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 2px,transparent 2px 7px),#d4ae80}
 #oficina h2{margin:0;font:400 26px/1 Bristol,"Segoe Print",cursive}
 /* v128: botões da Oficina (desde a v123 ficaram sem estilo: claros, de navegador) */
 #oficina .carta{padding:9px 14px;border-radius:var(--pedra);background:rgba(251,245,236,.08);border:1px solid var(--linha);color:var(--claro);font-weight:600;text-align:center;transition:background .15s}
@@ -345,6 +343,9 @@ svg.bola-ic{width:62%;height:62%}
 #jogo .hangar .tjogo{width:48px;height:60px;display:grid;place-items:center;background:#0e0b1c;border-radius:8px}
 #jogo .hangar .tjogo img{height:86%;image-rendering:pixelated}
 #jogo .hangar .carta-h span{text-align:center}
+#jogo .hangar .carta-h.trancada{opacity:.45;cursor:default}   /* v309: prêmio de recorde que falta */
+#jogo .hangar .carta-h.trancada:hover{background:rgba(251,245,236,.08)}
+#jogo .hangar .carta-h.trancada .tjogo{filter:grayscale(1)}
 #jogo .hangar .meio{flex:none;width:1px;background:var(--linha);margin:2px 2px}
 #jogo .hangar p{flex:none;align-self:center;margin:0 6px;max-width:110px;color:rgba(251,245,236,.7);font:12px/1.25 system-ui,sans-serif}
 /* v269 (pedido do Gabriel): o botão de chamar o tosco num cômodo sem ele, no chão onde ele costuma ficar (45-passeio põe left/top) */
@@ -574,35 +575,59 @@ body:not(.comodo) :is(#etiquetas,#barra,#abas,#painel,#oficina,#menu){visibility
   body[data-lugar=loja]:has(#lojinha.noite) .vai-lugar{color:#f3e6cc}
   body[data-lugar=loja]:has(#lojinha.noite) #vai-loja{background:#f3e6cc;color:#2b1d14}
 }
+#lojinha .secao-casa{margin:22px 6px 10px;font:400 30px/1 Bristol,serif;color:#fbf4e4}   /* v309: a seção casa da loja de noite */
 /* v236/v237 (pedido do Gabriel): ambiente da casa. Computador: botão no topo (ao lado das moedas) e a escolha embaixo dele. Celular: botão
    dentro do armário, do lado oposto ao dado, e a escolha no lugar da faixa (abas e painel). Cartões grandes com o nome em cima da foto. */
 #ambBtn[aria-expanded=true]{background:var(--claro);color:var(--escuro)}
-body:not([data-lugar=quarto]) #ambBtn,body.so-gato #ambBtn,#ambArm{display:none}
+body:not(.comodo) #ambBtn,body.so-gato #ambBtn,#ambArm{display:none}   /* v309: a Casa em todo cômodo (quarto, cozinha, banheiro); no celular, pelo armário do quarto ou pelo "usar agora" da loja (aí o botão aceso fecha) */
 #ambientes{position:fixed;z-index:12;top:74px;padding:12px;border-radius:var(--pedra);background:var(--vidro-forte)}
 #ambientes[hidden]{display:none}
 #ambientes .titulo-amb{margin:0 4px 10px;font:400 24px/1 Bristol,serif;color:var(--claro)}
+/* v309: a Casa (maquete prints/v309-maquete-casa-*.jpg): abas em cima, fileiras de ícones, a plaquinha no fim */
+#ambientes{width:min(420px,calc(100vw - 24px))}
+#ambientes .abas{display:flex;gap:14px;margin:0 2px 10px}
+#ambientes .abas button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:rgba(251,245,236,.6);cursor:pointer}
+#ambientes .abas button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ambientes .abas [aria-selected=true]{background:var(--claro);color:var(--escuro)}
+#ambientes .rot-fila{margin:2px 4px 6px;font:400 21px/1 Bristol,serif;color:var(--claro)}
+#ambientes .fila{display:flex;gap:10px;align-items:center;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;padding:6px}
+#ambientes .casa-op{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:16px;background:#fbf4e4;display:grid;place-items:center;cursor:pointer}
+#ambientes .casa-op .casa-ic{width:44px;height:44px}
+#ambientes .casa-op[aria-pressed=true]{box-shadow:0 0 0 3px var(--escuro),0 0 0 5.5px var(--claro)}
+#ambientes .casa-op:active{transform:scale(.94)}
+.plaquinha{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;padding:0;border:2px dashed rgba(251,244,228,.55);border-radius:16px;background:none;color:var(--claro);cursor:pointer}
+.plaquinha svg{grid-area:1/1;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .4s}
+.plaquinha .pl-cor{opacity:0;fill:#e9a3a0;stroke:#e9a3a0}
+body.pl-trilha .plaquinha .pl-loja{opacity:0}body.pl-trilha .plaquinha .pl-cor{opacity:1}
+.plaquinha b{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--claro);color:var(--escuro);font:700 15px/18px system-ui,sans-serif;text-align:center}
+.plaquinha:hover{background:rgba(251,245,236,.08)}.plaquinha:active{transform:scale(.94)}
+#ambientes .plaquinha.grande{width:150px;height:94px;border-radius:16px 18px 15px 17px}
 #ambientes .cartoes{display:flex;gap:12px;max-width:min(560px,calc(100vw - 48px));overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
 #ambientes .cartoes::-webkit-scrollbar{display:none}
 #ambientes .amb{position:relative;flex:none;padding:0;border:0;background:none;color:var(--claro);cursor:pointer}
 #ambientes .mini{position:relative;display:block;width:150px;height:94px;overflow:hidden;border-radius:16px 18px 15px 17px;border:3px solid transparent;box-shadow:0 3px 10px rgba(0,0,0,.4)}
 #ambientes .mini img{display:block;width:100%;height:100%;object-fit:cover}
 #ambientes .rot{position:absolute;left:12px;bottom:9px;font:400 24px/1 Bristol,serif;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000}
-#ambientes [aria-selected=true] .mini{border-color:var(--claro)}
-#ambientes [aria-selected=true]::after{content:'';position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:var(--claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2321160f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#ambientes .amb[aria-selected=true] .mini{border-color:var(--claro)}
+#ambientes .amb[aria-selected=true]::after{content:'';position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:var(--claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2321160f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 #ambientes .amb:active .mini{transform:scale(.97)}
 #ambientes .fechado img{filter:grayscale(.85) brightness(.55)}
 #ambientes .trava{position:absolute;top:8px;right:10px;display:flex;align-items:center;gap:3px;font:600 15px/1 system-ui,sans-serif;color:var(--claro)}
 #ambientes .trava svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(max-width:820px){
   #barra>#ambBtn{display:none}
-  body.armario:not(.so-gato)[data-lugar=quarto] #ambArm{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  :is(body.armario,body.ambiente):not(.so-gato).comodo #ambArm{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(var(--faixa) + 8px);z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:var(--seixo);background:var(--claro);color:var(--escuro);box-shadow:0 3px 10px rgba(0,0,0,.35)}
   #ambArm svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  body.armario:not(.so-gato)[data-lugar=quarto] #ambArm[aria-expanded=true]{background:var(--escuro);color:var(--claro);box-shadow:0 0 0 2px var(--claro),0 3px 10px rgba(0,0,0,.35)}
+  :is(body.armario,body.ambiente):not(.so-gato).comodo #ambArm[aria-expanded=true]{background:var(--escuro);color:var(--claro);box-shadow:0 0 0 2px var(--claro),0 3px 10px rgba(0,0,0,.35)}
   body.ambiente :is(#abas,#painel){visibility:hidden}
-  #ambientes{left:0;right:0;top:auto;bottom:0;height:var(--faixa);padding:16px 0 calc(10px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:0;border-top:1px solid var(--linha)}
+  body.ambiente{--faixa:calc(296px + env(safe-area-inset-bottom))}   /* v309: a Casa é mais alta que a faixa do armário: os botões de cima sobem junto */
+  #ambientes{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--faixa);overflow-y:auto;padding:12px 0 calc(10px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:0;border-top:1px solid var(--linha)}
   #ambientes .titulo-amb{margin:0 18px 12px}
   #ambientes .cartoes{max-width:none;padding:0 18px 6px}
-  #ambientes .mini{width:178px;height:112px}
+  #ambientes .mini,#ambientes .plaquinha.grande{width:178px;height:112px}
+  #ambientes .abas{justify-content:space-around;margin:0 10px 10px}
+  #ambientes .abas button{width:46px;height:46px}
+  #ambientes .rot-fila,#ambientes .fila{margin-left:12px;margin-right:12px}
   #ambientes .rot{font-size:27px}
 }
 /* v205: pedido pelo WhatsApp: botão "pedir" (vidro, como a barra) e a comanda (bloquinho de pedido de papel branco com picote) */
@@ -790,7 +815,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
     <button id="original" class="redondo vidro" title="Voltar ao original (como na foto)" aria-label="Voltar ao original (como na foto)" disabled><svg viewBox="0 0 24 24"><path d="M3.8 4.5v5h5"/><path d="M4.5 14.5a8 8 0 1 0 2-8.2L3.8 9.5"/></svg></button>
     <button id="jogoBtn" class="redondo vidro" title="Jogar: tosco no espaço" aria-label="Jogar: tosco no espaço"><svg class="alav" viewBox="0 0 24 24"><rect x="4" y="16.5" width="16" height="4.5" rx="2"/><path d="M12 16.5V9.5"/><circle cx="12" cy="7" r="3.2" fill="currentColor"/><circle cx="17" cy="18.8" r="1" fill="currentColor" stroke="none"/></svg><svg class="ctrl" viewBox="0 0 24 24"><path d="M7.2 7.5h9.6a4.6 4.6 0 0 1 4.4 3.3l1 3.6a2.9 2.9 0 0 1-5 2.6l-1.6-1.8H8.4l-1.6 1.8a2.9 2.9 0 0 1-5-2.6l1-3.6a4.6 4.6 0 0 1 4.4-3.3z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="15.6" cy="10.6" r=".9" fill="currentColor"/><circle cx="17.6" cy="12.6" r=".9" fill="currentColor"/></svg></button>
     <button id="cadernoBtn" class="redondo vidro" title="Caderno de adesivos" aria-label="Caderno de adesivos"><svg viewBox="0 0 24 24"><path d="M7.5 3.8h10a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2h-10z"/><path d="M4.6 7.4h4.8M4.6 12h4.8M4.6 16.6h4.8"/><path d="M12.6 8.6h4"/></svg><span class="num" hidden></span></button>
-    <button id="ambBtn" class="redondo vidro" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><path d="M3.8 11.2 12 4.2l8.2 7"/><path d="M6 9.6v9.6a1 1 0 0 0 1 1h3.4v-5.6h3.2v5.6H17a1 1 0 0 0 1-1V9.6"/></svg></button>
+    <button id="ambBtn" class="redondo vidro" aria-expanded="false" aria-controls="ambientes" title="Casa: ambiente e coisas da casa" aria-label="Casa: ambiente e coisas da casa"><svg viewBox="0 0 24 24"><path d="M3.8 11.2 12 4.2l8.2 7"/><path d="M6 9.6v9.6a1 1 0 0 0 1 1h3.4v-5.6h3.2v5.6H17a1 1 0 0 0 1-1V9.6"/></svg></button>
     <button id="cofrinho" class="vidro" title="Cofrinho: abrir a lojinha" aria-label="Cofrinho: 0 tampinhas. Abrir a lojinha"><svg class="moeda" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-12 50 50) translate(0 4)"><path d="M14 42L14.3 44.6L15.2 47.2L16.7 49.7L18.8 52L21.4 54.2L24.5 56.1L28.1 57.9L32 59.3L36.2 60.5L40.7 61.3L45.3 61.8L50 62L54.7 61.8L59.3 61.3L63.8 60.5L68 59.3L71.9 57.9L75.5 56.1L78.6 54.2L81.2 52L83.3 49.7L84.8 47.2L85.7 44.6L86 42L87 50.7L86.7 53.4L85.7 56.1L84.2 58.7L82 61.2L79.4 63.5L76.2 65.5L72.5 67.3L68.5 68.9L64.2 70.1L59.6 71L54.8 71.5L50 71.7L45.2 71.5L40.4 71L35.8 70.1L31.5 68.9L27.5 67.3L23.8 65.5L20.6 63.5L18 61.2L15.8 58.7L14.3 56.1L13.3 53.4L13 50.7z" fill="#4d545c" stroke="#2b2f34" stroke-width="2.2" stroke-linejoin="round"/><g stroke="#2b2f34" stroke-width="2.2" stroke-linejoin="round"><path d="M13.5 42.6L14.5 46.7L11.5 61.4Q11 62.3 10.5 56.7z" fill="#a9b1b9"/><path d="M15.1 47.9L17.8 51.7L15.2 67.1Q13.7 68.1 12.2 62.8z" fill="#a9b1b9"/><path d="M19 52.8L23.4 56L21.2 72.1Q18.8 73.4 16.4 68.4z" fill="#a9b1b9"/><path d="M25 56.9L30.8 59.4L29.2 76Q26.1 77.8 23 73.1z" fill="#a9b1b9"/><path d="M32.8 60.1L39.5 61.6L38.6 78.5Q35 80.8 31.3 76.7z" fill="#a9b1b9"/><path d="M41.7 62L48.9 62.5L48.8 79.5Q44.9 82.4 41 78.9z" fill="#a9b1b9"/><path d="M51.1 62.5L58.3 62L59 78.9Q55.1 82.4 51.2 79.5z" fill="#8f98a1"/><path d="M60.5 61.6L67.2 60.1L68.7 76.7Q65 80.8 61.4 78.5z" fill="#8f98a1"/><path d="M69.2 59.4L75 56.9L77 73.1Q73.9 77.8 70.8 76z" fill="#8f98a1"/><path d="M76.6 56L81 52.8L83.6 68.4Q81.2 73.4 78.8 72.1z" fill="#8f98a1"/><path d="M82.2 51.7L84.9 47.9L87.8 62.8Q86.3 68.1 84.8 67.1z" fill="#8f98a1"/><path d="M85.5 46.7L86.5 42.6L89.5 56.7Q89 62.3 88.5 61.4z" fill="#8f98a1"/></g><ellipse cx="50" cy="42" rx="36" ry="20" fill="#bfc6cd" stroke="#2b2f34" stroke-width="2.6"/><ellipse cx="50" cy="43.5" rx="30" ry="16" fill="#b0b8c0"/><path d="M19 40A31 17 0 0 1 54 25" fill="none" stroke="#f4f6f8" stroke-width="3" stroke-linecap="round"/></g></svg><span>0</span></button>
     <button id="sortear" class="redondo vidro" title="Sortear tudo (menos o gato)" aria-label="Sortear tudo (menos o gato)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg></button>
     <button id="oficinaBtn" class="redondo vidro" aria-pressed="false" aria-controls="oficina" title="Código do gato" aria-label="Oficina: código do gato"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></svg></button>
@@ -799,7 +824,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
     <button id="sogato" class="redondo vidro" aria-pressed="false" title="Esconder tudo e deixar só o gato (Esc volta)" aria-label="Só o gato"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
   </header>
   <p id="recado" class="recado" role="status"></p>
-  <div id="ambientes" class="vidro" role="listbox" aria-label="Ambientes da casa" hidden></div>
+  <div id="ambientes" class="vidro" role="region" aria-label="Casa" hidden></div>
   
   <button id="pedirBtn" title="Pedir o gato impresso e pintado" aria-label="Pedir o gato impresso e pintado, pelo WhatsApp"><svg class="caixa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 4l8.5 4v8.8L12 21l-8.5-4.2z"/><path d="M3.5 8 12 12.2 20.5 8M12 12.2V21"/><path d="M7.6 6 16.2 10.2v3.2"/></svg><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.3 16A8.2 8.2 0 1 1 8.4 19z"/><path d="M9 8.6c.2-.5.6-.6 1-.6.3 0 .5.4.7 1l.3.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6.8.3c.6.2 1 .4 1 .7 0 .5-.2.9-.7 1.1-1.6.7-5.6-2.3-5.5-5.7z"/></svg><span class="pal">pedir</span><span class="pecas" hidden></span></button>
   <section id="comanda" hidden><div class="bloco" role="dialog" aria-modal="true" aria-labelledby="comandaTit">
@@ -831,7 +856,7 @@ body.so-gato #pedirBtn,body:not(.comodo) #pedirBtn,body:has(#caderno:not([hidden
     <div id="ops"></div>
   </aside>
   <button id="armarioBtn" class="redondo" aria-expanded="false" title="Armário: montar o gato" aria-label="Armário: montar o gato"><svg viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="16.6" rx="2"/><path d="M12 2.8v16.6M7 19.4v1.8M17 19.4v1.8"/><circle cx="10.1" cy="11.2" r=".9" fill="currentColor"/><circle cx="13.9" cy="11.2" r=".9" fill="currentColor"/></svg></button>
-  <button id="ambArm" aria-expanded="false" aria-controls="ambientes" title="Trocar o ambiente da casa" aria-label="Trocar o ambiente da casa"><svg viewBox="0 0 24 24"><path d="M3.8 11.2 12 4.2l8.2 7"/><path d="M6 9.6v9.6a1 1 0 0 0 1 1h3.4v-5.6h3.2v5.6H17a1 1 0 0 0 1-1V9.6"/></svg></button>
+  <button id="ambArm" aria-expanded="false" aria-controls="ambientes" title="Casa: ambiente e coisas da casa" aria-label="Casa: ambiente e coisas da casa"><svg viewBox="0 0 24 24"><path d="M3.8 11.2 12 4.2l8.2 7"/><path d="M6 9.6v9.6a1 1 0 0 0 1 1h3.4v-5.6h3.2v5.6H17a1 1 0 0 0 1-1V9.6"/></svg></button>
   <button id="fechaArm" title="Fechar o armário" aria-label="Fechar o armário"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
   <section id="oficina" class="vidro" hidden>
     <h2>Oficina</h2>
@@ -3574,11 +3599,15 @@ const comer = (() => {
     return d < 1 ? d + .04 * hammer(x, y, z, 1.1) : d;
   };
   const peixe = (x, y) => { const u = x, v = y - 2.9; if ((u / 2.4) ** 2 + (v / 1.25) ** 2 < 1) return Math.hypot(u + 1.1, v - .25) < .38 ? 'o' : 'p'; if (u > 2 && u < 3.6 && Math.abs(v) < (u - 2) * .85) return 'p'; return null; };
-  const fazTigela = geo => massa(pinta(geo, (x, y, z, c) => {
-    c.copy(CREME); if (y > TG.H - 1.3 || (z < -6.5 && y > TG.H)) c.copy(AZUL);
-    if (z < -6.5 && y > TG.H + .6 && Math.abs(Math.abs(x) - 5) < .7 && z > -8.2) c.copy(ROSA);   // dentro da orelha
-    const p = z > 5 && y < TG.H - 1.5 && peixe(x, y); if (p) c.copy(p === 'o' ? CREME : AZUL);
-  }), .5);
+  // v309: as cores saem da coisa da casa em uso (38-casa: base, borda, detalhe, estampa); trocar só repinta (repinta, abaixo), a malha fica
+  const pintaTigela = geo => { const it = coisas.em('tigela'), K = it.cores, cb = C(K.base), co = C(K.borda), cd = C(K.detalhe), ce = it.estampa && C(K.estampa), est = it.estampa && ESTAMPAS[it.estampa];
+    return pinta(geo, (x, y, z, c) => {
+      c.copy(cb); if (est && est(x, y, z)) c.copy(ce);
+      if (y > TG.H - 1.3 || (z < -6.5 && y > TG.H)) c.copy(co);
+      if (z < -6.5 && y > TG.H + .6 && Math.abs(Math.abs(x) - 5) < .7 && z > -8.2) c.copy(cd);   // dentro da orelha
+      const p = z > 5 && y < TG.H - 1.5 && peixe(x, y); if (p) c.copy(p === 'o' ? cb : co);
+    }); };
+  const fazTigela = geo => massa(pintaTigela(geo), .5);
   // ração: grãos (bolinhas achatadas) num montinho; a base fica no fundo da tigela e o alto passa da borda
   const GRAOS = (() => { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, out = [];
     for (let i = 0; i < 70; i++) { const a = rnd() * 6.283, q = Math.sqrt(rnd()) * 7.2, alto = 3.4 * (1 - (q / 7.4) ** 2); out.push([Math.cos(a) * q, TG.H - .6 + alto * rnd() ** .5, Math.sin(a) * q, rnd()]); } return out; })();
@@ -3595,10 +3624,13 @@ const comer = (() => {
     d = smin(d, smax(smax(rev(x, z) - 2.6, -y, .5), y - BB.H - 1.2, .6), .8);   // colar do gargalo
     return d < 1 ? d + .04 * hammer(x, y, z, 1.1) : d;
   };
-  const fazPrato = geo => massa(pinta(geo, (x, y, z, c) => {
-    c.copy(AZUL); if (y > BB.H - .9 && rev(x, z) > 3.4) c.copy(CREME);
-    if (z > 5 && y < BB.H - 1) { const u = x, v = y - 1.6; if ((u / .85) ** 2 + ((v + .2) / .8) ** 2 < 1 || (Math.abs(u) < .85 * (1.4 - v) / 1.4 && v > 0 && v < 1.4)) c.copy(BRANCO); }   // gotinha branca
-  }), .45);
+  const pintaPrato = geo => { const it = coisas.em('bebedouro'), K = it.cores, cb = C(K.base), co = C(K.borda), cd = C(K.detalhe), ce = it.estampa && C(K.estampa), est = it.estampa && ESTAMPAS[it.estampa];
+    return pinta(geo, (x, y, z, c) => {
+      c.copy(cb); if (est && est(x * 1.6, y * 2.2, z * 1.6)) c.copy(ce);   // o prato é baixo: a estampa um pouco menor
+      if (y > BB.H - .9 && rev(x, z) > 3.4) c.copy(co);
+      if (z > 5 && y < BB.H - 1) { const u = x, v = y - 1.6; if ((u / .85) ** 2 + ((v + .2) / .8) ** 2 < 1 || (Math.abs(u) < .85 * (1.4 - v) / 1.4 && v > 0 && v < 1.4)) c.copy(cd); }   // gotinha
+    }); };
+  const fazPrato = geo => massa(pintaPrato(geo), .45);
   const ombro = BB.gy + 3.4, topo = ombro + BB.gc;
   const garrafa = new THREE.Mesh(new THREE.LatheGeometry([[0, BB.gy], [1.5, BB.gy], [1.5, BB.gy + 2.2], [BB.gr, ombro], [BB.gr, topo - 1.8], [BB.gr - 1.2, topo - .2], [0, topo]].map(([r, y]) => new THREE.Vector2(r, y)), 28),
     new THREE.MeshStandardMaterial({ color: 0xe6f4ff, transparent: true, opacity: .2, roughness: .08, metalness: 0, depthWrite: false }));
@@ -3616,12 +3648,18 @@ const comer = (() => {
     meshLonge(racao, { TG, GRAOS }, { min: { x: -9, y: 0, z: -9 }, max: { x: 9, y: 11, z: 9 } }, .2),
     meshLonge(prato, { rev, BB }, { min: { x: -10, y: -1, z: -10 }, max: { x: 10, y: 6, z: 10 } }, .22),
   ]).then(([gt, gr, gp]) => {   // (com trabalhador a fila nem é usada)
-    const r = fazRacao(gr); pecas.comida.cheio = r; pecas.comida.g.add(fazTigela(gt), r);
-    pecas.agua.g.add(fazPrato(gp), gargalo, agua, garrafa);
+    const r = fazRacao(gr); pecas.comida.cheio = r; pecas.comida.g.add(fazTigela(gt), r); pecas.comida.geo = gt;
+    pecas.agua.g.add(fazPrato(gp), gargalo, agua, garrafa); pecas.agua.geo = gp;
     for (const p of Object.values(pecas)) { p.g.traverse(o => { o.userData.k = p.k; }); g.add(p.g); }
-    feito = true; arruma();
+    feito = true; pintados = coisas.em('tigela').id + '|' + coisas.em('bebedouro').id; arruma();
   }));
   setTimeout(faz, 2500);
+  // v309: a coisa da casa mudou (Casa, compra, outra aba): repinta tigela e bebedouro se mudou o escolhido
+  let pintados = '';
+  const repinta = () => { if (!feito) return; const q = coisas.em('tigela').id + '|' + coisas.em('bebedouro').id; if (q === pintados) return; pintados = q;
+    pintaTigela(pecas.comida.geo); pintaPrato(pecas.agua.geo); dirty = true; };
+  addEventListener('carteira', repinta);
+  const corMedia = geo => { const a = geo.attributes.color.array; let r = 0, g = 0, b = 0; for (let i = 0; i < a.length; i += 3) { r += a[i]; g += a[i + 1]; b += a[i + 2]; } const n = a.length / 3; return [r, g, b].map(v => (v / n).toFixed(4)).join(','); };
   function arruma() {   // casaCam chama (o gato mudou de tamanho, ou a tigela mudou)
     if (!lastSize || (CASAS[casaNome].comodo || casaNome) !== 'cozinha') return;
     if (!feito) { faz(); rodaFila(true); return; }
@@ -3751,6 +3789,8 @@ const comer = (() => {
     mostra() { arruma(); },
     esconde() { aperto = null; canvas.style.cursor = ''; },
     nivel, resta, velha, dar, toca, acha, ponto, precisa, giro: k => pecas[k].g.rotation.z, get st() { return st; },
+    grupo: k => pecas[k].g, repinta,
+    malha: k => pecas[k].geo || null, corEm: k => pecas[k].geo ? corMedia(pecas[k].geo) : null,   // v309: para os testes (a malha não muda; a cor média muda)
   };
 })();
 /* ---------- v255 (fase A do roteiro, pedido do Daniel): o banheiro, com o gato. Entra pela roda de cômodos (55-roda), depois da cozinha. Foto, câmera e luz: CASAS.banheiro (31-casas).
@@ -3826,29 +3866,42 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     for (let i = 0; i < P.length; i += 3) { f(P[i], P[i + 1], P[i + 2], c); cor.set([c.r, c.g, c.b], i); } geo.setAttribute('color', new THREE.BufferAttribute(cor, 3)); return geo; };
   const massa = (geo, rough = .6) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough, metalness: 0 })); m.castShadow = m.receiveShadow = true; return m; };
   const pinga = (x, y, z) => Math.abs(Math.sin(x * 7.3 + z * 5.1) * Math.sin(z * 6.7 - y * 3.9));   // pontinhos da areia
-  const fazCaixa = geo => massa(pinta(geo, (x, y, z, c) => {
-    const dentro = rr(x, z, CX.L - 1.3 + y * .15, CX.P - 1.3 + y * .15, 2.6) < .3 && y < CX.areia + .9;
-    if (dentro) { c.copy(AREIA).multiplyScalar(pinga(x, y, z) > .93 ? .72 : .95 + .1 * pinga(x * 2, y, z)); return; }
-    c.copy(y > CX.H - 1.2 ? CREME : VERDE);
-  }), .7);
+  // v309: as cores saem da coisa da casa em uso (38-casa); trocar só repinta (repinta, abaixo)
+  const usa = o => { const it = coisas.em(o), K = it.cores; return { cb: C(K.base), co: C(K.borda), cd: C(K.detalhe), ce: it.estampa && C(K.estampa), est: it.estampa && ESTAMPAS[it.estampa] }; };
+  const pintaCaixa = geo => { const { cb, co, ce, est } = usa('caixinha');
+    return pinta(geo, (x, y, z, c) => {
+      const dentro = rr(x, z, CX.L - 1.3 + y * .15, CX.P - 1.3 + y * .15, 2.6) < .3 && y < CX.areia + .9;
+      if (dentro) { c.copy(AREIA).multiplyScalar(pinga(x, y, z) > .93 ? .72 : .95 + .1 * pinga(x * 2, y, z)); return; }
+      if (y > CX.H - 1.2) { c.copy(co); return; }
+      c.copy(est && est(x, y, z) ? ce : cb);
+    }); };
+  const fazCaixa = geo => massa(pintaCaixa(geo), .7);
   const torrao = (x, y, z) => { const d = sdEll(x, y, z, 2.2, 1.5, 2); return d < 1 ? d + .18 * hammer(x, y, z, .55) : d; };
   const fazTorrao = geo => pinta(geo, (x, y, z, c) => { c.copy(TORRAO).multiplyScalar(pinga(x, y, z) > .9 ? .75 : .92 + .12 * pinga(x * 3, y, z)); });
   // v307: a esponja do chão (massinha: metade de baixo amarela com furinhos, a de cima verde), deitada à esquerda do gato
   const ES = { L: 6.5, P: 4.2, H: 5, verde: 3.3 };
   const esponjaF = (x, y, z) => { const d = smax(smax(rr(x, z, ES.L, ES.P, 1.8), -y, 1), y - ES.H, 1); return d < 1 ? d + .05 * hammer(x, y, z, .9) : d; };
-  const fazEsponja = geo => massa(pinta(geo, (x, y, z, c) => {
-    if (y > ES.verde) { c.set(0x6aa86a); return; }
-    c.set(0xf2c84b); if (pinga(x * .6, y * .6, z * .6) > .9) c.set(0xd6a42c);
-  }), .8);
+  const pintaEsponja = geo => { const { cb, co, cd, ce, est } = usa('esponja');
+    return pinta(geo, (x, y, z, c) => {
+      if (y > ES.verde) { c.copy(co); return; }
+      c.copy(est && est(x, y * .9, z) ? ce : cb); if (pinga(x * .6, y * .6, z * .6) > .9) c.copy(cd);
+    }); };
+  const fazEsponja = geo => massa(pintaEsponja(geo), .8);
   const VAGAS = [[-5.5, -2.2, .4], [4.8, 2.4, 2.1], [-1.2, 3.1, 4.4], [6.2, -3, 1.2]];   // x, z, giro de cada lugar na areia
   const torroes = [], peca = new THREE.Group(); peca.rotation.y = -.35; g.add(peca);
-  let feito = false, fazendo = null;
+  let feito = false, fazendo = null, pintados = '';
+  const geos = {};
+  const repinta = () => { if (!feito) return; const q = coisas.em('caixinha').id + '|' + coisas.em('esponja').id; if (q === pintados) return; pintados = q;
+    pintaCaixa(geos.caixa); pintaEsponja(geos.esponja); dirty = true; };
+  addEventListener('carteira', repinta);
+  const corMedia = geo => { const a = geo.attributes.color.array; let r = 0, g = 0, b = 0; for (let i = 0; i < a.length; i += 3) { r += a[i]; g += a[i + 1]; b += a[i + 2]; } const n = a.length / 3; return [r, g, b].map(v => (v / n).toFixed(4)).join(','); };
   const faz = () => fazendo || (fazendo = Promise.all([   // v269: num trabalhador, logo depois que a página abre (meshLonge, 35-cozinha)
     meshLonge(caixa, { CX, rr }, { min: { x: -14, y: -1, z: -10 }, max: { x: 14, y: 7, z: 10 } }, .22),
     meshLonge(torrao, {}, { min: { x: -3.4, y: -2.8, z: -3.2 }, max: { x: 3.4, y: 2.8, z: 3.2 } }, .14),
     meshLonge(esponjaF, { ES, rr }, { min: { x: -8, y: -1, z: -6 }, max: { x: 8, y: 7, z: 6 } }, .2),
   ]).then(([gc, gt, ge]) => {
-    peca.add(fazCaixa(gc)); const me = fazEsponja(ge); me.rotation.y = .45; gs.add(me);
+    peca.add(fazCaixa(gc)); const me = fazEsponja(ge); me.rotation.y = .45; gs.add(me); geos.caixa = gc; geos.esponja = ge;
+    pintados = coisas.em('caixinha').id + '|' + coisas.em('esponja').id;
     const geo = fazTorrao(gt), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 });
     for (const [x, z, a] of VAGAS) { const m = new THREE.Mesh(geo, mat); m.position.set(x, CX.areia + 1, z); m.rotation.y = a; m.castShadow = true; torroes.push(m); peca.add(m); }
     feito = true; arruma();
@@ -3979,6 +4032,8 @@ float sujVN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
     mostra() { atualiza(); },
     esconde() { pegaEsponja(false); canvas.style.cursor = ''; brilho.hidden = true; },
     sujo, bolinhas, pontoTorrao, pontoEsponja, retGato, U, naMao: () => esponja.on, brilha: () => !brilho.hidden, get st() { return st; },
+    grupo: k => k === 'caixa' ? peca : gs, repinta,
+    malha: k => geos[k] || null, corEm: k => geos[k] ? corMedia(geos[k]) : null,   // v309: para os testes
   };
 })();
 /* ---------- v258 (pedido do Daniel; desenho em docs/arquivo/specs/2026-12-11-brincar-felicidade-design.md): a felicidade do gato ----------
@@ -4071,6 +4126,93 @@ const PENSA = Object.fromEntries(Object.entries({
     else if (v < .3) vivo.suspira();
   }, 3e4);
 })();
+/* ---------- v309: as coisas da casa (desenho em docs/arquivo/specs/2026-12-17-casa-design.md). "Armário é o gato, Casa é a casa."
+   Um registro só: itemCasa({ id, objeto, nome, faixa, onde, cores, estampa }) põe o item em ITENS (62-carteira) com tipo = o objeto, então
+   carteira.usa(objeto, id) e carteira.usando(objeto) guardam o escolhido (tosco-usando) sem nada novo. A versão de hoje de cada objeto é a grátis
+   (<objeto>-base, fora de ITENS). Comum = só a cor; rara = estampa (ESTAMPAS) ou detalhe; lendária = forma nova (entram depois, uma por objeto).
+   onde: 'loja' (vitrine de noite, em tampinhas, pela raridade) ou 'trilha' (prêmio da trilha de cuidado: sem preço, fora da vitrine).
+   Cores { base, borda, detalhe, estampa } em 0xRRGGBB: quem pinta (35-cozinha, 36-banheiro) diz onde vai cada uma; o ícone da Casa sai de um molde
+   por objeto (iconeCasa), recolorido. Coisa de casa nova: uma linha itemCasa no fim da lista daqui. ---------- */
+const CASA_OBJETOS = ['tigela', 'bebedouro', 'caixinha', 'esponja', 'bola'];
+const CASA_BASE = {   // as cores de hoje (v277 tigela e bebedouro, v278 caixinha, v307 esponja)
+  tigela: { base: 0xe8d6b5, borda: 0x41598c, detalhe: 0xe3a0a0 },
+  bebedouro: { base: 0x41598c, borda: 0xe8d6b5, detalhe: 0xf6efe6 },
+  caixinha: { base: 0x78b3a4, borda: 0xeadcc0, detalhe: 0xdcc69c },
+  esponja: { base: 0xf2c84b, borda: 0x6aa86a, detalhe: 0xd6a42c },
+};
+const frc = v => v - Math.floor(v);
+const ESTAMPAS = {   // (x, y, z) no espaço do objeto (unidades da massinha: a tigela tem raio 10): true = pinta com cores.estampa
+  listras: (x, y) => frc(y / 1.6) < .5,
+  bolinhas: (x, y, z) => { const u = frc((x + z * .5) / 3) - .5, v = frc(y / 2.4) - .5; return u * u + v * v < .07; },
+  xadrez: (x, y, z) => (Math.floor(x / 2.6) + Math.floor(y / 2.6) + Math.floor(z / 2.6)) % 2 === 0,
+};
+const CASA_ITENS = [];
+function itemCasa({ id, objeto, nome, faixa, onde = 'loja', cores = null, estampa = null }) {
+  CASA_ITENS.push({ id, objeto, nome, faixa, onde, cores, estampa });
+}
+const hexCor = n => '#' + n.toString(16).padStart(6, '0');
+let iconeN = 0;
+function iconeCasa(objeto, cores, estampa) {   // svg 24×24 do molde do objeto, nas cores do item
+  const c = { ...CASA_BASE[objeto], ...cores }, b = hexCor(c.base), o = hexCor(c.borda), d = hexCor(c.detalhe), id = 'ec' + ++iconeN;
+  const pad = estampa ? `<defs><pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse">${
+    estampa === 'listras' ? `<rect width="4" height="2" fill="${hexCor(c.estampa)}"/>` : estampa === 'bolinhas' ? `<circle cx="2" cy="2" r=".9" fill="${hexCor(c.estampa)}"/>`
+      : `<rect width="2" height="2" fill="${hexCor(c.estampa)}"/><rect x="2" y="2" width="2" height="2" fill="${hexCor(c.estampa)}"/>`}</pattern></defs>` : '';
+  const sobre = (forma) => estampa ? forma.replace(/fill="[^"]*"/, `fill="url(#${id})"`) : '';
+  const corpo = {
+    tigela: (() => { const f = `<path d="M3.5 10.5h17l-1.9 8.3H5.4Z" fill="${b}"/>`;
+      return f + sobre(f) + `<path d="M6.6 10.4 7.6 6l2 4.4M14.4 10.4 16.4 6l1 4.4" fill="${o}"/><path d="M15.9 7.9l.5-1.1.3 1.3" fill="${d}"/><rect x="2.8" y="9.4" width="18.4" height="2.2" rx="1.1" fill="${o}"/><path d="M9.2 15c1.6-1.5 3.9-1.5 4.8 0-.9 1.5-3.2 1.5-4.8 0Zm4.8 0 1.9-1.4v2.8Z" fill="${o}"/>`; })(),
+    bebedouro: (() => { const f = `<path d="M2.5 15.2h19l-1.5 4.3H4Z" fill="${b}"/>`;
+      return `<path d="M9.4 15.3V12h5.2v3.3" fill="#d9ecf7" opacity=".8"/><path d="M8 12h8V4.6a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2Z" fill="#cfe6f4" opacity=".75"/><path d="M8 12h8V7.5H8Z" fill="#3d8fc8" opacity=".8"/>`
+        + f + sobre(f) + `<rect x="2.2" y="13.6" width="19.6" height="2.2" rx="1.1" fill="${o}"/><path d="M12 16.3c.9 1.1.9 2 0 2.3-.9-.3-.9-1.2 0-2.3Z" fill="${d}"/>`; })(),
+    caixinha: (() => { const f = `<path d="M2.5 10.5h19l-1.3 8.5H3.8Z" fill="${b}"/>`;
+      return f + sobre(f) + `<rect x="2" y="9.2" width="20" height="2.4" rx="1.2" fill="${o}"/><path d="M5 9.3c2-1.6 12-1.6 14 0" fill="${d}"/>`; })(),
+    esponja: (() => { const f = `<rect x="3" y="11.5" width="18" height="7" rx="2" fill="${b}"/>`;
+      return f + sobre(f) + `<rect x="3" y="6.5" width="18" height="5.5" rx="2" fill="${o}"/><circle cx="8" cy="15" r=".9" fill="${d}"/><circle cx="13.5" cy="16.2" r=".8" fill="${d}"/><circle cx="17" cy="14.2" r=".7" fill="${d}"/>`; })(),
+  }[objeto];
+  return `<svg class="casa-ic" viewBox="0 0 24 24" aria-hidden="true">${pad}${corpo}</svg>`;
+}
+const casaForcada = {};   // v309: a Oficina (fotos da loja) mostra um item sem ele ser da pessoa: coisas.forca(objeto, id)
+const coisas = {
+  forca(objeto, id) { if (id === undefined) delete casaForcada[objeto]; else casaForcada[objeto] = id; },
+  // o item em uso de um objeto (o escolhido na carteira, se ainda é seu; senão a versão de hoje)
+  em(objeto) {
+    const id = objeto in casaForcada ? casaForcada[objeto] : typeof carteira !== 'undefined' ? carteira.usando(objeto) : null, it = id && CASA_ITENS.find(i => i.id === id && i.objeto === objeto);
+    return it ? { id: it.id, cores: { ...CASA_BASE[objeto], ...it.cores }, estampa: it.estampa } : { id: objeto + '-base', cores: { ...CASA_BASE[objeto] }, estampa: null };
+  },
+  icone: (objeto, it) => objeto === 'bola' ? `<svg class="casa-ic" viewBox="0 0 24 24" aria-hidden="true">${(BOLA_ROUPAS.find(r => (r.item || 'bola-base') === it.id) || BOLA_ROUPAS[0]).icone}</svg>`
+    : iconeCasa(objeto, it.cores, it.estampa),
+};
+// ---- os itens (no fim da lista: a ordem é a de ITENS). Lançamento v309: 2 comuns e 1 rara por objeto
+itemCasa({ id: 'tigela-folha', objeto: 'tigela', nome: 'tigela folha', faixa: 'comum', cores: { borda: 0x5f8a5a } });
+itemCasa({ id: 'tigela-terracota', objeto: 'tigela', nome: 'tigela terracota', faixa: 'comum', cores: { base: 0xf1e4cc, borda: 0xb5654a } });
+itemCasa({ id: 'tigela-listrada', objeto: 'tigela', nome: 'tigela listrada', faixa: 'rara', cores: { estampa: 0x9fb3d6 }, estampa: 'listras' });
+itemCasa({ id: 'bebedouro-mostarda', objeto: 'bebedouro', nome: 'bebedouro mostarda', faixa: 'comum', cores: { base: 0xd9a441 } });
+itemCasa({ id: 'bebedouro-rosa', objeto: 'bebedouro', nome: 'bebedouro rosa', faixa: 'comum', cores: { base: 0xd88f8c } });
+itemCasa({ id: 'bebedouro-bolinhas', objeto: 'bebedouro', nome: 'bebedouro de bolinhas', faixa: 'rara', cores: { estampa: 0xf6efe6 }, estampa: 'bolinhas' });
+itemCasa({ id: 'caixinha-lilas', objeto: 'caixinha', nome: 'caixinha lilás', faixa: 'comum', cores: { base: 0xa995c4 } });
+itemCasa({ id: 'caixinha-azul', objeto: 'caixinha', nome: 'caixinha azul', faixa: 'comum', cores: { base: 0x6f8fb8 } });
+itemCasa({ id: 'caixinha-xadrez', objeto: 'caixinha', nome: 'caixinha xadrez', faixa: 'rara', cores: { base: 0xc96a5e, estampa: 0xeadcc0 }, estampa: 'xadrez' });
+itemCasa({ id: 'esponja-rosa', objeto: 'esponja', nome: 'esponja rosa', faixa: 'comum', cores: { base: 0xeea3b4, detalhe: 0xd98597 } });
+itemCasa({ id: 'esponja-azul', objeto: 'esponja', nome: 'esponja azul', faixa: 'comum', cores: { base: 0x8fc6ea, borda: 0x3f6fa0, detalhe: 0x6aa3cc } });
+itemCasa({ id: 'esponja-listrada', objeto: 'esponja', nome: 'esponja listrada', faixa: 'rara', cores: { estampa: 0xe07b5a }, estampa: 'listras' });
+// as roupas da bolinha (44-brinquedos) também são coisas da casa (v309: comuns, na seção casa da loja)
+itemCasa({ id: 'bola-novelo', objeto: 'bola', nome: 'bolinha novelo', faixa: 'comum' });
+itemCasa({ id: 'bola-listrada', objeto: 'bola', nome: 'bolinha listrada', faixa: 'comum' });
+queueMicrotask(() => queueMicrotask(() => ITENS.push(...CASA_ITENS.filter(i => i.objeto !== 'bola').map(i => ({   // ITENS vem no 62-carteira, depois deste arquivo
+  id: i.id, tipo: i.objeto, nome: i.nome, artigo: i.objeto === 'bebedouro' ? 'o' : 'a', faixa: i.faixa, daCasa: true, onde: i.onde, preco: i.onde === 'loja' ? FAIXAS[i.faixa].tampinhas : undefined,
+  desenho: () => iconeCasa(i.objeto, i.cores, i.estampa),
+})))));   // depois das roupas da bolinha (44): os itens novos vão no fim
+// ---- v309: a plaquinha "tem mais" (maquete prints/v309-maquete-casa-cel.jpg, símbolo A): um espaço do tamanho de um item, tracejado claro, com o
+// ícone do lugar e um "+". Fica no fim de cada fileira da Casa e das partes de acessório do armário. Alterna loja ↔ trilha a cada 2 s quando a trilha
+// existir (TRILHA); com movimento reduzido fica na loja. Tocar vale o que está à vista: data-destino (loja-noite, loja-dia) ou, acesa, a trilha.
+const TRILHA = false;
+const PL_LOJA = '<svg class="pl-loja" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 5.5 4h13L20 9M4 9h16M4 9c0 1.7 1.3 2.6 2.7 2.6S9.3 10.7 9.3 9c0 1.7 1.2 2.6 2.7 2.6s2.7-.9 2.7-2.6c0 1.7 1.3 2.6 2.6 2.6S20 10.7 20 9M5.5 11.4V20h13v-8.6M10 20v-4.5h4V20"/></svg>';
+const PL_COR = '<svg class="pl-cor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>';
+function plaquinha(destino, grande = false) {
+  const onde = destino === 'loja-dia' ? 'mais peças na loja' : 'mais coisas na loja';
+  return `<button class="plaquinha${grande ? ' grande' : ''}" data-destino="${destino}" title="${onde}" aria-label="${onde}">${PL_LOJA}${PL_COR}<b aria-hidden="true">+</b></button>`;
+}
+if (TRILHA) setInterval(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.toggle('pl-trilha'); }, 2000);
 /* ---------- v138 (pedido do Gabriel): trilha sonora feita no próprio site (sem arquivo de música: o navegador toca as notas na hora).
    v139: só lo-fi (o Gabriel gostou muito da lo-fi): a de casa (piano elétrico, batida lenta e chiado de vinil) e mais versões,
    que se revezam. Começa baixinho no primeiro toque na página (o navegador não deixa antes); o botão de som no topo
@@ -5086,7 +5228,8 @@ const BOLA_ROUPAS = [   // item: o id em ITENS (62-carteira; null = de graça). 
 queueMicrotask(() => ITENS.push(   // ITENS vem no 62-carteira, depois deste arquivo
   { id: 'brinquedo-bola', tipo: 'brinquedo', nome: 'bolinha', preco: 30, fora: true },
   { id: 'brinquedo-pena', tipo: 'brinquedo', nome: 'pena na varinha', preco: 40, fora: true },
-  ...BOLA_ROUPAS.filter(r => r.item).map(r => ({ id: r.item, tipo: 'bola', nome: 'bolinha ' + r.nome, preco: 40, desenho: () => `<svg class="bola-ic" viewBox="0 0 24 24">${r.icone}</svg>` })),
+  // v309: as roupas são coisas da casa (38-casa), comuns (100 tampinhas, na seção casa da loja de noite)
+  ...BOLA_ROUPAS.filter(r => r.item).map(r => ({ id: r.item, tipo: 'bola', nome: 'bolinha ' + r.nome, artigo: 'a', daCasa: true, faixa: 'comum', onde: 'loja', preco: FAIXAS.comum.tampinhas, desenho: () => `<svg class="bola-ic" viewBox="0 0 24 24">${r.icone}</svg>` })),
 ));
 const brinquedos = (() => {
   const agora = () => performance.now();
@@ -5777,9 +5920,7 @@ const ABAS = [
   { id: 'rabo', nome: 'Rabo', ic: '<path d="M5.5 21c-1.3-6.6 2.1-10.6 7-9.4 3.6.9 5.8-1.6 4.1-5.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>', foco: 'costas', partes: [
     { k: 'rabo', nome: 'Formato', ops: opsDe(RABO_NOME) },
     { k: 'raboC', nome: 'Ponta', cor: 1, ops: SEM_OU_COR }] },
-  // v267 (pedido do Gabriel): a roupa da bolinha do quarto (44-brinquedos). Não é do gato: fica na carteira, fora do código (S); as pagas com cadeado
-  { id: 'bolinha', nome: 'Bolinha', ic: '<mask id="aba-bola"><rect width="24" height="24" fill="#fff"/><path d="M5.2 7.6c3.2 2.4 3.2 6.4 0 8.8M18.8 7.6c-3.2 2.4-3.2 6.4 0 8.8" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></mask><circle cx="12" cy="12" r="8.6" mask="url(#aba-bola)"/>', foco: 'todo', partes: [
-    { k: 'bola', nome: 'Roupa', ops: BOLA_ROUPAS.map((r, i) => [i, r.nome]) }] },
+  // v309: a aba Bolinha (v267) saiu: a roupa da bolinha é da casa e se escolhe na Casa (63-ambiente). Armário é o gato, Casa é a casa
 ];
 const codeEl = document.getElementById('code'), msg = document.getElementById('msg');
 const nomeEl = document.getElementById('nomeGato'), medidor = document.createElement('canvas').getContext('2d');   // v126: o campo do nome (sync já usa)
@@ -5791,7 +5932,7 @@ abasEl.innerHTML = ABAS.map(a => `<button class="aba" role="tab" data-aba="${a.i
 const icCache = new Map(), ico = (chave, f) => { if (!icCache.has(chave)) icCache.set(chave, f()); return icCache.get(chave); };
 const svgIc = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 // v289: no fim das peças de cima, de baixo e da bolinha, o cartão de papelão que leva à loja (de dia; a bolinha só vende de noite): o armário só mostra o que é seu
-const maisLoja = k => k === 'acc' || k === 'accB' ? '<button class="op mais-loja" data-mais="dia">mais peças na loja</button>' : k === 'bola' ? '<button class="op mais-loja" data-mais="noite">mais peças na loja</button>' : '';
+const maisLoja = k => k === 'acc' || k === 'accB' ? plaquinha('loja-dia') : '';   // v309: a plaquinha (38-casa) no lugar do cartão de papelão (v289)
 function montaAba() {   // v123: opções em ícone (o nome fica no title e no aria-label); v124: as partes voltaram a ser palavras (pedido do Gabriel)
   document.getElementById('tituloAba').textContent = aba.nome.toLowerCase();
   partesEl.innerHTML = aba.partes.length > 1 ? aba.partes.map((p, i) => `<button data-p="${i}">${esc(p.nome)}${p.cor ? '<i class="pingo"></i>' : ''}</button>`).join('') : '';
@@ -5854,8 +5995,8 @@ partesEl.addEventListener('click', e => { const b = e.target.closest('button'); 
 opsEl.addEventListener('click', e => {
   const pb = e.target.closest('[data-ponta]');
   if (pb) { const base = S.pata && (S.pata - 1) % PAL.length + 1; S.pata = base && base + (+pb.dataset.ponta ? PAL.length : 0); build(); return; }
-  const ml = e.target.closest('.mais-loja');
-  if (ml) { poeLado(ml.dataset.mais); abreLojinha(true); return; }   // v289
+  const ml = e.target.closest('.plaquinha');
+  if (ml) { if (document.body.classList.contains('pl-trilha')) return; poeLado('dia'); abreLojinha(true); return; }   // v289; v309: a plaquinha (a trilha liga depois)
   const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k, v = +b.dataset.v;
   if (k === 'bola') {   // v267: a roupa da bolinha vai para a carteira, não para o gato (nem build, nem código)
@@ -6878,17 +7019,26 @@ const ITENS = [   // tipo: nave | rastro | moldura | folha | brilho | fundo | ac
 // dá a mesma vitrine para todo mundo. Dia e noite sorteiam separado: 1 lendária, 2 raras, 3 comuns (vaga sem item fica de fora); de noite mais 2 do jogo.
 const semanaDe = d => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 5)) / 6048e5);   // semanas desde a segunda 2026-01-05 (UTC dos dias locais: o horário de verão não mexe)
 const mulberry32 = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // gerador pequeno com semente
-const VITRINE = { faixas: [['lendaria', 1], ['rara', 2], ['comum', 3]], jogo: ['nave', 'rastro', 'bola'], vagasJogo: 2 };
+const VITRINE = { faixas: [['lendaria', 1], ['rara', 2], ['comum', 3]] };
+// v309 (desenho docs/arquivo/specs/2026-12-17-casa-design.md): de noite, a seção casa: 3 coisas da casa (1 lendária, 1 rara e 1 comum; sem lendária de
+// casa, 1 rara e 2 comuns). Saem as coisas do jogo: nave e rastro viram prêmio de recorde (70-navinha); a roupa da bolinha é coisa da casa
+const VITRINE_CASA = temLendaria => temLendaria ? [['lendaria', 1], ['rara', 1], ['comum', 1]] : [['rara', 1], ['comum', 2]];
 const vitrine = (semana, lado) => {
   const r = mulberry32(semana * 2 + (lado === 'noite')), tira = (l, n) => { l = l.slice(); const s = []; while (s.length < n && l.length) s.push(l.splice(Math.floor(r() * l.length), 1)[0].id); return s; };
   const acc = VITRINE.faixas.flatMap(([f, n]) => tira(ITENS.filter(i => i.tipo === 'acc' && !i.fora && i.faixa === f), n));
-  return { acc, jogo: lado === 'noite' ? tira(ITENS.filter(i => VITRINE.jogo.includes(i.tipo) && !i.fora), VITRINE.vagasJogo) : [] };
+  const deCasa = ITENS.filter(i => i.daCasa && i.onde === 'loja' && !i.fora);
+  const casa = lado === 'noite' ? VITRINE_CASA(deCasa.some(i => i.faixa === 'lendaria')).flatMap(([f, n]) => tira(deCasa.filter(i => i.faixa === f), n)) : [];
+  return { acc, casa };
 };
 // v295: dias até a próxima segunda 00:00 (hora local), de 1 (domingo) a 7 (segunda): o "troca em N dias" da loja; conta dias do calendário (o horário de verão não mexe)
 const trocaEm = d => 7 - (d.getDay() + 6) % 7;
-// v288 (revisão): pode comprar com tampinhas? O que a loja vende (acessório pago, nave, rastro, roupa da bolinha) só se está na vitrine da noite desta
+// v288 (revisão): pode comprar com tampinhas? O que a loja vende (acessório pago; v309: coisa da casa) só se está na vitrine da noite desta
 // semana; os outros itens (o fundo da casa, 63-ambiente) não rodam na vitrine
-const podeTampinhas = id => { const it = ITENS.find(i => i.id === id); if (!it) return false; if (it.tipo !== 'acc' && !VITRINE.jogo.includes(it.tipo)) return true; const v = vitrine(semanaDe(new Date()), 'noite'); return v.acc.includes(id) || v.jogo.includes(id); };
+const podeTampinhas = id => {   // v309: nave e rastro não se vendem (prêmio de recorde); coisa da casa só a da vitrine da noite
+  const it = ITENS.find(i => i.id === id); if (!it || it.tipo === 'nave' || it.tipo === 'rastro') return false;
+  if (it.tipo !== 'acc' && !it.daCasa) return true;
+  const v = vitrine(semanaDe(new Date()), 'noite'); return v.acc.includes(id) || v.casa.includes(id);
+};
 // v288: peças provadas na loja de dia (ids de acessório): vão em reais mesmo depois que saem da vitrine
 const PROVOU_DIA = 'tosco-provou-dia';
 const provadasDeDia = () => { try { const l = JSON.parse(localStorage.getItem(PROVOU_DIA)); return Array.isArray(l) ? l : []; } catch { return []; } };
@@ -6991,42 +7141,78 @@ try {
     setTimeout(() => avisa('a noite agora é de graça: suas 80 tampinhas voltaram pro cofrinho'), 1500);
   }
 } catch {}
+// v309 (desenho docs/arquivo/specs/2026-12-17-casa-design.md, maquete aprovada): o botão de casinha abre a **Casa**, o acervo das coisas da casa:
+// abas ambiente · comida (tigela, bebedouro) · areia (caixinha, esponja) · brinquedos (roupa da bolinha). Só o que a pessoa tem (sem cadeado, sem
+// preço); tocar troca na hora; no fim de cada fileira, a plaquinha (38-casa) que leva à loja de noite. Abre na aba do cômodo (cozinha: comida;
+// banheiro: areia). O ambiente continua daqui (AMB_GRATIS, CASAS, ITENS tipo fundo).
 const ambBtn = document.getElementById('ambBtn'), ambArm = document.getElementById('ambArm'), ambEl = document.getElementById('ambientes');
-const CADEADO = '<svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
-function desenhaAmbientes() {
-  const agora = ambienteCasa();
-  ambEl.innerHTML = '<p class="titulo-amb">ambiente</p><div class="cartoes">' + ambientes().map(a => {
-    const livre = ambLivre(a), it = a.item && ITENS.find(i => i.id === a.item);
-    return `<button class="amb${livre ? '' : ' fechado'}" role="option" data-amb="${a.id}" aria-selected="${livre && a.casa === agora}" aria-label="${a.nome}${livre ? '' : ', ' + it.preco + ' tampinhas'}">` +
-      `<span class="mini"><img alt="" src="${CASAS[a.casa].foto}">${livre ? '' : `<span class="trava">${CADEADO}${it.preco}</span>`}</span><span class="rot">${a.nome}</span></button>`;
-  }).join('') + '</div>';
+const ABAS_CASA = [
+  { id: 'ambiente', nome: 'Ambiente', ic: '<path d="M4 5h16v14H4z"/><path d="M12 5v14M4 12h16"/>' },
+  { id: 'comida', nome: 'Comida', ic: '<path d="M3 11h18l-2.2 7H5.2Z"/><path d="M8 8.5c1-1.5 2.5-1.5 3.5 0M12.5 8.5c1-1.5 2.5-1.5 3.5 0"/>', objs: [['tigela', 'tigela'], ['bebedouro', 'bebedouro']] },
+  { id: 'areia', nome: 'Areia', ic: '<path d="M3 10h18l-1.5 9h-15Z"/><circle cx="9" cy="13.5" r=".6"/><circle cx="14" cy="15" r=".6"/>', objs: [['caixinha', 'caixinha'], ['esponja', 'esponja']] },
+  { id: 'brinquedos', nome: 'Brinquedos', ic: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5c3 2.5 3 8.5 0 11M17.5 6.5c-3 2.5-3 8.5 0 11"/>', objs: [['bola', 'bolinha']] },
+];
+let abaCasa = 'ambiente';
+const baseDe = o => o + '-base';
+const temDeCasa = o => o === 'bola'   // os que a pessoa tem, a versão de hoje primeiro
+  ? BOLA_ROUPAS.filter(r => !r.item || carteira.tem(r.item)).map(r => ({ id: r.item || baseDe('bola'), nome: 'bolinha ' + r.nome, ic: coisas.icone('bola', { id: r.item || baseDe('bola') }) }))
+  : [{ id: baseDe(o), nome: o + ' de sempre', ic: iconeCasa(o, {}, null) },
+    ...CASA_ITENS.filter(i => i.objeto === o && carteira.tem(i.id)).map(i => ({ id: i.id, nome: i.nome, ic: iconeCasa(o, i.cores, i.estampa) }))];
+function desenhaCasa() {
+  const agora = ambienteCasa(), aba = ABAS_CASA.find(a => a.id === abaCasa);
+  const abas = '<div class="abas" role="tablist">' + ABAS_CASA.map(a => `<button role="tab" data-aba="${a.id}" aria-selected="${a.id === abaCasa}" title="${a.nome}" aria-label="${a.nome}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg></button>`).join('') + '</div>';
+  let corpo;
+  if (aba.id === 'ambiente') corpo = '<div class="cartoes">' + ambientes().filter(ambLivre).map(a =>
+    `<button class="amb" role="option" data-amb="${a.id}" aria-selected="${a.casa === agora}" aria-label="${a.nome}"><span class="mini"><img alt="" src="${CASAS[a.casa].foto}"></span><span class="rot">${a.nome}</span></button>`).join('') + plaquinha('loja-noite', true) + '</div>';
+  else corpo = aba.objs.map(([o, rot]) => {
+    const em = o === 'bola' ? (carteira.usando('bola') || baseDe('bola')) : coisas.em(o).id;
+    return `<p class="rot-fila">${rot}</p><div class="fila" data-obj="${o}">` + temDeCasa(o).map(it =>
+      `<button class="op casa-op" data-obj="${o}" data-id="${it.id}" aria-pressed="${it.id === em}" title="${it.nome}" aria-label="${it.nome}">${it.ic}</button>`).join('') + plaquinha('loja-noite') + '</div>';
+  }).join('');
+  ambEl.innerHTML = abas + '<div class="casa-corpo">' + corpo + '</div>';
 }
-function abreAmbientes(abre) {
-  if (abre) desenhaAmbientes();
+function abreCasa(abre) {
+  if (abre) { const l = lugares.atual?.id; abaCasa = l === 'cozinha' ? 'comida' : l === 'banheiro' ? 'areia' : abaCasa; desenhaCasa(); }
   ambEl.hidden = !abre; ambBtn.setAttribute('aria-expanded', abre); ambArm.setAttribute('aria-expanded', abre); document.body.classList.toggle('ambiente', abre);
-  if (abre) ambEl.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (abre) ambEl.querySelector('.amb[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (abre && !matchMedia('(max-width: 820px)').matches) {   // no computador, embaixo do botão (o painel fica à direita)
     const r = ambBtn.getBoundingClientRect(), w = ambEl.offsetWidth; ambEl.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px'; ambEl.style.top = r.bottom + 10 + 'px';
   } else ambEl.style.left = ambEl.style.top = '';
 }
-ambBtn.addEventListener('click', () => abreAmbientes(ambEl.hidden));
-ambArm.addEventListener('click', () => abreAmbientes(ambEl.hidden));
-ambEl.addEventListener('click', async e => {
+const abreAmbientes = abreCasa;
+// v309: "usar agora" na loja: vai ao cômodo da coisa da casa e abre a Casa na aba dela
+const COMODO_DE = { tigela: 'cozinha', bebedouro: 'cozinha', caixinha: 'banheiro', esponja: 'banheiro', bola: 'quarto' };
+function casaNoComodo(objeto) {
+  if (document.body.classList.contains('armario')) armario(false);   // revisão: fora do quarto não se monta o gato (v279)
+  lugares.vai(COMODO_DE[objeto] || 'quarto');
+  abaCasa = ABAS_CASA.find(a => a.objs?.some(([o]) => o === objeto))?.id || 'ambiente';
+  if (!matchMedia('(max-width: 820px)').matches) setTimeout(() => abreCasa(true), 400);   // revisão: no celular a Casa cobriria a tigela no chão: a coisa nova já aparece no lugar
+}   // o nome de antes (testes e o app privado)
+ambBtn.addEventListener('click', () => abreCasa(ambEl.hidden));
+ambArm.addEventListener('click', () => abreCasa(ambEl.hidden));
+ambEl.addEventListener('click', e => {
+  const ab = e.target.closest('[data-aba]'); if (ab) { abaCasa = ab.dataset.aba; desenhaCasa(); return; }
+  const pl = e.target.closest('.plaquinha');
+  if (pl) { abreCasa(false); if (document.body.classList.contains('pl-trilha')) return; poeLado('noite'); abreLojinha(true, 'casa'); return; }   // a trilha liga depois (TRILHA)
+  const op = e.target.closest('.casa-op');
+  if (op) { const o = op.dataset.obj, id = op.dataset.id; carteira.usa(o, id === baseDe(o) ? null : id); desenhaCasa(); dirty = true; return; }
   const b = e.target.closest('[data-amb]'); if (!b) return;
-  const a = ambientes().find(x => x.id === b.dataset.amb);
-  if (!ambLivre(a) && !(await pedeCompra(a.item))) return;
+  const a = ambientes().find(x => x.id === b.dataset.amb); if (!a || !ambLivre(a)) return;
   try { localStorage.setItem(AMB_K, a.id); } catch {}
-  lugares.recasa(); desenhaAmbientes(); dirty = true;
+  lugares.recasa(); desenhaCasa(); dirty = true;
 });
 // no computador, tocar fora fecha; no celular a escolha fica aberta (fecha no mesmo botão, na alça do armário ou no Esc) para girar o gato e comparar
-addEventListener('pointerdown', e => { if (!ambEl.hidden && !matchMedia('(max-width: 820px)').matches && !e.target.closest('#ambientes,#ambBtn,#lojaPergunta')) abreAmbientes(false); }, true);
-addEventListener('carteira', () => { if (!ambEl.hidden) desenhaAmbientes(); });
-telas.nova({ id: 'ambientes', el: ambEl, fecha: () => abreAmbientes(false) });
+addEventListener('pointerdown', e => { if (!ambEl.hidden && !matchMedia('(max-width: 820px)').matches && !e.target.closest('#ambientes,#ambBtn,#lojaPergunta')) abreCasa(false); }, true);
+addEventListener('carteira', () => { if (!ambEl.hidden) desenhaCasa(); });
+telas.nova({ id: 'ambientes', el: ambEl, fecha: () => abreCasa(false) });
 /* ---------- v147: navinha (pedido do Gabriel; escolhas dele entre opções): "tosco no espaço", mini videogame de navinha em pixel ----------
    Escondido: 3 toques no logo "tosco". O gato da pessoa (cor do corpo, das manchas e do acessório de cima) pilota uma navinha que atira sozinha.
    Ondas de alienígenas cada vez mais rápidas e um chefe a cada 5 ondas; poderes: peixe (tiro triplo), novelo (escudo de 1 batida), sachê (vida).
    Tela de 144 px de largura (e 256 de altura; no celular em pé a altura acompanha a tela), ampliada com pixel duro. Recorde em localStorage 'tosco-recorde'.
    Som: chiptune e efeitos no mesmo Web Audio da trilha (a lo-fi abaixa enquanto o jogo está aberto). Com o jogo aberto a cena 3D não é redesenhada. */
+// v309 (desenho docs/arquivo/specs/2026-12-17-casa-design.md): naves e rastros saem da loja e viram prêmio de recorde: bater a meta destrava (carteira.ganhaItem).
+// Peça nova: o id aqui, com a meta em pontos
+const PREMIOS_RECORDE = { 'rastro-estrelas': 1000, 'rastro-coracoes': 2500, 'rastro-fogo': 5000, 'nave-disco': 8000, 'nave-caixa': 12000 };
 const navinha = (() => {
   const W = 144, CHAVE = 'tosco-recorde', toqueTela = matchMedia('(pointer: coarse)').matches;
   let H = 256, esc = 3;
@@ -7035,22 +7221,26 @@ const navinha = (() => {
     '<button id="jogoFecha" class="redondo vidro" title="Fechar o jogo (Esc)" aria-label="Fechar o jogo"><svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button>';
   document.body.append(caixa);
   const tela = caixa.querySelector('canvas'), cx = tela.getContext('2d');
-  // v289: o hangar: faixa de vidro em cima da tela de início com o padrão e as naves e os rastros que são seus; tocar usa (carteira.usa). Só na tela de título
+  // v289: o hangar: faixa de vidro em cima da tela de início com o padrão e as naves e os rastros que são seus; tocar usa (carteira.usa). Só na tela de título.
+  // v309: os que faltam aparecem apagados, com o recorde que destrava, e não se tocam
+  const premia = rec => { const novos = Object.entries(PREMIOS_RECORDE).filter(([id, m]) => rec >= m && !carteira.tem(id)).map(([id]) => id); for (const id of novos) carteira.ganhaItem(id); return novos; };
+  let ganhou = [];   // o que a última partida destravou (aparece no fim de jogo)
   const hangarEl = document.createElement('div'); hangarEl.className = 'hangar vidro'; hangarEl.hidden = true; caixa.append(hangarEl);
   let hangarQuer = false;
   const hangarMonta = () => {
     const seus = tipo => ITENS.filter(i => i.tipo === tipo && carteira.tem(i.id));
     const grupo = (tipo, padraoId, padraoNome) => {
       const em = carteira.usando(tipo), cartao = (id, nome, des) => `<button class="carta-h" data-item="${id}" data-tipo="${tipo}" aria-pressed="${(em || null) === (id.startsWith('padrao') ? null : id)}" title="${nome}" aria-label="${nome}">${des}<span>${nome}</span></button>`;
-      return cartao(padraoId, padraoNome, desenhoNavinha(tipo === 'nave' ? 'nave-padrao' : 'rastro-nenhum')) + seus(tipo).map(i => cartao(i.id, i.nome.replace(/^(nave|rastro) (de )?/, ''), i.desenho())).join('');
+      const curto = i => i.nome.replace(/^(nave|rastro) (de )?/, ''), trancados = ITENS.filter(i => i.tipo === tipo && i.id in PREMIOS_RECORDE && !carteira.tem(i.id)).sort((a, b) => PREMIOS_RECORDE[a.id] - PREMIOS_RECORDE[b.id]);
+      return cartao(padraoId, padraoNome, desenhoNavinha(tipo === 'nave' ? 'nave-padrao' : 'rastro-nenhum')) + seus(tipo).map(i => cartao(i.id, curto(i), i.desenho())).join('')
+        + trancados.map(i => `<button class="carta-h trancada" data-item="${i.id}" disabled aria-label="${curto(i)}: recorde ${PREMIOS_RECORDE[i.id]}">${i.desenho()}<span>recorde ${PREMIOS_RECORDE[i.id]}</span></button>`).join('');
     };
-    const nada = !seus('nave').length && !seus('rastro').length;
-    hangarEl.innerHTML = grupo('nave', 'padrao-nave', 'nave padrão') + '<i class="meio"></i>' + grupo('rastro', 'padrao-rastro', 'sem rastro') + (nada ? '<p>naves e rastros na loja de noite</p>' : '');
+    hangarEl.innerHTML = grupo('nave', 'padrao-nave', 'nave padrão') + '<i class="meio"></i>' + grupo('rastro', 'padrao-rastro', 'sem rastro');
   };
   const hangarMostra = () => { hangarEl.hidden = !hangarQuer || modo !== 'titulo' || caixa.hidden; if (!hangarEl.hidden) hangarMonta(); };
   hangarEl.addEventListener('pointerdown', e => e.stopPropagation());   // tocar no hangar não começa o jogo
   hangarEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-item]'); if (!b) return;
+    const b = e.target.closest('[data-item]'); if (!b || b.disabled) return;
     carteira.usa(b.dataset.tipo, b.dataset.item.startsWith('padrao') ? null : b.dataset.item);
     montaNave(); hangarMonta();
   });
@@ -7319,6 +7509,7 @@ const navinha = (() => {
     if (vidas <= 0) {
       modo = 'fim'; fimDesde = relogio; tiros = []; poderes = []; som.musica(false); setTimeout(() => som.efeito('miau'), 350);
       if (pontos > recorde) { recorde = pontos; novoRec = true; try { localStorage.setItem(CHAVE, String(recorde)); } catch {} }
+      ganhou = premia(recorde);   // v309
       return;
     }
     nave.inv = 2.2; nave.triplo = 0;
@@ -7481,6 +7672,7 @@ const navinha = (() => {
     const dm = moedasP ? 12 : 0;   // v178: linha das moedas da partida
     if (moedasP) texto('+' + moedasP + (moedasP === 1 ? ' TAMPINHA' : ' TAMPINHAS'), W / 2, y + 46, { meio: true, cor: '#ffd84a' });
     texto('ONDA ' + onda, W / 2, y + 46 + dm, { meio: true, cor: '#8c84b0' });
+    ganhou.forEach((id, k) => texto('GANHOU ' + (ITENS.find(i => i.id === id)?.nome || id).replace(/^(nave|rastro) (de )?/, s => s.startsWith('nave') ? 'nave ' : '').replace(/[ãõáéíóúâêô]/g, c => c.normalize('NFD')[0]), W / 2, y + 90 + dm + k * 10, { meio: true, cor: '#7ee08a' }));   // v309: o prêmio do recorde
     if (relogio - fimDesde > .9) texto(toqueTela ? 'TOQUE PARA JOGAR DE NOVO' : 'CLIQUE PARA JOGAR DE NOVO', W / 2, y + 66 + dm, { meio: true });
   };
 
@@ -7546,7 +7738,7 @@ const navinha = (() => {
   const abre = () => {
     if (!caixa.hidden) return;
     try { recorde = +localStorage.getItem(CHAVE) || 0; } catch {}
-    recAntes = recorde; jogou = false;
+    recAntes = recorde; jogou = false; ganhou = []; premia(recorde);   // v309: o recorde guardado destrava o que já valia (quem jogou antes da v309)
     montaNave(); medida(); modo = 'titulo'; pausado = false; relogio = 0; aviso = null; faiscas = []; nave = null; teclas.clear();
     caixa.hidden = false; tela.focus({ preventScroll: true }); hangarQuer = true; hangarMostra();
     musica.jogo(true); som.musica(true);
@@ -7566,7 +7758,7 @@ const navinha = (() => {
   let toquesLogo = [];
   const logo = document.querySelector('.logo');
   logo.addEventListener('pointerup', () => { const t = performance.now(); toquesLogo = [...toquesLogo.filter(v => t - v < 1200), t]; if (toquesLogo.length >= 3) { toquesLogo = []; abre(); } });
-  return { abre, fecha, hangar: on => { hangarQuer = !!on; hangarMostra(); }, som8: som, pixel: { novoCanvas, arte, contorno, tom, luz, texto, largura, CABECA, CHAPEUS, CIMA, coresGato, ET: SPR.verde.q },   // v281: ET = os 2 quadros do verdinho (o bicho do espaço no tosco nas alturas)
+  return { abre, fecha, premia, hangar: on => { hangarQuer = !!on; hangarMostra(); }, som8: som, pixel: { novoCanvas, arte, contorno, tom, luz, texto, largura, CABECA, CHAPEUS, CIMA, coresGato, ET: SPR.verde.q },   // v281: ET = os 2 quadros do verdinho (o bicho do espaço no tosco nas alturas)
     get estado() { return { modo, onda, pontos, vidas, recorde, H, esc, moedas: moedasP, rastro: rastroP.length }; }, _nave: () => SPR.nave.toDataURL(),
     // v225 (pedido do Gabriel): capa do jogo para a faixa do fliperama, em pixel como o jogo: o céu de estrelas, o logo de verdade
     // ("tosco" da tela de título e "NO ESPAÇO"), a nave do gato de agora atirando e ETs. w × h em pixels do jogo (a faixa mostra em 2×).
@@ -7649,7 +7841,7 @@ jogo({ id: 'espaco', nome: 'tosco no espaço', abre: () => navinha.abre(),
    sem raridade). Cor forte por raridade (exceção à regra "sem cor de destaque", só dentro da loja); o cartão mostra a foto da peça. v300 (peças no pedido,
    docs/arquivo/specs/2026-12-16-pecas-no-pedido-design.md): de dia, tocar no cartão veste a peça no gato, que é o carrinho: ela fica "no pedido" (de novo, tira);
    o botão de preço de dia é o gatinho + R$ N (vem com o seu tosco); de noite não se prova: tampinhas (apagado se não dá); no topo, "troca em N dias".
-   é seu: carimbo "é seu" e "usar agora" (leva ao lugar dela: armário ou navinha). ---------- */
+   é seu: carimbo "é seu" e "usar agora" (leva ao lugar dela: armário ou Casa). ---------- */
 const TAMPINHA_SVG = "<svg class=\"moeda\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(-12 50 50) translate(0 4)\"><path d=\"M14 42L14.3 44.6L15.2 47.2L16.7 49.7L18.8 52L21.4 54.2L24.5 56.1L28.1 57.9L32 59.3L36.2 60.5L40.7 61.3L45.3 61.8L50 62L54.7 61.8L59.3 61.3L63.8 60.5L68 59.3L71.9 57.9L75.5 56.1L78.6 54.2L81.2 52L83.3 49.7L84.8 47.2L85.7 44.6L86 42L87 50.7L86.7 53.4L85.7 56.1L84.2 58.7L82 61.2L79.4 63.5L76.2 65.5L72.5 67.3L68.5 68.9L64.2 70.1L59.6 71L54.8 71.5L50 71.7L45.2 71.5L40.4 71L35.8 70.1L31.5 68.9L27.5 67.3L23.8 65.5L20.6 63.5L18 61.2L15.8 58.7L14.3 56.1L13.3 53.4L13 50.7z\" fill=\"#4d545c\" stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><g stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M13.5 42.6L14.5 46.7L11.5 61.4Q11 62.3 10.5 56.7z\" fill=\"#a9b1b9\"/><path d=\"M15.1 47.9L17.8 51.7L15.2 67.1Q13.7 68.1 12.2 62.8z\" fill=\"#a9b1b9\"/><path d=\"M19 52.8L23.4 56L21.2 72.1Q18.8 73.4 16.4 68.4z\" fill=\"#a9b1b9\"/><path d=\"M25 56.9L30.8 59.4L29.2 76Q26.1 77.8 23 73.1z\" fill=\"#a9b1b9\"/><path d=\"M32.8 60.1L39.5 61.6L38.6 78.5Q35 80.8 31.3 76.7z\" fill=\"#a9b1b9\"/><path d=\"M41.7 62L48.9 62.5L48.8 79.5Q44.9 82.4 41 78.9z\" fill=\"#a9b1b9\"/><path d=\"M51.1 62.5L58.3 62L59 78.9Q55.1 82.4 51.2 79.5z\" fill=\"#8f98a1\"/><path d=\"M60.5 61.6L67.2 60.1L68.7 76.7Q65 80.8 61.4 78.5z\" fill=\"#8f98a1\"/><path d=\"M69.2 59.4L75 56.9L77 73.1Q73.9 77.8 70.8 76z\" fill=\"#8f98a1\"/><path d=\"M76.6 56L81 52.8L83.6 68.4Q81.2 73.4 78.8 72.1z\" fill=\"#8f98a1\"/><path d=\"M82.2 51.7L84.9 47.9L87.8 62.8Q86.3 68.1 84.8 67.1z\" fill=\"#8f98a1\"/><path d=\"M85.5 46.7L86.5 42.6L89.5 56.7Q89 62.3 88.5 61.4z\" fill=\"#8f98a1\"/></g><ellipse cx=\"50\" cy=\"42\" rx=\"36\" ry=\"20\" fill=\"#bfc6cd\" stroke=\"#2b2f34\" stroke-width=\"2.6\"/><ellipse cx=\"50\" cy=\"43.5\" rx=\"30\" ry=\"16\" fill=\"#b0b8c0\"/><path d=\"M19 40A31 17 0 0 1 54 25\" fill=\"none\" stroke=\"#f4f6f8\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>";   // v292: tampinha cinza de lado, com dentes dobrados (lisa, para 20–28 px; era a vista de cima)
 const TAMPINHA_GRANDE_SVG = "<svg class=\"moeda\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"rotate(-12 50 50) translate(0 4)\"><path d=\"M14 42L14.3 44.6L15.2 47.2L16.7 49.7L18.8 52L21.4 54.2L24.5 56.1L28.1 57.9L32 59.3L36.2 60.5L40.7 61.3L45.3 61.8L50 62L54.7 61.8L59.3 61.3L63.8 60.5L68 59.3L71.9 57.9L75.5 56.1L78.6 54.2L81.2 52L83.3 49.7L84.8 47.2L85.7 44.6L86 42L87 50.7L86.7 53.4L85.7 56.1L84.2 58.7L82 61.2L79.4 63.5L76.2 65.5L72.5 67.3L68.5 68.9L64.2 70.1L59.6 71L54.8 71.5L50 71.7L45.2 71.5L40.4 71L35.8 70.1L31.5 68.9L27.5 67.3L23.8 65.5L20.6 63.5L18 61.2L15.8 58.7L14.3 56.1L13.3 53.4L13 50.7z\" fill=\"#4d545c\" stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><g stroke=\"#2b2f34\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M13.5 42.6L14.5 46.7L11.5 61.4Q11 62.3 10.5 56.7z\" fill=\"#a9b1b9\"/><path d=\"M15.1 47.9L17.8 51.7L15.2 67.1Q13.7 68.1 12.2 62.8z\" fill=\"#a9b1b9\"/><path d=\"M19 52.8L23.4 56L21.2 72.1Q18.8 73.4 16.4 68.4z\" fill=\"#a9b1b9\"/><path d=\"M25 56.9L30.8 59.4L29.2 76Q26.1 77.8 23 73.1z\" fill=\"#a9b1b9\"/><path d=\"M32.8 60.1L39.5 61.6L38.6 78.5Q35 80.8 31.3 76.7z\" fill=\"#a9b1b9\"/><path d=\"M41.7 62L48.9 62.5L48.8 79.5Q44.9 82.4 41 78.9z\" fill=\"#a9b1b9\"/><path d=\"M51.1 62.5L58.3 62L59 78.9Q55.1 82.4 51.2 79.5z\" fill=\"#8f98a1\"/><path d=\"M60.5 61.6L67.2 60.1L68.7 76.7Q65 80.8 61.4 78.5z\" fill=\"#8f98a1\"/><path d=\"M69.2 59.4L75 56.9L77 73.1Q73.9 77.8 70.8 76z\" fill=\"#8f98a1\"/><path d=\"M76.6 56L81 52.8L83.6 68.4Q81.2 73.4 78.8 72.1z\" fill=\"#8f98a1\"/><path d=\"M82.2 51.7L84.9 47.9L87.8 62.8Q86.3 68.1 84.8 67.1z\" fill=\"#8f98a1\"/><path d=\"M85.5 46.7L86.5 42.6L89.5 56.7Q89 62.3 88.5 61.4z\" fill=\"#8f98a1\"/></g><ellipse cx=\"50\" cy=\"42\" rx=\"36\" ry=\"20\" fill=\"#bfc6cd\" stroke=\"#2b2f34\" stroke-width=\"2.6\"/><ellipse cx=\"50\" cy=\"43.5\" rx=\"30\" ry=\"16\" fill=\"#b0b8c0\"/><path d=\"M19 40A31 17 0 0 1 54 25\" fill=\"none\" stroke=\"#f4f6f8\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"gatinho\" transform=\"translate(50 43) scale(1 .56)\" fill=\"#a3abb4\" stroke=\"#7f8891\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M-12 6c0-8 5-12 12-12s12 4 12 12c0 4-5 7-12 7s-12-3-12-7z\"/><path d=\"M-10-2l1-9 6 5M10-2l-1-9-6 5\"/></g></g></svg>";   // v292: a mesma com o gatinho gravado, para 48 px ou mais
 // v303 (escolha do Gabriel): a caixinha do pedir ao lado do preço de dia (vai junto no pedido) e na etiqueta da peça; chapéu e camiseta no botão de pedir
@@ -7716,11 +7908,27 @@ const FOTO_VITRINE = {
   sapo: { dia: 'img/vitrine/sapo-dia-b489092e.webp', noite: 'img/vitrine/sapo-noite-fa4132f1.webp' },
   boia: { dia: 'img/vitrine/boia-dia-451b780d.webp', noite: 'img/vitrine/boia-noite-3616e9ce.webp' },
 };
+// v309: a foto de produto da coisa da casa (o objeto no cômodo dele, à noite: a casa só se vende de noite), tirada no app privado (Oficina > Fotos da
+// loja). Caminhos inteiros pelo mesmo motivo de cima. Coisa da casa nova: acrescentar aqui. A roupa da bolinha fica com o desenho (v267)
+const FOTO_CASA = {
+  'tigela-folha': 'img/vitrine/tigela-folha-noite-d02ce97c.webp',
+  'tigela-terracota': 'img/vitrine/tigela-terracota-noite-bc1dba7b.webp',
+  'tigela-listrada': 'img/vitrine/tigela-listrada-noite-e4fe6a74.webp',
+  'bebedouro-mostarda': 'img/vitrine/bebedouro-mostarda-noite-b9ffbb4c.webp',
+  'bebedouro-rosa': 'img/vitrine/bebedouro-rosa-noite-e994c1c6.webp',
+  'bebedouro-bolinhas': 'img/vitrine/bebedouro-bolinhas-noite-15104e5b.webp',
+  'caixinha-lilas': 'img/vitrine/caixinha-lilas-noite-215feaa5.webp',
+  'caixinha-azul': 'img/vitrine/caixinha-azul-noite-11753c7a.webp',
+  'caixinha-xadrez': 'img/vitrine/caixinha-xadrez-noite-c104185e.webp',
+  'esponja-rosa': 'img/vitrine/esponja-rosa-noite-0653d8ba.webp',
+  'esponja-azul': 'img/vitrine/esponja-azul-noite-11324b1c.webp',
+  'esponja-listrada': 'img/vitrine/esponja-listrada-noite-bbb4bb14.webp',
+};
 const fotoVitrine = (acc, lado) => ACESSORIOS[acc]?.comodo ? FOTO_VITRINE[acc]?.[lado] ?? null : null;
 // v295: "troca em N dias" no alto da caixa (a vitrine troca na segunda 00:00; trocaEm em 62-carteira)
 const trocaTexto = d => { const n = trocaEm(d); return n === 1 ? 'troca amanhã' : `troca em ${n} dias`; };
 const cartaoLoja = it => {
-  const meu = carteira.tem(it.id), fig = it.tipo === 'acc' ? fotoVitrine(it.acc, ladoLoja) : null;   // v297: sem foto (ou se ela falhar, abaixo) fica o desenho de antes
+  const meu = carteira.tem(it.id), fig = it.tipo === 'acc' ? fotoVitrine(it.acc, ladoLoja) : it.daCasa ? FOTO_CASA[it.id] ?? null : null;   // v309: a foto da coisa da casa (só de noite)   // v297: sem foto (ou se ela falhar, abaixo) fica o desenho de antes
   const desenho = fig ? `<img class="figura" src="${fig}" alt="" loading="lazy" decoding="async">` : it.desenho ? it.desenho() : TAMPINHA_GRANDE_SVG;
   return `<div class="item${it.faixa ? ' r-' + it.faixa : ''}${it.faixa === 'lendaria' ? ' largo' : ''}${meu ? ' seu' : ''}${noPedido(it.acc) ? ' no-pedido' : ''}" data-item="${it.id}">${it.faixa ? `<span class="faixa f-${it.faixa}">${FAIXAS[it.faixa].nome}</span>` : ''}<div class="desenho">${desenho}</div>${meu ? `<span class="carimbo">${seuDe(it)}</span>` : ''}<div class="info"><p>${it.nome}</p>${botaoItem(it)}</div></div>`;
 };
@@ -7733,8 +7941,8 @@ lojaLista.addEventListener('error', e => {
 const desenhaLojinha = () => {
   lojaSaldo.hidden = ladoLoja !== 'noite'; lojaSaldo.innerHTML = TAMPINHA_SVG + carteira.moedas;   // v288: o saldo só de noite
   lojaTroca.textContent = trocaTexto(new Date());
-  const topo = lojaLista.scrollTop, v = vitrineAgora(), itens = [...v.acc, ...v.jogo].map(id => ITENS.find(i => i.id === id)).filter(Boolean);   // v295: a ordem da vitrine: lendária, raras, comuns, e o jogo no fim
-  lojaLista.innerHTML = '<div class="grade">' + itens.map(cartaoLoja).join('') + '</div>' + (iPhone && ladoLoja === 'noite' ? '<p class="dica">adicione o tosco à tela de início para o iPhone não apagar as tampinhas</p>' : '');
+  const topo = lojaLista.scrollTop, v = vitrineAgora(), de = l => l.map(id => ITENS.find(i => i.id === id)).filter(Boolean), itens = de(v.acc), casaV = de(v.casa);   // v309: de noite a seção casa no fim   // v295: a ordem da vitrine: lendária, raras, comuns, e o jogo no fim
+  lojaLista.innerHTML = '<div class="grade">' + itens.map(cartaoLoja).join('') + '</div>' + (casaV.length ? '<p id="loja-casa" class="secao-casa">casa</p><div class="grade">' + casaV.map(cartaoLoja).join('') + '</div>' : '') + (iPhone && ladoLoja === 'noite' ? '<p class="dica">adicione o tosco à tela de início para o iPhone não apagar as tampinhas</p>' : '');
   lojaLista.scrollTop = topo;
 };
 const mostraCofre = () => {
@@ -7802,7 +8010,7 @@ tiraDaNoite();   // v302: do gato salvo; v306 (pedido do Gabriel): também do li
 avisaTravado();   // v183: trava dos acessórios pagos
 // v185: a vovó (dona da lojinha) fala por balão: ao abrir (hora e saldo), nas compras, na falta de tampinhas, ao passar o mouse ou tocar num item e ao tocar nela.
 // v293: de dia só ela fala (o pedido do tosco, em reais); de noite quem atende é o guaxinim (GUAXI, abaixo), com as mesmas partes
-const ONDE = it => it.tipo === 'acc' ? 'tá no armário, nos acessórios.' : it.tipo === 'bola' ? 'tá no armário, na aba da bolinha.' : 'vai no hangar da navinha.';   // v288: depois de comprar, onde usar
+const ONDE = it => it.tipo === 'acc' ? 'tá no armário, nos acessórios.' : it.daCasa ? 'tá na casa, no botão de casinha.' : 'vai no hangar da navinha.';   // v309: coisa da casa   // v288: depois de comprar, onde usar
 const EXPLICOU = 'tosco-vovo-explicou';   // v300: a vovó já explicou que o que se escolhe de dia vai junto com o tosco
 const VOVO = {
   oi() {   // v288: de dia fala do pedido do tosco; v293: sem "boa noite" (a loja de dia é de dia; de noite atende o guaxinim)
@@ -7824,7 +8032,7 @@ const VOVO = {
 // v293: o guaxinim da noite: junta coisa brilhante (tampinha, principalmente), trabalha de madrugada, meio malandro mas de bom coração. Mesma forma da VOVO
 const GUAXI = {
   oi(n) {   // sempre fala em tampinhas; sem número quando falta (v291)
-    const v = vitrineAgora(), resta = [...v.acc, ...v.jogo].map(id => ITENS.find(i => i.id === id)).filter(i => i && !carteira.tem(i.id));
+    const v = vitrineAgora(), resta = [...v.acc, ...v.casa].map(id => ITENS.find(i => i.id === id)).filter(i => i && !carteira.tem(i.id));
     if (!resta.length) return umDe(['você levou tudo da vitrine de hoje... sobrou só tampinha pra eu contar. segunda tem coisa nova.', 'vitrine vazia: levou tudo! deixa eu guardar as tampinhas aqui.']);
     if (!n) return umDe(['psiu. sem tampinha? a navinha tá cheia delas, é só catar.', 'chegou sem tampinha, parceiro? vai catar na navinha e volta.']);
     if (n < Math.min(...resta.map(i => i.preco))) return umDe([`${n} tampinhas... falta pouco pra levar coisa boa, viu?`, `bonita essa sua pilha de ${n} tampinhas. mais um tiquinho e dá pra comprar.`]);
@@ -7840,7 +8048,7 @@ const GUAXI = {
   toque: ['hehe, cuidado com a mão: aí dentro eu guardo tampinha.', 'achou uma tampinha? deixa eu ver.', 'de noite o movimento é bom. todo mundo quer brilho.', 'só olhando? olhar é de graça.', 'psiu. a vovó dorme, de noite a loja é minha.', 'tá vendo aquele pote? é o meu tesouro.'],
 };
 // v296: nome com artigo e "é seu/é sua/são seus": só as peças (acc) têm gênero; nave, rastro e fundo ficam no masculino/ sem artigo como antes
-const nomeArt = it => it.acc ? comArtigo(it.acc) : it.nome, seuDe = it => it.acc ? concorda(it.acc, 'é', 'são') : 'é seu';
+const nomeArt = it => it.acc ? comArtigo(it.acc) : (it.artigo ? it.artigo + ' ' : '') + it.nome, seuDe = it => it.acc ? concorda(it.acc, 'é', 'são') : it.artigo === 'a' ? 'é sua' : 'é seu';   // revisão v309: coisa da casa com artigo
 const umDe = l => l[Math.floor(Math.random() * l.length)];
 const quem = () => ladoLoja === 'noite' ? GUAXI : VOVO;   // v293: quem atende agora
 const vovoComenta = id => { const it = ITENS.find(i => i.id === id), q = quem(); if (it) vovoFala(carteira.tem(id) ? q.meu : q.item[id] || it.nome + (q === GUAXI ? '... tem brilho.' : '... coisa boa.')); };
@@ -7890,13 +8098,12 @@ lojaLista.addEventListener('click', e => {
     if (carteira.compra(id)) { avisa(`${nomeArt(it)} ${seuDe(it)}`); vovoFala(umDe(quem().compra)(nomeArt(it), seuDe(it)) + ' ' + ONDE(it)); } }
   desenhaLojinha();
 });
-// v288: "usar agora" (o que é seu): o acessório vai para o gato e o armário abre na aba dele; a roupa da bolinha, na aba Bolinha;
-// nave e rastro ficam em uso e a navinha abre com o hangar (v289)
+// v288: "usar agora" (o que é seu): o acessório vai para o gato e o armário abre na aba dele; v309: a coisa da casa fica em uso e a Casa abre no
+// cômodo dela (tigela e bebedouro na cozinha, caixinha e esponja no banheiro, a roupa da bolinha no quarto);
 const vaiArmario = abaId => { abreLojinha(false); document.querySelector(`#abas .aba[data-aba="${abaId}"]`)?.click(); armario(true); };
 const usaAgora = it => {
   if (it.tipo === 'acc') { const i = ACC.indexOf(it.acc); if (ACC_CIMA.includes(it.acc)) S.acc = i; else S.accB = i; build(); vaiArmario('acess'); }
-  else if (it.tipo === 'bola') { carteira.usa('bola', it.id); vaiArmario('bolinha'); }
-  else { carteira.usa(it.tipo, it.id); abreLojinha(false); navinha.abre(); navinha.hangar(true); }   // v289: a navinha abre na tela de início com o hangar
+  else if (it.daCasa) { carteira.usa(it.tipo, it.id); casaNoComodo(it.tipo); }
 };
 lojaToggle.addEventListener('click', () => poeLado(ladoLoja === 'dia' ? 'noite' : 'dia'));
 lojinha.querySelector('.fecha').addEventListener('click', () => abreLojinha(false));
