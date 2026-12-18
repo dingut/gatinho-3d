@@ -1249,7 +1249,7 @@ for (const c of CATS) c.def = { jeito: 0, boca: BOCAS.findIndex(b => b[0] === c.
 
 /* ---------- acessórios (v211, fase 4): um registro por peça ---------- */
 // A ORDEM manda no código do gato (o número de cada peça é a posição aqui): só cresce no fim, nunca reordenar nem apagar (o que sai fica com fora: true).
-const ACC = ['nada', 'chapeu', 'gravata', 'cachecol', 'bolsa', 'bone', 'gorro', 'mochila', 'laco', 'coleira', 'coroa', 'festa', 'flor', 'bandana', 'capa', 'faixa', 'ukulele', 'gsocial', 'chifre', 'bruxa', 'viking', 'lenco', 'pochete', 'borboleta', 'anjo', 'vergonha', 'sapo', 'boia'];
+const ACC = ['nada', 'chapeu', 'gravata', 'cachecol', 'bolsa', 'bone', 'gorro', 'mochila', 'laco', 'coleira', 'coroa', 'festa', 'flor', 'bandana', 'capa', 'faixa', 'ukulele', 'gsocial', 'chifre', 'bruxa', 'viking', 'lenco', 'pochete', 'borboleta', 'anjo', 'vergonha', 'sapo', 'boia', 'bobo'];
 const ACESSORIOS = {};
 const acessorio = r => { ACESSORIOS[r.id] = r; };
 // v284: faixas de raridade das peças pagas: o preço em reais (pedido) e em tampinhas (lojinha) sai da faixa, nunca da peça
@@ -2095,6 +2095,48 @@ acessorio({ id: 'boia',
   return { sdAcc, accY0, accK, paintIn, accTop, ext };
 } });
 
+// v313 (maquete A aprovada pelo Gabriel, prints v313-maquete-bobo-A-*): chapéu de bobo da corte, prêmio do dia 7 da trilha (64-trilha), temporada 1 "era uma vez".
+// Touca colada na cabeça com a borda em zigue-zague (9 pontas descendo, em rampa de 45°), duas pontas que saem dos lados a ~62° da vertical e sobem
+// curvando até ~10° (afinando: o lado de baixo fica abaixo de 55°) e um guizo em gota em cada ponta (a gota segue a ponta: imprime sem suporte).
+// trilha: { temporada, dia }: peça que só se ganha na trilha: fora da vitrine (62-carteira), não vai em reais nem em tampinhas, no armário só quando é sua.
+const BOBO_IC = (cor, guizo) => { const f = c => c ? ` fill="${c}"` : ''; return `<path${f(cor)} d="M5 13.2 6.4 11.6 7.8 13.2 9.2 11.6 10.6 13.2 12 11.6 13.4 13.2 14.8 11.6 16.2 13.2 17.6 11.6 19 13.2Q19.2 8.2 21.4 4.4Q15.8 5 12 8.8Q8.2 5 2.6 4.4Q4.8 8.2 5 13.2z"/><path${f(guizo || cor)} d="${circ(2.6, 3.4, 1.8)}${circ(21.4, 3.4, 1.8)}"/>`; };
+const formaBobo = ctx => {
+  const { R, hx, base, topY } = ctx;
+  const H = R.hat, k = Math.min(1.15, R.head / 6), th = .9, cut = H.y0 + .2;
+  let r0 = 0; for (let x = 20; x > 0; x -= .02) if (base(hx + x, H.y0 + 1, 0) < 0) { r0 = x; break; }
+  const sup = (x, z) => { for (let y = topY + 4; y > H.y0; y -= .05) if (base(hx + x, y, z) < 0) return y; return H.y0; };
+  const ponta = (sx, sz, ux, uz) => {   // começa em (sx, sz) na touca e vai para o lado (ux, uz)
+    const L = 9.2 * k, NS = 12, r1 = 2.9 * k, r2 = .6 * k; const P = [[hx + sx, sup(sx, sz) + th - .6, sz]];
+    for (let i = 1; i <= NS; i++) { const t = (i - .5) / NS, a = (62 - 52 * t) * Math.PI / 180, st = L / NS, p = P[i - 1]; P.push([p[0] + ux * st * Math.sin(a), p[1] + st * Math.cos(a), p[2] + uz * st * Math.sin(a)]); }
+    const seg = P.slice(1).map((p, i) => [P[i], p, r1 + (r2 - r1) * i / NS, r1 + (r2 - r1) * (i + 1) / NS]);
+    const T = P[NS], Q = P[NS - 1], dl = Math.hypot(T[0] - Q[0], T[1] - Q[1], T[2] - Q[2]), d = [(T[0] - Q[0]) / dl, (T[1] - Q[1]) / dl, (T[2] - Q[2]) / dl], pr = 1.4 * k;
+    const C = [T[0] + d[0] * pr * .8, T[1] + d[1] * pr * .8, T[2] + d[2] * pr * .8], A = [C[0] - d[0] * 1.7 * pr, C[1] - d[1] * 1.7 * pr, C[2] - d[2] * 1.7 * pr];
+    return { seg, C, A, pr, top: C[1] + pr };
+  };
+  const PS = [ponta(-r0 * .62, 0, -1, 0), ponta(r0 * .62, 0, 1, 0)];
+  const accTop = Math.max(...PS.map(p => p.top)) + 1;
+  const sdAcc = (x, y, z) => {
+    if (y < cut - 3 || y > accTop + 1) return 9;
+    const zig = cut - .3 + 1.3 * k * Math.abs(((Math.atan2(x - hx, z) / Math.PI * 4.5 + 100.5) % 1) - .5) * 2;   // borda em zigue-zague: 9 pontas descendo, em rampa de 45°
+    let d = smax(base(x, y, z) - Math.min(th, Math.max(0, y - zig)), zig - .6 - y, .3);
+    for (const p of PS) { let c = 9; for (const [a, b, ra, rb] of p.seg) c = Math.min(c, sdCone(x, y, z, a, b, ra, rb));
+      const g = Math.min(Math.hypot(x - p.C[0], y - p.C[1], z - p.C[2]) - p.pr, sdCone(x, y, z, p.A, p.C, p.pr * .25, p.pr * .8));
+      d = smin(d, smin(c, g, .3), .6); }
+    return d;
+  };
+  return { sdAcc, accY0: cut - 3, accK: .3, paintIn: null, accTop, ext: null };
+};
+acessorio({ id: 'bobo',
+  nome: 'chapéu de bobo', artigo: 'o',
+  onde: 'cima',
+  semOrelhas: true,
+  alto: true,
+  nave: 'chifre',
+  trilha: { temporada: 1, dia: 7 },
+  pago: { faixa: 'lendaria', fala: 'esse aí só quem cuida todo dia ganha.', icone: () => CAB_LISA + BOBO_IC('#5f8f3a', '#f2c230') },
+  icone: () => CAB_LISA + BOBO_IC(),
+  forma: formaBobo });
+
 // v211: o que antes era escrito à mão em 8 a 13 lugares sai do registro
 const ACC_NOME = ACC.map(id => ACESSORIOS[id].nome);
 const ACC_CIMA = ACC.filter(id => ACESSORIOS[id].onde !== 'baixo'), ACC_BAIXO = ACC.filter(id => ACESSORIOS[id].onde !== 'cima');   // o 'nada' nas duas
@@ -2110,6 +2152,7 @@ const accSeu = o => ({ ...o, acc: livreAcc(ACC[o.acc]) ? o.acc : 0, accB: livreA
 // conferência na abertura (página e trabalhadores): todo id da ordem tem registro e todo registro está na ordem
 { const sem = ACC.filter(id => !ACESSORIOS[id]), sobra = Object.keys(ACESSORIOS).filter(id => !ACC.includes(id)), dup = ACC.filter((id, i) => ACC.indexOf(id) !== i);
   if (sem.length || sobra.length || dup.length) console.error(`acessórios: ${sem.length ? 'sem registro: ' + sem + '. ' : ''}${sobra.length ? 'fora da ordem ACC: ' + sobra + '. ' : ''}${dup.length ? 'repetidos: ' + dup : ''}`); }
+
 /* ---------- código do gatinho: tudo que define o gato, em poucas letras ---------- */
 // v144: o código T guarda os acessórios pela posição nas listas da v129 (5 em cima, 6 embaixo); com as listas maiores o código passou a ser V
 const ACC_CIMA_T = ACC_CIMA.slice(0, 5), ACC_BAIXO_T = ACC_BAIXO.slice(0, 6);
@@ -2131,7 +2174,7 @@ const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 // v156: com o 10º gato (Sphynx) o campo gato conta 10; T, V e W guardam os 9 de antes (gato: lista), e os códigos novos saem com X.
 const P14 = [...Array(14).keys()], COR_14 = { corpo: P14, accC: P14, nariz: P14, rostoC: P14, accBC: P14, raboC: [...P14, 14], pata: [...P14, 14, ...P14.map(i => i + 1 + PAL.length)] };   // v194: T a Z guardam a paleta de 14 cores; com as 5 novas o código passou a ser A
 const GATOS_9 = [...Array(9).keys()], ROSTOS_5 = [...Array(5).keys()];   // v156: e a pintura "orelhas (sphynx)" no rosto
-const LISTAS = Object.fromEntries([['T', ACC_CIMA_T, ACC_BAIXO_T, GATOS_9], ['V', ACC_CIMA_V, ACC_BAIXO_V, GATOS_9], ['W', ACC_CIMA_X, ACC_BAIXO_X, GATOS_9], ['X', ACC_CIMA_X, ACC_BAIXO_X], ['Y', ACC_CIMA_Y, ACC_BAIXO_Y], ['Z', ACC_CIMA, ACC_BAIXO], ['A', ACC_CIMA, ACC_BAIXO]].map(([c, A, B, G]) => [c, { ...(c === 'A' ? {} : COR_14), acc: A.map(a => ACC.indexOf(a)), accB: B.map(a => ACC.indexOf(a)), olho: OLHO_CORES, risco: RISCO_CORES, ...(G ? { gato: G, rosto: ROSTOS_5 } : {}) }]));
+const LISTAS = Object.fromEntries([['T', ACC_CIMA_T, ACC_BAIXO_T, GATOS_9], ['V', ACC_CIMA_V, ACC_BAIXO_V, GATOS_9], ['W', ACC_CIMA_X, ACC_BAIXO_X, GATOS_9], ['X', ACC_CIMA_X, ACC_BAIXO_X], ['Y', ACC_CIMA_Y, ACC_BAIXO_Y], ['Z', ACC_CIMA, ACC_BAIXO], ['A', ACC_CIMA, ACC_BAIXO], ['B', ACC_CIMA, ACC_BAIXO]].map(([c, A, B, G]) => [c, { ...('AB'.includes(c) ? {} : COR_14), acc: A.map(a => ACC.indexOf(a)), accB: B.map(a => ACC.indexOf(a)), olho: OLHO_CORES, risco: RISCO_CORES, ...(G ? { gato: G, rosto: ROSTOS_5 } : {}) }]));
 // v208: quantos valores cada campo tinha na época de cada letra (na ordem de FIELDS). As listas só crescem no fim; a letra guarda o tamanho delas.
 // Antes só acessórios, cores e alguns campos ficavam congelados, e uma boca, um jeito ou uma pintura a mais mudava o gato de links e pedidos já mandados.
 // Opção nova em QUALQUER lista (gato, acessório, cor, pintura, olhar, jeito, boca, nariz, rabo...) = letra nova aqui com as contagens de agora, e LETRA passa a ser ela.
@@ -2143,7 +2186,8 @@ const ERAS = {
   Y: '10,12,11,14,14,2,14,2,3,29,15,6,14,3,3,7,7,7,2,15,14',
   Z: '10,13,11,14,14,2,14,2,3,29,15,6,14,3,3,7,7,7,2,16,14',
   A: '10,13,11,19,19,2,19,2,3,39,20,6,19,3,3,7,7,7,2,16,19',
-}, LETRA = 'A';   // a letra dos códigos novos
+  B: '10,14,11,19,19,2,19,2,3,39,20,6,19,3,3,7,7,7,2,16,19',   // v313: o chapéu de bobo (prêmio da trilha)
+}, LETRA = 'B';   // a letra dos códigos novos
 for (const [c, n] of Object.entries(ERAS)) { const L = LISTAS[c]; L.N = Object.fromEntries(n.split(',').map((x, i) => [FIELDS[i], +x])); for (const k of FIELDS) if (L[k]) L[k] = L[k].slice(0, L.N[k]); }
 { const agora = { ...LIMIT, acc: ACC_CIMA.length, accB: ACC_BAIXO.length, olho: OLHO_CORES.length, risco: RISCO_CORES.length }, cresceu = FIELDS.filter(k => agora[k] > LISTAS[LETRA].N[k]);
   if (cresceu.length) console.error(`código do gato: ${cresceu.join(', ')} cresceu depois da letra ${LETRA}. Crie uma letra nova em ERAS (docs/temas/codigo.md).`); }
@@ -7051,7 +7095,7 @@ const ITENS = [   // tipo: nave | rastro | moldura | folha | brilho | fundo | ac
   { id: 'brilho', tipo: 'brilho', nome: 'adesivo brilhante', preco: 40, fora: true },
   // v182: fundo da casa (imagem do Gabriel)
   // v183: acessórios pagos (escolhas do Gabriel no print v183-acessorios-ideias)
-  ...ACC.filter(id => ACESSORIOS[id].pago).map(id => ({ id: PAGOS[id], tipo: 'acc', nome: ACESSORIOS[id].nome, faixa: ACESSORIOS[id].pago.faixa, preco: FAIXAS[ACESSORIOS[id].pago.faixa].tampinhas, acc: id, desenho: () => svgIc(ACESSORIOS[id].pago.icone()) })),   // v183; v211; v284: o preço sai da faixa; do registro (12-acessorios.js), na cor da pintura
+  ...ACC.filter(id => ACESSORIOS[id].pago).map(id => ({ id: PAGOS[id], tipo: 'acc', nome: ACESSORIOS[id].nome, faixa: ACESSORIOS[id].pago.faixa, preco: FAIXAS[ACESSORIOS[id].pago.faixa].tampinhas, acc: id, onde: ACESSORIOS[id].trilha ? 'trilha' : 'loja', desenho: () => svgIc(ACESSORIOS[id].pago.icone()) })),   // v313: a peça da trilha (onde: 'trilha') não vai para a vitrine   // v183; v211; v284: o preço sai da faixa; do registro (12-acessorios.js), na cor da pintura
   { id: 'fundo-noite', tipo: 'fundo', nome: 'quarto à noite', preco: 80, casa: 'noite', fora: true,   // v236: a noite é de graça (botão de ambiente, 63-ambiente); fica aqui para quem comprou
     desenho: () => `<img class="foto" alt="" src="${FOTO_NOITE}">` },
 ];
@@ -7065,7 +7109,7 @@ const VITRINE = { faixas: [['lendaria', 1], ['rara', 2], ['comum', 3]] };
 const VITRINE_CASA = temLendaria => temLendaria ? [['lendaria', 1], ['rara', 1], ['comum', 1]] : [['rara', 1], ['comum', 2]];
 const vitrine = (semana, lado) => {
   const r = mulberry32(semana * 2 + (lado === 'noite')), tira = (l, n) => { l = l.slice(); const s = []; while (s.length < n && l.length) s.push(l.splice(Math.floor(r() * l.length), 1)[0].id); return s; };
-  const acc = VITRINE.faixas.flatMap(([f, n]) => tira(ITENS.filter(i => i.tipo === 'acc' && !i.fora && i.faixa === f), n));
+  const acc = VITRINE.faixas.flatMap(([f, n]) => tira(ITENS.filter(i => i.tipo === 'acc' && !i.fora && i.onde === 'loja' && i.faixa === f), n));
   const deCasa = ITENS.filter(i => i.daCasa && i.onde === 'loja' && !i.fora);
   const casa = lado === 'noite' ? VITRINE_CASA(deCasa.some(i => i.faixa === 'lendaria')).flatMap(([f, n]) => tira(deCasa.filter(i => i.faixa === f), n)) : [];
   return { acc, casa };
@@ -7358,7 +7402,7 @@ trilhaEl.addEventListener('click', e => {
   if (!p || velho?.dataset.de === p.dataset.id) return;
   const it = ITENS.find(i => i.id === p.dataset.id), seu = it && carteira.tem(it.id), b = document.createElement('div');
   b.className = 'balao'; b.dataset.de = p.dataset.id;
-  b.innerHTML = `<b>${it ? it.nome : 'surpresa'}</b><span>${seu ? (it.tipo === 'acc' ? 'é sua · vai grátis no pedido' : 'é sua') : 'no dia ' + p.dataset.dia}</span>${seu ? `<button data-agora="${it.id}">usar agora</button>` : ''}`;
+  b.innerHTML = `<b>${it ? it.nome : 'surpresa'}</b><span>${seu ? (it.tipo === 'acc' ? concorda([it.acc], 'é', 'são') + ' · vai grátis no pedido' : 'é sua') : 'no dia ' + p.dataset.dia}</span>${seu ? `<button data-agora="${it.id}">usar agora</button>` : ''}`;
   const cx = trilhaEl.querySelector('.cartela'), rc = cx.getBoundingClientRect(), rp = p.getBoundingClientRect();
   b.style.top = (rp.bottom - rc.top + cx.scrollTop + 8) + 'px'; b.style.left = Math.min(Math.max(rp.left + rp.width / 2 - rc.left, 90), rc.width - 90) + 'px';
   cx.append(b);
